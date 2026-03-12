@@ -1,0 +1,5 @@
+patch_file,candidate_id,ann_return_delta_pct,sharpe_delta,calmar_delta,mdd_delta_pct,stress_pass_rate,artifact_path
+patches/risk_tighter_stop.yaml,gen32_cand_647b4220,0.68,0.1725,0.1213,0.32,1.0,/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_647b4220/baseline_comparison.json
+patches/mom_threshold_tighter.yaml,gen32_cand_5fc86cc6,-0.79,-0.0348,0.3781,2.09,1.0,/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_5fc86cc6/baseline_comparison.json
+patches/concentration_defensive.yaml,gen32_cand_15e90b1d,-0.85,-0.0118,0.2634,1.65,1.0,/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_15e90b1d/baseline_comparison.json
+patches/weekly_hold_bias.yaml,gen32_cand_6c6a172e,-4.23,-0.2449,0.2344,2.99,1.0,/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_6c6a172e/baseline_comparison.json

@@ -1,0 +1,42 @@
+[
+  {
+    "patch_file": "patches/risk_tighter_stop.yaml",
+    "candidate_id": "gen32_cand_647b4220",
+    "ann_return_delta_pct": 0.68,
+    "sharpe_delta": 0.1725,
+    "calmar_delta": 0.1213,
+    "mdd_delta_pct": 0.32,
+    "stress_pass_rate": 1.0,
+    "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_647b4220/baseline_comparison.json"
+  },
+  {
+    "patch_file": "patches/mom_threshold_tighter.yaml",
+    "candidate_id": "gen32_cand_5fc86cc6",
+    "ann_return_delta_pct": -0.79,
+    "sharpe_delta": -0.0348,
+    "calmar_delta": 0.3781,
+    "mdd_delta_pct": 2.09,
+    "stress_pass_rate": 1.0,
+    "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_5fc86cc6/baseline_comparison.json"
+  },
+  {
+    "patch_file": "patches/concentration_defensive.yaml",
+    "candidate_id": "gen32_cand_15e90b1d",
+    "ann_return_delta_pct": -0.85,
+    "sharpe_delta": -0.0118,
+    "calmar_delta": 0.2634,
+    "mdd_delta_pct": 1.65,
+    "stress_pass_rate": 1.0,
+    "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_15e90b1d/baseline_comparison.json"
+  },
+  {
+    "patch_file": "patches/weekly_hold_bias.yaml",
+    "candidate_id": "gen32_cand_6c6a172e",
+    "ann_return_delta_pct": -4.23,
+    "sharpe_delta": -0.2449,
+    "calmar_delta": 0.2344,
+    "mdd_delta_pct": 2.99,
+    "stress_pass_rate": 1.0,
+    "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_6c6a172e/baseline_comparison.json"
+  }
+]

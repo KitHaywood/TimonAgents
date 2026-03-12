@@ -1,0 +1,7 @@
+{
+  "base_ann_return_pct": 24.49,
+  "base_mdd_pct": -11.15,
+  "cost_perturbation_pass": true,
+  "slippage_perturbation_pass": true,
+  "stress_pass_rate": 1.0
+}

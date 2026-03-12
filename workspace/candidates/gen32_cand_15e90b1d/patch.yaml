@@ -1,0 +1,4 @@
+allocator:
+  concentration: 1.5
+  max_positions: 25
+  invest_pct: 0.9

@@ -3,12 +3,15 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 
 import yaml
 
+from .agent import ai_trial_run, load_dotenv
 from .kernel import AgentKernel
 from .policy import PolicyBundle
+from .providers import OpenAICompatibleGateway, StaticGateway
 from .state_store import StateStore
 
 
@@ -19,6 +22,7 @@ def build_kernel(policy_dir: Path) -> AgentKernel:
 
 
 def main() -> None:
+    load_dotenv(".env")
     parser = argparse.ArgumentParser(description="Timon agent harness CLI")
     parser.add_argument("--policy-dir", default="policy")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -36,6 +40,12 @@ def main() -> None:
     batch.add_argument("baseline_id")
     batch.add_argument("patch_dir")
     batch.add_argument("--end", default="2099-12-31")
+
+    ai_trial = sub.add_parser("ai-trial-run")
+    ai_trial.add_argument("baseline_id")
+    ai_trial.add_argument("seed_patch_file")
+    ai_trial.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "gpt-4o-mini"))
+    ai_trial.add_argument("--provider", choices=["openai-compatible", "static"], default="openai-compatible")
 
     evaluate = sub.add_parser("evaluate-candidate")
     evaluate.add_argument("candidate_id")
@@ -135,6 +145,28 @@ def main() -> None:
             writer.writeheader()
             writer.writerows(summaries)
         print(json.dumps({"summary_json": str(out_json), "summary_csv": str(out_csv), "results": summaries}, indent=2))
+        return
+
+    if args.command == "ai-trial-run":
+        if args.provider == "static":
+            gateway = StaticGateway(
+                content=json.dumps(
+                    {
+                        "patch": {"risk": {"stop": -0.0375, "trail": -0.0275}},
+                        "rationale": "Refine the strongest batch winner with a midpoint between baseline and the tighter stop candidate.",
+                    }
+                )
+            )
+        else:
+            gateway = OpenAICompatibleGateway()
+        result = ai_trial_run(
+            kernel=kernel,
+            gateway=gateway,
+            model=args.model,
+            baseline_id=args.baseline_id,
+            seed_patch_file=args.seed_patch_file,
+        )
+        print(json.dumps(result, indent=2))
         return
 
     if args.command == "evaluate-candidate":
