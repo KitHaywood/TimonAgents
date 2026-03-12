@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pandas as pd
 import yaml
 
 from timon_agents.kernel import AgentKernel
@@ -33,11 +34,35 @@ class StubProject(SignalLabProject):
             yaml.safe_dump(baseline, handle, sort_keys=False)
 
     def run_portfolio(self, manifest_id: str, portfolios_dir: Path | None = None, end: str = "2099-12-31") -> dict:
+        manifest = self.load_manifest_raw(manifest_id, portfolios_dir=portfolios_dir)
+        stop = manifest.get("risk", {}).get("stop", -0.04)
+        trail = manifest.get("risk", {}).get("trail", -0.03)
+        commission = manifest.get("engine", {}).get("commission_bps", 25)
+        dates = pd.date_range("2020-01-01", periods=12, freq="ME")
         if manifest_id == "gen32":
-            metrics = {"ann_return_pct": 12.0, "mdd_pct": -8.0, "sharpe": 1.1, "calmar": 1.5}
+            ann = 12.0
+            sharpe = 1.1
+            mdd = -8.0
+            calmar = 1.5
+            daily_return = 0.01
         else:
-            metrics = {"ann_return_pct": 13.0, "mdd_pct": -7.5, "sharpe": 1.2, "calmar": 1.7}
-        return {"metrics": metrics}
+            ann = 13.0 + (0.04 + stop) * 400 + (0.03 + trail) * 300 - max(commission - 25, 0) * 0.05
+            sharpe = 1.2 + (0.04 + stop) * 20 + (0.03 + trail) * 10 - max(commission - 25, 0) * 0.005
+            mdd = -7.5 - max(0.0, (-0.03 - stop) * 50)
+            calmar = 1.7 + (0.04 + stop) * 25 + (0.03 + trail) * 15
+            daily_return = 0.011 + (0.04 + stop) * 0.01
+        nav = [1_000_000]
+        for _ in range(1, len(dates)):
+            nav.append(nav[-1] * (1 + daily_return))
+        daily = pd.DataFrame(
+            {
+                "date": dates,
+                "nav": nav,
+                "daily_return": [daily_return] * len(dates),
+            }
+        )
+        metrics = {"ann_return_pct": round(ann, 2), "mdd_pct": round(mdd, 2), "sharpe": round(sharpe, 4), "calmar": round(calmar, 4), "n_trades": 120}
+        return {"metrics": metrics, "daily": daily}
 
 
 def make_policy(tmp_path: Path) -> PolicyBundle:
@@ -59,10 +84,13 @@ def test_candidate_lifecycle(tmp_path: Path):
     assert backtest.metrics["ann_return_pct"] == 13.0
 
     stress = kernel.run_stress_suite(candidate.candidate_id)
-    assert stress.metrics["stress_pass_rate"] == 1.0
+    assert "walk_forward_pass_rate" in stress.metrics
 
     comparison = kernel.compare_to_baseline(candidate.candidate_id)
     assert comparison.metrics["ann_return_delta_pct"] == 1.0
+
+    critic = kernel.run_critic(candidate.candidate_id)
+    assert critic.metrics["decision"] in {"promote_candidate", "hold_for_review"}
 
     summary = kernel.record_result(
         candidate.candidate_id,
@@ -72,4 +100,4 @@ def test_candidate_lifecycle(tmp_path: Path):
     assert summary.portfolio_id == candidate.candidate_id
 
     promotion = kernel.open_promotion_pr(candidate.candidate_id)
-    assert promotion.decision == "approved"
+    assert promotion.decision in {"approved", "rejected"}

@@ -1,0 +1,12 @@
+{
+  "ann_return_delta_pct": 0.65,
+  "calmar_delta": 1.203,
+  "critic_decision": "hold_for_review",
+  "decision": "rejected",
+  "mdd_delta_pct": 4.02,
+  "redundancy_pass": false,
+  "sensitivity_pass": false,
+  "sharpe_delta": 0.2995,
+  "stress_pass_rate": 1.0,
+  "walk_forward_pass_rate": 0.0
+}

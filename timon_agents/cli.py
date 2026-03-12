@@ -58,6 +58,9 @@ def main() -> None:
     evaluate.add_argument("candidate_id")
     evaluate.add_argument("--end", default="2099-12-31")
 
+    critic = sub.add_parser("critic-review")
+    critic.add_argument("candidate_id")
+
     promote = sub.add_parser("open-promotion")
     promote.add_argument("candidate_id")
 
@@ -223,6 +226,11 @@ def main() -> None:
                 indent=2,
             )
         )
+        return
+
+    if args.command == "critic-review":
+        critic = kernel.run_critic(args.candidate_id)
+        print(json.dumps(critic.to_dict(), indent=2))
         return
 
     if args.command == "open-promotion":

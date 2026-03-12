@@ -7,6 +7,7 @@ from typing import Any
 
 import yaml
 
+from .analytics import compute_metrics_from_daily, daily_return_correlation, split_walk_forward_windows
 from .models import (
     CandidateRecord,
     DataRFCRecord,
@@ -36,6 +37,16 @@ class AgentKernel:
         self.workspace_root = policy.workspace_root
         self.candidates_root = self.workspace_root / "candidates"
         self.research_root = self.workspace_root / "research"
+
+    def _candidate_manifest(self, candidate_id: str) -> tuple[CandidateRecord, dict[str, Any]]:
+        candidate = self.state_store.get_candidate(candidate_id)
+        with open(candidate.manifest_path) as handle:
+            manifest = yaml.safe_load(handle) or {}
+        return candidate, manifest
+
+    def _stress_record_is_legacy(self, record: EvaluationRecord) -> bool:
+        required = {"walk_forward_pass_rate", "sensitivity_pass", "redundancy_pass", "critic_flags"}
+        return not required.issubset(set(record.metrics.keys()))
 
     def create_candidate(self, manifest_id: str, patch: dict[str, Any], metadata: dict[str, Any] | None = None) -> CandidateRecord:
         self.policy.check_tool_allowed("create_candidate")
@@ -96,14 +107,90 @@ class AgentKernel:
         prior = self.state_store.list_evaluations(candidate_id, kind="backtest")
         if not prior:
             raise PolicyError("Stress suite requires a recorded backtest first")
-
+        candidate, manifest = self._candidate_manifest(candidate_id)
+        candidate_result = self.project.run_manifest(manifest)
+        baseline_result = self.project.run_portfolio(candidate.baseline_id)
         metrics = prior[-1].metrics
+        base_commission = manifest.get("engine", {}).get("commission_bps", 25)
+
+        cost_manifest = json.loads(json.dumps(manifest))
+        cost_manifest.setdefault("engine", {})["commission_bps"] = base_commission + 10
+        cost_result = self.project.run_manifest(cost_manifest)
+
+        slippage_manifest = json.loads(json.dumps(manifest))
+        slippage_manifest.setdefault("engine", {})["commission_bps"] = base_commission + 25
+        slippage_result = self.project.run_manifest(slippage_manifest)
+
+        stop = manifest.get("risk", {}).get("stop")
+        trail = manifest.get("risk", {}).get("trail")
+        sensitivity_runs = []
+        for delta in (-0.002, 0.002):
+            sensitivity_manifest = json.loads(json.dumps(manifest))
+            sensitivity_manifest.setdefault("risk", {})
+            if stop is not None:
+                sensitivity_manifest["risk"]["stop"] = round(stop + delta, 4)
+            if trail is not None:
+                sensitivity_manifest["risk"]["trail"] = round(trail + delta, 4)
+            sensitivity_runs.append(self.project.run_manifest(sensitivity_manifest))
+
+        walk_forward_metrics = [
+            compute_metrics_from_daily(window)
+            for window in split_walk_forward_windows(candidate_result["daily"], windows=3)
+        ]
+        walk_forward_passes = [
+            metrics_slice["ann_return_pct"] > 0 and metrics_slice["mdd_pct"] >= -20.0
+            for metrics_slice in walk_forward_metrics
+        ]
+        sensitivity_ann_deltas = [
+            round(run["metrics"].get("ann_return_pct", 0.0) - metrics.get("ann_return_pct", 0.0), 4)
+            for run in sensitivity_runs
+        ]
+        sensitivity_calmar_deltas = [
+            round(run["metrics"].get("calmar", 0.0) - metrics.get("calmar", 0.0), 4)
+            for run in sensitivity_runs
+        ]
+        baseline_corr = daily_return_correlation(candidate_result["daily"], baseline_result["daily"])
+        trades_per_year = round(
+            metrics.get("n_trades", 0.0) / max(len(candidate_result["daily"]) / 252.0, 1 / 252.0),
+            2,
+        )
+        cost_ann_delta = round(cost_result["metrics"].get("ann_return_pct", 0.0) - metrics.get("ann_return_pct", 0.0), 4)
+        slippage_ann_delta = round(
+            slippage_result["metrics"].get("ann_return_pct", 0.0) - metrics.get("ann_return_pct", 0.0),
+            4,
+        )
+        cost_pass = cost_ann_delta > -2.0
+        slippage_pass = slippage_ann_delta > -4.0
+        walk_forward_pass_rate = round(sum(1 for passed in walk_forward_passes if passed) / max(len(walk_forward_passes), 1), 4)
+        walk_forward_pass = walk_forward_pass_rate >= 0.67
+        sensitivity_pass = min(sensitivity_ann_deltas or [0.0]) > -2.5 and min(sensitivity_calmar_deltas or [0.0]) > -1.0
+        redundancy_pass = baseline_corr < 0.995
+        critic_flags = {
+            "cost_pass": cost_pass,
+            "slippage_pass": slippage_pass,
+            "walk_forward_pass": walk_forward_pass,
+            "sensitivity_pass": sensitivity_pass,
+            "redundancy_pass": redundancy_pass,
+        }
+        stress_pass_rate = round(sum(1 for passed in critic_flags.values() if passed) / len(critic_flags), 4)
         stress_metrics = {
             "base_ann_return_pct": metrics.get("ann_return_pct"),
             "base_mdd_pct": metrics.get("mdd_pct"),
-            "stress_pass_rate": 1.0 if metrics.get("calmar", 0.0) >= 1.0 else 0.0,
-            "cost_perturbation_pass": metrics.get("ann_return_pct", 0.0) >= 0.0,
-            "slippage_perturbation_pass": metrics.get("sharpe", 0.0) >= 0.0,
+            "cost_ann_delta_pct": cost_ann_delta,
+            "slippage_ann_delta_pct": slippage_ann_delta,
+            "cost_perturbation_pass": cost_pass,
+            "slippage_perturbation_pass": slippage_pass,
+            "walk_forward_metrics": walk_forward_metrics,
+            "walk_forward_pass_rate": walk_forward_pass_rate,
+            "walk_forward_pass": walk_forward_pass,
+            "sensitivity_ann_deltas": sensitivity_ann_deltas,
+            "sensitivity_calmar_deltas": sensitivity_calmar_deltas,
+            "sensitivity_pass": sensitivity_pass,
+            "baseline_daily_return_corr": round(baseline_corr, 4),
+            "redundancy_pass": redundancy_pass,
+            "trades_per_year": trades_per_year,
+            "stress_pass_rate": stress_pass_rate,
+            "critic_flags": critic_flags,
         }
         artifact_dir = self.research_root / "evaluations" / candidate_id
         artifact_dir.mkdir(parents=True, exist_ok=True)
@@ -117,6 +204,59 @@ class AgentKernel:
             baseline_id=baseline.baseline_id,
             kind="stress",
             metrics=stress_metrics,
+            artifact_path=str(artifact_path),
+            created_at=utc_now(),
+        )
+        self.state_store.save_evaluation(record)
+        return record
+
+    def run_critic(self, candidate_id: str) -> EvaluationRecord:
+        self.policy.check_tool_allowed("run_stress_suite")
+        comparisons = self.state_store.list_evaluations(candidate_id, kind="comparison")
+        stress = self.state_store.list_evaluations(candidate_id, kind="stress")
+        if not comparisons or not stress:
+            raise PolicyError("Critic review requires comparison and stress artifacts")
+        if self._stress_record_is_legacy(stress[-1]):
+            stress = [self.run_stress_suite(candidate_id)]
+
+        comparison = comparisons[-1].metrics
+        stress_metrics = stress[-1].metrics
+        decision = "promote_candidate"
+        concerns: list[str] = []
+        if comparison.get("ann_return_delta_pct", 0.0) <= 0:
+            concerns.append("ann_return_delta_non_positive")
+        if comparison.get("sharpe_delta", 0.0) <= 0:
+            concerns.append("sharpe_delta_non_positive")
+        if not stress_metrics.get("walk_forward_pass", False):
+            concerns.append("walk_forward_failed")
+        if not stress_metrics.get("sensitivity_pass", False):
+            concerns.append("sensitivity_failed")
+        if not stress_metrics.get("redundancy_pass", False):
+            concerns.append("too_correlated_with_baseline")
+        if concerns:
+            decision = "hold_for_review"
+
+        critic_metrics = {
+            "decision": decision,
+            "concerns": concerns,
+            "summary": (
+                "Candidate improved baseline on return, Sharpe, and drawdown."
+                if not concerns
+                else "Candidate has unresolved concerns and should remain in sandbox."
+            ),
+        }
+        artifact_dir = self.research_root / "evaluations" / candidate_id
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        artifact_path = artifact_dir / "critic_review.json"
+        with artifact_path.open("w") as handle:
+            json.dump(critic_metrics, handle, indent=2, sort_keys=True)
+
+        record = EvaluationRecord(
+            evaluation_id=f"critic_{uuid.uuid4().hex[:10]}",
+            candidate_id=candidate_id,
+            baseline_id=self.state_store.get_candidate(candidate_id).baseline_id,
+            kind="critic",
+            metrics=critic_metrics,
             artifact_path=str(artifact_path),
             created_at=utc_now(),
         )
@@ -236,23 +376,43 @@ class AgentKernel:
         candidate = self.state_store.get_candidate(candidate_id)
         comparisons = self.state_store.list_evaluations(candidate_id, kind="comparison")
         stress = self.state_store.list_evaluations(candidate_id, kind="stress")
+        critic = self.state_store.list_evaluations(candidate_id, kind="critic")
         if not comparisons or not stress:
             raise PolicyError("Promotion bundle requires comparison and stress artifacts")
+        if self._stress_record_is_legacy(stress[-1]):
+            stress = [self.run_stress_suite(candidate_id)]
+            critic = []
+        if not critic:
+            critic_record = self.run_critic(candidate_id)
+            critic = [critic_record]
 
         gates = self.policy.promotion_gates.get("gates", {})
         comparison_metrics = comparisons[-1].metrics
         stress_metrics = stress[-1].metrics
+        critic_metrics = critic[-1].metrics
         gate_report = {
             "ann_return_delta_pct": comparison_metrics.get("ann_return_delta_pct", 0.0),
             "sharpe_delta": comparison_metrics.get("sharpe_delta", 0.0),
             "calmar_delta": comparison_metrics.get("calmar_delta", 0.0),
             "mdd_delta_pct": comparison_metrics.get("mdd_delta_pct", 0.0),
             "stress_pass_rate": stress_metrics.get("stress_pass_rate", 0.0),
+            "walk_forward_pass_rate": stress_metrics.get("walk_forward_pass_rate", 0.0),
+            "sensitivity_pass": stress_metrics.get("sensitivity_pass", False),
+            "redundancy_pass": stress_metrics.get("redundancy_pass", False),
+            "critic_decision": critic_metrics.get("decision"),
             "decision": "approved",
         }
         if gate_report["ann_return_delta_pct"] < gates["ann_return_delta_pct"]["value"]:
             gate_report["decision"] = "rejected"
+        if gate_report["sharpe_delta"] < gates["sharpe_delta"]["value"]:
+            gate_report["decision"] = "rejected"
+        if gate_report["calmar_delta"] < gates["calmar_delta"]["value"]:
+            gate_report["decision"] = "rejected"
         if gate_report["stress_pass_rate"] < gates["stress_pass_rate"]["value"]:
+            gate_report["decision"] = "rejected"
+        if not gate_report["sensitivity_pass"] or not gate_report["redundancy_pass"]:
+            gate_report["decision"] = "rejected"
+        if gate_report["critic_decision"] != "promote_candidate":
             gate_report["decision"] = "rejected"
 
         bundle_dir = self.research_root / "promotion" / candidate_id

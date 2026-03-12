@@ -36,6 +36,7 @@ This keeps AI fully inside the `TimonAgents` sandbox. Promotion into `TimonSigna
 Open a promotion bundle for a winning candidate:
 
 ```bash
+python -m timon_agents.cli critic-review gen32_cand_59726aa8
 python -m timon_agents.cli open-promotion gen32_cand_59726aa8
 ```
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import sys
+import tempfile
 from dataclasses import asdict, is_dataclass
 from pathlib import Path
 from typing import Any
@@ -57,6 +58,13 @@ class SignalLabProject:
         with path.open("w") as handle:
             yaml.safe_dump(manifest, handle, sort_keys=False)
         return path
+
+    def run_manifest(self, manifest: dict[str, Any], end: str = "2099-12-31") -> dict[str, Any]:
+        manifest_id = manifest["id"]
+        with tempfile.TemporaryDirectory(prefix="timon_agents_manifest_") as tmpdir:
+            out_dir = Path(tmpdir)
+            self.write_candidate_manifest(manifest_id, manifest, out_dir)
+            return self.run_portfolio(manifest_id, portfolios_dir=out_dir, end=end)
 
     def run_portfolio(self, manifest_id: str, portfolios_dir: Path | None = None, end: str = "2099-12-31") -> dict[str, Any]:
         from engine import PriceStore
