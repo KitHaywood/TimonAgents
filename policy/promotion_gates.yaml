@@ -1,0 +1,24 @@
+gates:
+  ann_return_delta_pct:
+    op: ">="
+    value: 0.5
+  sharpe_delta:
+    op: ">="
+    value: 0.05
+  calmar_delta:
+    op: ">="
+    value: 0.05
+  mdd_delta_pct:
+    op: ">="
+    value: 0.0
+  turnover_max_pct:
+    op: "<="
+    value: 18.0
+  stress_pass_rate:
+    op: ">="
+    value: 0.8
+required_artifacts:
+  - candidate_manifest
+  - baseline_comparison
+  - stress_suite
+  - research_summary

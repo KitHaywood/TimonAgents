@@ -1,0 +1,15 @@
+automatic_sources:
+  - name: existing_signal_lab_prices
+    type: internal
+    mode: read_only
+manual_review_required:
+  - macro_series
+  - alternative_data
+  - vendor_api
+checks:
+  - source_reliability
+  - point_in_time_availability
+  - revision_policy
+  - coverage
+  - release_lag
+  - leakage_risk

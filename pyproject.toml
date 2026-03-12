@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "timon-agents"
+version = "0.1.0"
+description = "Governed agent harness for TimonSignalLab research workers"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["timon_agents*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

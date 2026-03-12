@@ -1,0 +1,26 @@
+roles:
+  planner:
+    responsibilities:
+      - update_research_state
+      - choose_next_experiments
+      - maintain_summary
+  tuner:
+    responsibilities:
+      - generate_bounded_candidates
+      - run_backtests
+      - record_metrics
+  critic:
+    responsibilities:
+      - inspect_overfit
+      - inspect_stability
+      - inspect_parameter_sensitivity
+  data_scout:
+    responsibilities:
+      - draft_data_rfc
+      - state_mechanism
+      - estimate_leakage_risk
+  gatekeeper:
+    responsibilities:
+      - evaluate_promotion_gates
+      - assemble_promotion_bundle
+      - require_human_review

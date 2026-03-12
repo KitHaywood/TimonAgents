@@ -1,0 +1,22 @@
+tools:
+  create_candidate:
+    description: Create a candidate manifest in the agent workspace from a baseline portfolio and bounded patch.
+    human_approval_required: false
+  run_backtest:
+    description: Run a deterministic backtest for a candidate or baseline manifest.
+    human_approval_required: false
+  run_stress_suite:
+    description: Run a fixed robustness pack around a candidate.
+    human_approval_required: false
+  compare_to_baseline:
+    description: Compare a candidate evaluation against a selected baseline.
+    human_approval_required: false
+  record_result:
+    description: Persist metrics, artifacts, and narrative updates into the curated state store.
+    human_approval_required: false
+  request_new_data:
+    description: Open a structured data RFC for human review.
+    human_approval_required: true
+  open_promotion_pr:
+    description: Create a promotion bundle for human review and downstream PR creation.
+    human_approval_required: true

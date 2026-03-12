@@ -1,0 +1,45 @@
+version: 1
+project_name: Timon Agent Research Harness
+signal_lab_root: /home/kit/TimonSignalLab
+workspace_root: /home/kit/TimonAgents/workspace
+external_read_only_roots:
+  - /home/kit/TimonSignalLab
+mutable_paths:
+  - workspace/candidates
+  - workspace/research
+immutable_paths:
+  - /home/kit/TimonSignalLab/reports/output
+  - /home/kit/TimonSignalLab/checkpoints
+  - /home/kit/TimonSignalLab/data/prices
+allowed_manifest_sections:
+  - description
+  - generation
+  - signal
+  - allocator
+  - risk
+  - engine
+  - regime
+candidate_status: paper
+promotion_flow:
+  - research
+  - candidate
+  - shadow
+  - live
+budget:
+  max_daily_llm_usd: 20.0
+  max_daily_experiment_cost_usd: 150.0
+  max_daily_backtests: 40
+human_approval:
+  required_actions:
+    - request_new_data
+    - open_promotion_pr
+    - edit_production_code
+  forbidden_actions:
+    - mutate_live_manifests
+    - direct_deploy
+    - raw_shell_on_signal_lab
+notes:
+  - Research agents may mutate candidate manifests and RFC artifacts only.
+  - Production manifests remain read-only until a human promotes a candidate.
+  - TimonSignalLab is currently mounted as an external read-only dependency.
+  - If research is later migrated into TimonAgents, update root paths here rather than changing the tool contract.

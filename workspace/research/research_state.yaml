@@ -1,0 +1,17 @@
+portfolio_id: null
+baseline_manifest: null
+current_thesis:
+  statement: ""
+  confidence: 0.0
+  evidence_runs: []
+search_frontier:
+  promising_regions: []
+  dead_regions: []
+hard_constraints:
+  max_turnover: 18.0
+  max_sector_weight: 25.0
+  max_gross: 1.0
+  allowed_inputs:
+    - existing_signal_lab_prices
+open_questions: []
+next_actions: []
