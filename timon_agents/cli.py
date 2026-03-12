@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -26,6 +27,20 @@ def main() -> None:
     create.add_argument("baseline_id")
     create.add_argument("patch_file")
 
+    trial = sub.add_parser("trial-run")
+    trial.add_argument("baseline_id")
+    trial.add_argument("patch_file")
+    trial.add_argument("--end", default="2099-12-31")
+
+    batch = sub.add_parser("batch-trial")
+    batch.add_argument("baseline_id")
+    batch.add_argument("patch_dir")
+    batch.add_argument("--end", default="2099-12-31")
+
+    evaluate = sub.add_parser("evaluate-candidate")
+    evaluate.add_argument("candidate_id")
+    evaluate.add_argument("--end", default="2099-12-31")
+
     data_rfc = sub.add_parser("request-data")
     data_rfc.add_argument("payload_file")
 
@@ -37,6 +52,105 @@ def main() -> None:
             patch = yaml.safe_load(handle) or {}
         record = kernel.create_candidate(args.baseline_id, patch)
         print(json.dumps(record.to_dict(), indent=2))
+        return
+
+    if args.command == "trial-run":
+        with open(args.patch_file) as handle:
+            patch = yaml.safe_load(handle) or {}
+        candidate = kernel.create_candidate(args.baseline_id, patch)
+        backtest = kernel.run_backtest(candidate.candidate_id, end=args.end)
+        stress = kernel.run_stress_suite(candidate.candidate_id)
+        comparison = kernel.compare_to_baseline(candidate.candidate_id)
+        state = kernel.record_result(
+            candidate.candidate_id,
+            thesis={
+                "statement": f"Trial run for {candidate.candidate_id} from baseline {args.baseline_id}",
+                "confidence": 0.5,
+                "evidence_runs": [backtest.evaluation_id, stress.evaluation_id, comparison.evaluation_id],
+            },
+            next_actions=[
+                {"type": "review_results", "candidate_id": candidate.candidate_id},
+                {"type": "promotion_gate_check", "candidate_id": candidate.candidate_id},
+            ],
+        )
+        print(
+            json.dumps(
+                {
+                    "candidate": candidate.to_dict(),
+                    "backtest": backtest.to_dict(),
+                    "stress": stress.to_dict(),
+                    "comparison": comparison.to_dict(),
+                    "research_state": state.to_dict(),
+                },
+                indent=2,
+            )
+        )
+        return
+
+    if args.command == "batch-trial":
+        patch_dir = Path(args.patch_dir)
+        patch_files = sorted(patch_dir.glob("*.yaml"))
+        if not patch_files:
+            raise SystemExit(f"No patch files found in {patch_dir}")
+
+        summaries = []
+        for patch_file in patch_files:
+            with patch_file.open() as handle:
+                patch = yaml.safe_load(handle) or {}
+            candidate = kernel.create_candidate(args.baseline_id, patch, metadata={"patch_file": str(patch_file)})
+            backtest = kernel.run_backtest(candidate.candidate_id, end=args.end)
+            stress = kernel.run_stress_suite(candidate.candidate_id)
+            comparison = kernel.compare_to_baseline(candidate.candidate_id)
+            summaries.append(
+                {
+                    "patch_file": str(patch_file),
+                    "candidate_id": candidate.candidate_id,
+                    "ann_return_delta_pct": comparison.metrics.get("ann_return_delta_pct"),
+                    "sharpe_delta": comparison.metrics.get("sharpe_delta"),
+                    "calmar_delta": comparison.metrics.get("calmar_delta"),
+                    "mdd_delta_pct": comparison.metrics.get("mdd_delta_pct"),
+                    "stress_pass_rate": stress.metrics.get("stress_pass_rate"),
+                    "artifact_path": comparison.artifact_path,
+                }
+            )
+
+        # Higher ann/sharpe first, then risk improvements.
+        summaries.sort(
+            key=lambda row: (
+                row["ann_return_delta_pct"],
+                row["sharpe_delta"],
+                row["calmar_delta"],
+                row["mdd_delta_pct"],
+            ),
+            reverse=True,
+        )
+        out_dir = kernel.policy.workspace_root / "research" / "batch_trials"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_json = out_dir / f"{args.baseline_id}_batch_summary.json"
+        out_csv = out_dir / f"{args.baseline_id}_batch_summary.csv"
+        with out_json.open("w") as handle:
+            json.dump(summaries, handle, indent=2)
+        with out_csv.open("w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(summaries[0].keys()))
+            writer.writeheader()
+            writer.writerows(summaries)
+        print(json.dumps({"summary_json": str(out_json), "summary_csv": str(out_csv), "results": summaries}, indent=2))
+        return
+
+    if args.command == "evaluate-candidate":
+        backtest = kernel.run_backtest(args.candidate_id, end=args.end)
+        stress = kernel.run_stress_suite(args.candidate_id)
+        comparison = kernel.compare_to_baseline(args.candidate_id)
+        print(
+            json.dumps(
+                {
+                    "backtest": backtest.to_dict(),
+                    "stress": stress.to_dict(),
+                    "comparison": comparison.to_dict(),
+                },
+                indent=2,
+            )
+        )
         return
 
     if args.command == "request-data":

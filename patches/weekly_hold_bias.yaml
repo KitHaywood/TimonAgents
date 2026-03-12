@@ -1,0 +1,4 @@
+engine:
+  min_hold_days: 5
+risk:
+  penalty_box_days: 21

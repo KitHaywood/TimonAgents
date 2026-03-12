@@ -27,6 +27,7 @@ This repository is the governed control plane for agentic TimonSignalLab researc
 
 - `policy/constitution.yaml`: hard boundaries, budget, mutation permissions, and approval rules.
 - `policy/promotion_gates.yaml`: objective thresholds for promotion bundles.
+- `patches/`: starter YAML patch files for manual candidate creation.
 - `timon_agents/kernel.py`: deterministic agent tool surface.
 - `timon_agents/state_store.py`: SQLite ledger and append-only journal.
 - `workspace/`: candidate manifests, RFCs, research state, and promotion bundles.

@@ -1,4 +1,6 @@
 # Research Summary
 
-- No candidate has been promoted yet.
-- Use `record_result` to update the structured state and regenerate this summary.
+- Candidate: gen32_cand_7a9b6eff
+- Baseline: gen32
+- Latest ann delta: -0.46
+- Thesis: Trial run for gen32_cand_7a9b6eff from baseline gen32

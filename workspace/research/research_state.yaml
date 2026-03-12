@@ -1,17 +1,30 @@
-portfolio_id: null
-baseline_manifest: null
+portfolio_id: gen32_cand_7a9b6eff
+baseline_manifest: portfolios/gen32.yaml
 current_thesis:
-  statement: ""
-  confidence: 0.0
-  evidence_runs: []
+  statement: Trial run for gen32_cand_7a9b6eff from baseline gen32
+  confidence: 0.5
+  evidence_runs:
+  - eval_5e0fbd8bab
+  - stress_6c2677a2dc
+  - cmp_b7afc158b0
 search_frontier:
-  promising_regions: []
+  promising_regions:
+  - statement: Trial run for gen32_cand_7a9b6eff from baseline gen32
+    confidence: 0.5
+    evidence_runs:
+    - eval_5e0fbd8bab
+    - stress_6c2677a2dc
+    - cmp_b7afc158b0
   dead_regions: []
 hard_constraints:
   max_turnover: 18.0
-  max_sector_weight: 25.0
-  max_gross: 1.0
   allowed_inputs:
-    - existing_signal_lab_prices
+  - name: existing_signal_lab_prices
+    type: internal
+    mode: read_only
 open_questions: []
-next_actions: []
+next_actions:
+- type: review_results
+  candidate_id: gen32_cand_7a9b6eff
+- type: promotion_gate_check
+  candidate_id: gen32_cand_7a9b6eff

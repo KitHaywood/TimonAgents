@@ -1,0 +1,4 @@
+signal:
+  mom_threshold: 0.08
+risk:
+  stop: -0.05

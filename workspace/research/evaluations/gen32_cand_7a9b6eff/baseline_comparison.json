@@ -1,0 +1,14 @@
+{
+  "ann_return_delta_pct": -0.46,
+  "baseline_ann_return_pct": 23.42,
+  "baseline_calmar": 2.0417,
+  "baseline_mdd_pct": -11.47,
+  "baseline_sharpe": 2.1197,
+  "calmar_delta": 0.4053,
+  "candidate_ann_return_pct": 22.96,
+  "candidate_calmar": 2.447,
+  "candidate_mdd_pct": -9.38,
+  "candidate_sharpe": 2.1041,
+  "mdd_delta_pct": 2.09,
+  "sharpe_delta": -0.0156
+}
