@@ -1,0 +1,61 @@
+id: gen32_cand_9b0cafd0
+name: TIMS Gen32 Candidate
+description: "Composite V3 + ScoreWeighted c=2.0 \u2014 diversified S&P 500 momentum"
+generation: 32
+status: paper
+universe:
+  csv: data/snp500_top50_universe.csv
+  defensives: _default
+signal:
+  mode: composite_v3
+  weights:
+    momentum: 0.45
+    pacman: 0.15
+    mario: 0.1
+    ewlsr: 0.1
+    trend_persist: 0.1
+    vol_d2: 0.1
+  momentum_lookback: 252
+  momentum_skip: 21
+  mom_threshold: 0.05
+  require_abs_positive: false
+  ewlsr_col: ewlsr_w10_l01
+allocator:
+  type: score_weighted
+  max_positions: 20
+  min_positions: 10
+  concentration: 2.0
+  vol_blend: 0.2
+  max_position_pct: 0.15
+  min_position_pct: 0.02
+  invest_pct: 0.95
+risk:
+  stop: -0.0325
+  hurdle: 0.03
+  trail: -0.0225
+  tighten_deg: 0.4
+  tighten_bad: 0.2
+  size_mult_bad: 0.5
+  penalty_box_days: 14
+engine:
+  start: '2006-01-01'
+  initial_nav: 1000000
+  commission_bps: 25
+  min_hold_days: 3
+  top_n_signals: 20
+  rebalance_freq: weekly
+  fill_at_close: true
+fees:
+  mgmt_fee_pct: 0.0
+  perf_fee_pct: 0.1
+  hurdle_pct: 0.03
+  retention_pct: 0.5
+  cadence: monthly
+  cash_interest_pct: 0.0175
+output:
+  db_name: gen32.db
+  pdf_prefix: TIMS_DAILY
+  gdrive_remote: tims-gdrive
+  gdrive_folder: 05 Daily Reports
+  report_title: Timon Investment Daily Signals Report
+  report_subtitle: "Gen32 \u2014 Diversified Momentum"

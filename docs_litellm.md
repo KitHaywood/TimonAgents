@@ -30,3 +30,17 @@ python -m timon_agents.cli ai-trial-run gen32 patches/risk_tighter_stop.yaml --p
 ```
 
 This keeps AI fully inside the `TimonAgents` sandbox. Promotion into `TimonSignalLab` remains human-gated.
+
+## Next commands
+
+Open a promotion bundle for a winning candidate:
+
+```bash
+python -m timon_agents.cli open-promotion gen32_cand_59726aa8
+```
+
+Run a short AI batch around a strong seed region:
+
+```bash
+python -m timon_agents.cli ai-batch-run gen32 patches/risk_tighter_stop.yaml --provider litellm --iterations 3 --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}"
+```

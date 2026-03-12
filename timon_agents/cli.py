@@ -8,7 +8,7 @@ from pathlib import Path
 
 import yaml
 
-from .agent import ai_trial_run, load_dotenv
+from .agent import ai_batch_run, ai_trial_run, load_dotenv
 from .kernel import AgentKernel
 from .policy import PolicyBundle
 from .providers import LiteLLMGateway, StaticGateway
@@ -47,9 +47,19 @@ def main() -> None:
     ai_trial.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "openai/gpt-4o-mini"))
     ai_trial.add_argument("--provider", choices=["litellm", "static"], default="litellm")
 
+    ai_batch = sub.add_parser("ai-batch-run")
+    ai_batch.add_argument("baseline_id")
+    ai_batch.add_argument("seed_patch_file")
+    ai_batch.add_argument("--iterations", type=int, default=3)
+    ai_batch.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "openai/gpt-4o-mini"))
+    ai_batch.add_argument("--provider", choices=["litellm", "static"], default="litellm")
+
     evaluate = sub.add_parser("evaluate-candidate")
     evaluate.add_argument("candidate_id")
     evaluate.add_argument("--end", default="2099-12-31")
+
+    promote = sub.add_parser("open-promotion")
+    promote.add_argument("candidate_id")
 
     data_rfc = sub.add_parser("request-data")
     data_rfc.add_argument("payload_file")
@@ -169,6 +179,36 @@ def main() -> None:
         print(json.dumps(result, indent=2))
         return
 
+    if args.command == "ai-batch-run":
+        if args.provider == "static":
+            gateway = StaticGateway(
+                content=json.dumps(
+                    {
+                        "patch": {"risk": {"stop": -0.034, "trail": -0.024}},
+                        "rationale": "Refine the winning risk region conservatively.",
+                    }
+                )
+            )
+        else:
+            gateway = LiteLLMGateway(temperature=0.2, response_format={"type": "json_object"})
+        results = list(
+            ai_batch_run(
+                kernel=kernel,
+                gateway=gateway,
+                model=args.model,
+                baseline_id=args.baseline_id,
+                seed_patch_file=args.seed_patch_file,
+                iterations=args.iterations,
+            )
+        )
+        out_dir = kernel.policy.workspace_root / "research" / "ai_batch_runs"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_path = out_dir / f"{args.baseline_id}_ai_batch.json"
+        with out_path.open("w") as handle:
+            json.dump(results, handle, indent=2)
+        print(json.dumps({"results_path": str(out_path), "results": results}, indent=2))
+        return
+
     if args.command == "evaluate-candidate":
         backtest = kernel.run_backtest(args.candidate_id, end=args.end)
         stress = kernel.run_stress_suite(args.candidate_id)
@@ -183,6 +223,11 @@ def main() -> None:
                 indent=2,
             )
         )
+        return
+
+    if args.command == "open-promotion":
+        bundle = kernel.open_promotion_pr(args.candidate_id)
+        print(json.dumps(bundle.to_dict(), indent=2))
         return
 
     if args.command == "request-data":

@@ -1,0 +1,317 @@
+[
+  {
+    "llm_response": {
+      "provider": "litellm",
+      "model": "openai/gpt-4o-mini",
+      "content": "{\n  \"patch\": {\n    \"risk\": {\n      \"stop\": -0.0325,\n      \"trail\": -0.0225\n    }\n  },\n  \"rationale\": \"Adjusted stop and trail values to further tighten risk management while maintaining a balance between drawdown and return potential.\"\n}"
+    },
+    "candidate": {
+      "candidate_id": "gen32_cand_9b0cafd0",
+      "baseline_id": "gen32",
+      "manifest_path": "/home/kit/TimonAgents/workspace/candidates/gen32_cand_9b0cafd0/gen32_cand_9b0cafd0.yaml",
+      "created_at": "2026-03-12T22:52:56+00:00",
+      "status": "candidate",
+      "patch": {
+        "risk": {
+          "stop": -0.0325,
+          "trail": -0.0225
+        }
+      },
+      "metadata": {
+        "baseline_name": "TIMS Gen32",
+        "rationale": "Adjusted stop and trail values to further tighten risk management while maintaining a balance between drawdown and return potential.",
+        "seed_patch_file": "patches/risk_tighter_stop.yaml",
+        "llm_provider": "litellm",
+        "llm_model": "openai/gpt-4o-mini"
+      }
+    },
+    "backtest": {
+      "evaluation_id": "eval_af7370cbaa",
+      "candidate_id": "gen32_cand_9b0cafd0",
+      "baseline_id": "gen32",
+      "kind": "backtest",
+      "metrics": {
+        "sharpe": 2.3333,
+        "ann_return_pct": 24.41,
+        "total_return_pct": 8066.92,
+        "mdd_pct": -9.05,
+        "calmar": 2.6966,
+        "sortino": 3.6297,
+        "avg_exposure_pct": 67.95,
+        "n_trades": 3891,
+        "avg_hold_days": 10.0,
+        "win_rate_pct": 51.68,
+        "win_loss_ratio": 2.4267,
+        "total_commission": 22888432.56,
+        "final_nav": 81669158.85,
+        "initial_nav": 1000000
+      },
+      "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_9b0cafd0/backtest_metrics.json",
+      "created_at": "2026-03-12T22:54:21+00:00",
+      "notes": ""
+    },
+    "stress": {
+      "evaluation_id": "stress_fa50a31eb3",
+      "candidate_id": "gen32_cand_9b0cafd0",
+      "baseline_id": "gen32",
+      "kind": "stress",
+      "metrics": {
+        "base_ann_return_pct": 24.41,
+        "base_mdd_pct": -9.05,
+        "stress_pass_rate": 1.0,
+        "cost_perturbation_pass": true,
+        "slippage_perturbation_pass": true
+      },
+      "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_9b0cafd0/stress_suite.json",
+      "created_at": "2026-03-12T22:54:21+00:00",
+      "notes": ""
+    },
+    "comparison": {
+      "evaluation_id": "cmp_52c31ae989",
+      "candidate_id": "gen32_cand_9b0cafd0",
+      "baseline_id": "gen32",
+      "kind": "comparison",
+      "metrics": {
+        "candidate_ann_return_pct": 24.41,
+        "baseline_ann_return_pct": 23.73,
+        "ann_return_delta_pct": 0.68,
+        "candidate_sharpe": 2.3333,
+        "baseline_sharpe": 2.1456,
+        "sharpe_delta": 0.1877,
+        "candidate_calmar": 2.6966,
+        "baseline_calmar": 2.0684,
+        "calmar_delta": 0.6282,
+        "candidate_mdd_pct": -9.05,
+        "baseline_mdd_pct": -11.47,
+        "mdd_delta_pct": 2.42
+      },
+      "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_9b0cafd0/baseline_comparison.json",
+      "created_at": "2026-03-12T22:55:46+00:00",
+      "notes": ""
+    },
+    "history_entry": {
+      "candidate_id": "gen32_cand_9b0cafd0",
+      "patch": {
+        "risk": {
+          "stop": -0.0325,
+          "trail": -0.0225
+        }
+      },
+      "rationale": "Adjusted stop and trail values to further tighten risk management while maintaining a balance between drawdown and return potential.",
+      "ann_return_delta_pct": 0.68,
+      "sharpe_delta": 0.1877,
+      "calmar_delta": 0.6282,
+      "mdd_delta_pct": 2.42
+    }
+  },
+  {
+    "llm_response": {
+      "provider": "litellm",
+      "model": "openai/gpt-4o-mini",
+      "content": "{\n  \"patch\": {\n    \"risk\": {\n      \"stop\": -0.03,\n      \"trail\": -0.025\n    }\n  },\n  \"rationale\": \"Adjusted stop and trail values to tighten risk management further while aiming to enhance return potential without significantly increasing drawdown.\"\n}"
+    },
+    "candidate": {
+      "candidate_id": "gen32_cand_8990e506",
+      "baseline_id": "gen32",
+      "manifest_path": "/home/kit/TimonAgents/workspace/candidates/gen32_cand_8990e506/gen32_cand_8990e506.yaml",
+      "created_at": "2026-03-12T22:55:49+00:00",
+      "status": "candidate",
+      "patch": {
+        "risk": {
+          "stop": -0.03,
+          "trail": -0.025
+        }
+      },
+      "metadata": {
+        "baseline_name": "TIMS Gen32",
+        "rationale": "Adjusted stop and trail values to tighten risk management further while aiming to enhance return potential without significantly increasing drawdown.",
+        "seed_patch_file": "patches/risk_tighter_stop.yaml",
+        "llm_provider": "litellm",
+        "llm_model": "openai/gpt-4o-mini"
+      }
+    },
+    "backtest": {
+      "evaluation_id": "eval_808c84f58e",
+      "candidate_id": "gen32_cand_8990e506",
+      "baseline_id": "gen32",
+      "kind": "backtest",
+      "metrics": {
+        "sharpe": 2.3869,
+        "ann_return_pct": 24.51,
+        "total_return_pct": 8191.52,
+        "mdd_pct": -11.41,
+        "calmar": 2.1481,
+        "sortino": 3.5772,
+        "avg_exposure_pct": 67.59,
+        "n_trades": 3853,
+        "avg_hold_days": 10.0,
+        "win_rate_pct": 51.41,
+        "win_loss_ratio": 2.4381,
+        "total_commission": 24118671.58,
+        "final_nav": 82915175.55,
+        "initial_nav": 1000000
+      },
+      "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_8990e506/backtest_metrics.json",
+      "created_at": "2026-03-12T22:57:13+00:00",
+      "notes": ""
+    },
+    "stress": {
+      "evaluation_id": "stress_450ce0e476",
+      "candidate_id": "gen32_cand_8990e506",
+      "baseline_id": "gen32",
+      "kind": "stress",
+      "metrics": {
+        "base_ann_return_pct": 24.51,
+        "base_mdd_pct": -11.41,
+        "stress_pass_rate": 1.0,
+        "cost_perturbation_pass": true,
+        "slippage_perturbation_pass": true
+      },
+      "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_8990e506/stress_suite.json",
+      "created_at": "2026-03-12T22:57:13+00:00",
+      "notes": ""
+    },
+    "comparison": {
+      "evaluation_id": "cmp_1dc4ac320c",
+      "candidate_id": "gen32_cand_8990e506",
+      "baseline_id": "gen32",
+      "kind": "comparison",
+      "metrics": {
+        "candidate_ann_return_pct": 24.51,
+        "baseline_ann_return_pct": 23.73,
+        "ann_return_delta_pct": 0.78,
+        "candidate_sharpe": 2.3869,
+        "baseline_sharpe": 2.1456,
+        "sharpe_delta": 0.2413,
+        "candidate_calmar": 2.1481,
+        "baseline_calmar": 2.0684,
+        "calmar_delta": 0.0797,
+        "candidate_mdd_pct": -11.41,
+        "baseline_mdd_pct": -11.47,
+        "mdd_delta_pct": 0.06
+      },
+      "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_8990e506/baseline_comparison.json",
+      "created_at": "2026-03-12T22:58:38+00:00",
+      "notes": ""
+    },
+    "history_entry": {
+      "candidate_id": "gen32_cand_8990e506",
+      "patch": {
+        "risk": {
+          "stop": -0.03,
+          "trail": -0.025
+        }
+      },
+      "rationale": "Adjusted stop and trail values to tighten risk management further while aiming to enhance return potential without significantly increasing drawdown.",
+      "ann_return_delta_pct": 0.78,
+      "sharpe_delta": 0.2413,
+      "calmar_delta": 0.0797,
+      "mdd_delta_pct": 0.06
+    }
+  },
+  {
+    "llm_response": {
+      "provider": "litellm",
+      "model": "openai/gpt-4o-mini",
+      "content": "{\n  \"patch\": {\n    \"risk\": {\n      \"stop\": -0.028,\n      \"trail\": -0.022\n    }\n  },\n  \"rationale\": \"Slightly tighter stop and trail values to enhance risk management while aiming to improve return potential without significantly increasing drawdown.\"\n}"
+    },
+    "candidate": {
+      "candidate_id": "gen32_cand_3d81bb0e",
+      "baseline_id": "gen32",
+      "manifest_path": "/home/kit/TimonAgents/workspace/candidates/gen32_cand_3d81bb0e/gen32_cand_3d81bb0e.yaml",
+      "created_at": "2026-03-12T22:58:39+00:00",
+      "status": "candidate",
+      "patch": {
+        "risk": {
+          "stop": -0.028,
+          "trail": -0.022
+        }
+      },
+      "metadata": {
+        "baseline_name": "TIMS Gen32",
+        "rationale": "Slightly tighter stop and trail values to enhance risk management while aiming to improve return potential without significantly increasing drawdown.",
+        "seed_patch_file": "patches/risk_tighter_stop.yaml",
+        "llm_provider": "litellm",
+        "llm_model": "openai/gpt-4o-mini"
+      }
+    },
+    "backtest": {
+      "evaluation_id": "eval_43b3ef6b7d",
+      "candidate_id": "gen32_cand_3d81bb0e",
+      "baseline_id": "gen32",
+      "kind": "backtest",
+      "metrics": {
+        "sharpe": 2.4451,
+        "ann_return_pct": 24.38,
+        "total_return_pct": 8024.58,
+        "mdd_pct": -7.45,
+        "calmar": 3.2714,
+        "sortino": 3.8749,
+        "avg_exposure_pct": 65.74,
+        "n_trades": 3981,
+        "avg_hold_days": 9.4,
+        "win_rate_pct": 50.44,
+        "win_loss_ratio": 2.6437,
+        "total_commission": 23550952.91,
+        "final_nav": 81245783.34,
+        "initial_nav": 1000000
+      },
+      "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_3d81bb0e/backtest_metrics.json",
+      "created_at": "2026-03-12T23:00:03+00:00",
+      "notes": ""
+    },
+    "stress": {
+      "evaluation_id": "stress_0c11680f05",
+      "candidate_id": "gen32_cand_3d81bb0e",
+      "baseline_id": "gen32",
+      "kind": "stress",
+      "metrics": {
+        "base_ann_return_pct": 24.38,
+        "base_mdd_pct": -7.45,
+        "stress_pass_rate": 1.0,
+        "cost_perturbation_pass": true,
+        "slippage_perturbation_pass": true
+      },
+      "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_3d81bb0e/stress_suite.json",
+      "created_at": "2026-03-12T23:00:03+00:00",
+      "notes": ""
+    },
+    "comparison": {
+      "evaluation_id": "cmp_c27d7d141a",
+      "candidate_id": "gen32_cand_3d81bb0e",
+      "baseline_id": "gen32",
+      "kind": "comparison",
+      "metrics": {
+        "candidate_ann_return_pct": 24.38,
+        "baseline_ann_return_pct": 23.73,
+        "ann_return_delta_pct": 0.65,
+        "candidate_sharpe": 2.4451,
+        "baseline_sharpe": 2.1456,
+        "sharpe_delta": 0.2995,
+        "candidate_calmar": 3.2714,
+        "baseline_calmar": 2.0684,
+        "calmar_delta": 1.203,
+        "candidate_mdd_pct": -7.45,
+        "baseline_mdd_pct": -11.47,
+        "mdd_delta_pct": 4.02
+      },
+      "artifact_path": "/home/kit/TimonAgents/workspace/research/evaluations/gen32_cand_3d81bb0e/baseline_comparison.json",
+      "created_at": "2026-03-12T23:01:29+00:00",
+      "notes": ""
+    },
+    "history_entry": {
+      "candidate_id": "gen32_cand_3d81bb0e",
+      "patch": {
+        "risk": {
+          "stop": -0.028,
+          "trail": -0.022
+        }
+      },
+      "rationale": "Slightly tighter stop and trail values to enhance risk management while aiming to improve return potential without significantly increasing drawdown.",
+      "ann_return_delta_pct": 0.65,
+      "sharpe_delta": 0.2995,
+      "calmar_delta": 1.203,
+      "mdd_delta_pct": 4.02
+    }
+  }
+]
