@@ -15,6 +15,7 @@ This repository is the governed control plane for agentic TimonSignalLab researc
   - `request_new_data`
   - `open_promotion_pr`
 - LLM access is abstracted behind a gateway interface. `LiteLLMGateway` is the intended production path, but the base harness does not hard-depend on LiteLLM.
+- The recommended local setup uses LiteLLM as an in-process SDK, not the proxy server.
 - Temporal, Ray Tune, and W&B are modeled as optional integrations so the harness remains testable without forcing those packages into the base environment.
 
 ## How it fits TimonSignalLab

@@ -1,0 +1,76 @@
+================================================================================
+TimonSignalLab — Allocator Fine-Tune: target_vol sweep
+target_vol: ['0.3%', '0.5%', '0.7%']
+Configs: Gen19 (252d gate, s04_h05_t03) + Gen20 (blend, s04_h02_t03)
+Total runs: 18
+================================================================================
+Loading price data...
+Loaded 102 tickers
+Precomputing indicators...
+Precompute done: 10.8s
+[ 1/18] gen19_tv003   Full  Sh=1.535 Ann=8.1% MDD=-5.3% Cal=1.523 WR=57.6% T=406 (4s)
+[ 2/18] gen19_tv003   IS    Sh=0.986 Ann=2.8% MDD=-3.1% Cal=0.891 (2s)
+[ 3/18] gen19_tv003   OOS   Sh=1.972 Ann=14.2% MDD=-5.3% Cal=2.680 (3s)
+[ 4/18] gen19_tv005 ★ Full  Sh=1.537 Ann=8.1% MDD=-5.3% Cal=1.524 WR=57.6% T=406 (4s)
+[ 5/18] gen19_tv005 ★ IS    Sh=0.986 Ann=2.8% MDD=-3.1% Cal=0.891 (2s)
+[ 6/18] gen19_tv005 ★ OOS   Sh=1.977 Ann=14.3% MDD=-5.3% Cal=2.685 (3s)
+[ 7/18] gen19_tv007   Full  Sh=1.536 Ann=8.1% MDD=-5.3% Cal=1.520 WR=57.6% T=406 (4s)
+[ 8/18] gen19_tv007   IS    Sh=0.986 Ann=2.8% MDD=-3.1% Cal=0.891 (2s)
+[ 9/18] gen19_tv007   OOS   Sh=1.975 Ann=14.2% MDD=-5.3% Cal=2.678 (3s)
+[10/18] gen20_tv003   Full  Sh=1.573 Ann=9.9% MDD=-9.5% Cal=1.042 WR=56.4% T=1668 (14s)
+[11/18] gen20_tv003   IS    Sh=1.123 Ann=6.3% MDD=-9.5% Cal=0.660 (7s)
+[12/18] gen20_tv003   OOS   Sh=1.993 Ann=14.3% MDD=-5.7% Cal=2.506 (8s)
+[13/18] gen20_tv005 ★ Full  Sh=1.573 Ann=9.9% MDD=-9.5% Cal=1.042 WR=56.4% T=1668 (14s)
+[14/18] gen20_tv005 ★ IS    Sh=1.123 Ann=6.3% MDD=-9.5% Cal=0.660 (7s)
+[15/18] gen20_tv005 ★ OOS   Sh=1.993 Ann=14.3% MDD=-5.7% Cal=2.506 (8s)
+[16/18] gen20_tv007   Full  Sh=1.573 Ann=9.9% MDD=-9.5% Cal=1.042 WR=56.4% T=1668 (14s)
+[17/18] gen20_tv007   IS    Sh=1.123 Ann=6.3% MDD=-9.5% Cal=0.660 (7s)
+[18/18] gen20_tv007   OOS   Sh=1.993 Ann=14.3% MDD=-5.7% Cal=2.506 (8s)
+
+Saved: results/alloc_sweep_20260224_021734.csv
+
+==========================================================================================
+ALLOCATOR SWEEP RESULTS
+==========================================================================================
+Label                    tv%   Sh(F)  Ann%(F)  MDD%(F)  Cal(F)  Sh(OOS)  Ann%(OOS)  Cal(OOS)
+------------------------------------------------------------------------------------------
+gen19_tv003               0.3%   1.535      8.1     -5.3   1.523    1.972       14.2     2.680
+gen19_tv005            ★  0.5%   1.537      8.1     -5.3   1.524    1.977       14.3     2.685
+gen19_tv007               0.7%   1.536      8.1     -5.3   1.520    1.975       14.2     2.678
+
+gen20_tv003               0.3%   1.573      9.9     -9.5   1.042    1.993       14.3     2.506
+gen20_tv005            ★  0.5%   1.573      9.9     -9.5   1.042    1.993       14.3     2.506
+gen20_tv007               0.7%   1.573      9.9     -9.5   1.042    1.993       14.3     2.506
+
+
+======================================================================
+TARGET_VOL IMPACT vs BASELINE (tv=0.5%)
+======================================================================
+
+  GEN19:
+    tv=0.3%: Full Ann=8.1% (-0.0pp)  MDD=-5.3% (+0.0pp)  OOS Cal=2.680 (-0.005)
+    tv=0.5%: Full Ann=8.1% (+0.0pp)  MDD=-5.3% (+0.0pp)  OOS Cal=2.685 (+0.000) ← baseline
+    tv=0.7%: Full Ann=8.1% (-0.0pp)  MDD=-5.3% (+0.0pp)  OOS Cal=2.678 (-0.007)
+
+  GEN20:
+    tv=0.3%: Full Ann=9.9% (+0.0pp)  MDD=-9.5% (+0.0pp)  OOS Cal=2.506 (+0.000)
+    tv=0.5%: Full Ann=9.9% (+0.0pp)  MDD=-9.5% (+0.0pp)  OOS Cal=2.506 (+0.000) ← baseline
+    tv=0.7%: Full Ann=9.9% (+0.0pp)  MDD=-9.5% (+0.0pp)  OOS Cal=2.506 (+0.000)
+
+======================================================================
+ACCEPTANCE: Ann% improvement >= 0.5pp AND MDD >= -15%
+======================================================================
+  gen19_tv003: FAIL
+    ✗ Ann% improvement >= 0.5pp  (-0.0pp)
+    ✓ Full MDD% >= -15%          (-5.3%)
+  gen19_tv007: FAIL
+    ✗ Ann% improvement >= 0.5pp  (-0.0pp)
+    ✓ Full MDD% >= -15%          (-5.3%)
+  gen20_tv003: FAIL
+    ✗ Ann% improvement >= 0.5pp  (+0.0pp)
+    ✓ Full MDD% >= -15%          (-9.5%)
+  gen20_tv007: FAIL
+    ✗ Ann% improvement >= 0.5pp  (+0.0pp)
+    ✓ Full MDD% >= -15%          (-9.5%)
+
+Total runs: 18  |  Indicator precompute: 10.8s

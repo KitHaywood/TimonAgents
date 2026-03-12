@@ -1,0 +1,316 @@
+========================================================================================================================
+TimonSignalLab — Gen 31: Score-Weighted + Multi-Signal Blend
+  Targets: 20%+ Ann (DEALBREAKER) | <15% MDD (soft) | <20% MDD (DEALBREAKER) | ≥10 names
+  Configs: 79  |  Periods: 2  |  Total runs: 158
+========================================================================================================================
+Loading price data...
+Loaded 102 tickers
+Precomputing indicators (102 tickers, ~3-5 min)...
+  Computing indicators: 10/102 (AMZN)
+  Computing indicators: 20/102 (CL)
+  Computing indicators: 30/102 (EBAY)
+  Computing indicators: 40/102 (HON)
+  Computing indicators: 50/102 (KO)
+  Computing indicators: 60/102 (MO)
+  Computing indicators: 70/102 (ORCL)
+  Computing indicators: 80/102 (RTX)
+  Computing indicators: 90/102 (TSLA)
+  Computing indicators: 100/102 (WFC)
+Precompute done: 10.9s
+
+[  1/158]  REF_g29_vpnf_mpp25                            Full   Ann= 19.9% MDD= -11.3% Cal= 1.754 Sh=1.792 WR=57.0% T=1043 Pos= 2.9/0 Exp=  55% Churn=  55/yr (34s)
+[  2/158]  REF_g29_vpnf_mpp25                            OOS    Ann= 34.1% MDD=  -7.8% Cal= 4.366 Sh=2.478 WR=59.0% T= 575 Pos= 3.1/0 Exp=  62% Churn=  64/yr (18s)
+[  3/158]  A_c10_vb00_mpp15                              Full   Ann= 14.7% MDD= -12.0% Cal= 1.220 Sh=1.585 WR=53.3% T=2031 Pos= 5.7/0 Exp=  57% Churn= 107/yr (42s)
+[  4/158]  A_c10_vb00_mpp15                              OOS    Ann= 23.2% MDD=  -8.2% Cal= 2.851 Sh=2.117 WR=54.1% T=1131 Pos= 6.2/0 Exp=  64% Churn= 126/yr (22s)
+[  5/158]  A_c10_vb00_mpp20                              Full   Ann= 14.9% MDD= -11.5% Cal= 1.302 Sh=1.554 WR=53.6% T=1968 Pos= 5.5/0 Exp=  58% Churn= 104/yr (41s)
+[  6/158]  A_c10_vb00_mpp20                              OOS    Ann= 22.6% MDD=  -7.2% Cal= 3.157 Sh=2.023 WR=53.3% T=1095 Pos= 6.0/0 Exp=  66% Churn= 122/yr (22s)
+[  7/158]  A_c10_vb00_mpp25                              Full   Ann= 16.7% MDD= -11.2% Cal= 1.492 Sh=1.723 WR=54.9% T=1935 Pos= 5.5/0 Exp=  59% Churn= 102/yr (41s)
+[  8/158]  A_c10_vb00_mpp25                              OOS    Ann= 25.0% MDD=  -8.0% Cal= 3.111 Sh=2.204 WR=54.4% T=1083 Pos= 6.0/0 Exp=  66% Churn= 120/yr (22s)
+[  9/158]  A_c10_vb20_mpp15                              Full   Ann= 14.7% MDD= -11.9% Cal= 1.235 Sh=1.606 WR=53.5% T=2023 Pos= 5.7/0 Exp=  56% Churn= 106/yr (42s)
+[ 10/158]  A_c10_vb20_mpp15                              OOS    Ann= 21.8% MDD=  -7.2% Cal= 3.020 Sh=2.030 WR=53.1% T=1127 Pos= 6.2/0 Exp=  64% Churn= 125/yr (22s)
+[ 11/158]  A_c10_vb20_mpp20                              Full   Ann= 16.5% MDD= -11.3% Cal= 1.466 Sh=1.746 WR=54.7% T=1969 Pos= 5.6/0 Exp=  58% Churn= 104/yr (41s)
+[ 12/158]  A_c10_vb20_mpp20                              OOS    Ann= 23.2% MDD=  -7.0% Cal= 3.308 Sh=2.105 WR=53.5% T=1110 Pos= 6.0/0 Exp=  65% Churn= 123/yr (22s)
+[ 13/158]  A_c10_vb20_mpp25                              Full   Ann= 16.3% MDD= -11.3% Cal= 1.448 Sh=1.699 WR=53.1% T=1958 Pos= 5.5/0 Exp=  58% Churn= 103/yr (41s)
+[ 14/158]  A_c10_vb20_mpp25                              OOS    Ann= 23.4% MDD=  -7.1% Cal= 3.273 Sh=2.057 WR=52.8% T=1095 Pos= 6.0/0 Exp=  66% Churn= 122/yr (22s)
+[ 15/158]  A_c15_vb00_mpp15                              Full   Ann= 15.1% MDD= -11.2% Cal= 1.343 Sh=1.621 WR=53.5% T=2002 Pos= 5.6/0 Exp=  56% Churn= 105/yr (41s)
+[ 16/158]  A_c15_vb00_mpp15                              OOS    Ann= 23.4% MDD=  -7.6% Cal= 3.071 Sh=2.080 WR=54.2% T=1097 Pos= 6.1/0 Exp=  64% Churn= 122/yr (22s)
+[ 17/158]  A_c15_vb00_mpp20                              Full   Ann= 16.6% MDD= -10.2% Cal= 1.633 Sh=1.729 WR=54.5% T=1952 Pos= 5.5/0 Exp=  58% Churn= 103/yr (41s)
+[ 18/158]  A_c15_vb00_mpp20                              OOS    Ann= 23.7% MDD=  -6.8% Cal= 3.488 Sh=2.092 WR=54.2% T=1085 Pos= 5.9/0 Exp=  66% Churn= 121/yr (22s)
+[ 19/158]  A_c15_vb00_mpp25                              Full   Ann= 18.2% MDD= -10.7% Cal= 1.699 Sh=1.818 WR=54.3% T=1925 Pos= 5.5/0 Exp=  59% Churn= 101/yr (41s)
+[ 20/158]  A_c15_vb00_mpp25                              OOS    Ann= 26.9% MDD=  -6.7% Cal= 3.994 Sh=2.250 WR=54.3% T=1084 Pos= 5.9/0 Exp=  67% Churn= 120/yr (22s)
+[ 21/158]  A_c15_vb20_mpp15                              Full   Ann= 14.8% MDD= -11.9% Cal= 1.242 Sh=1.591 WR=53.8% T=2034 Pos= 5.7/0 Exp=  57% Churn= 107/yr (42s)
+[ 22/158]  A_c15_vb20_mpp15                              OOS    Ann= 21.8% MDD=  -7.0% Cal= 3.135 Sh=1.994 WR=54.0% T=1127 Pos= 6.1/0 Exp=  64% Churn= 125/yr (23s)
+[ 23/158]  A_c15_vb20_mpp20                              Full   Ann= 17.0% MDD= -11.0% Cal= 1.544 Sh=1.779 WR=54.6% T=1970 Pos= 5.6/0 Exp=  58% Churn= 104/yr (41s)
+[ 24/158]  A_c15_vb20_mpp20                              OOS    Ann= 24.8% MDD=  -7.2% Cal= 3.469 Sh=2.186 WR=53.8% T=1103 Pos= 6.0/0 Exp=  66% Churn= 123/yr (22s)
+[ 25/158]  A_c15_vb20_mpp25                              Full   Ann= 15.9% MDD= -10.9% Cal= 1.452 Sh=1.634 WR=53.8% T=1958 Pos= 5.5/0 Exp=  59% Churn= 103/yr (41s)
+[ 26/158]  A_c15_vb20_mpp25                              OOS    Ann= 24.6% MDD=  -7.8% Cal= 3.169 Sh=2.140 WR=54.0% T=1092 Pos= 5.9/0 Exp=  67% Churn= 121/yr (22s)
+[ 27/158]  A_c20_vb00_mpp15                              Full   Ann= 15.6% MDD= -11.0% Cal= 1.419 Sh=1.657 WR=54.2% T=2003 Pos= 5.6/0 Exp=  57% Churn= 105/yr (41s)
+[ 28/158]  A_c20_vb00_mpp15                              OOS    Ann= 25.6% MDD=  -6.7% Cal= 3.851 Sh=2.250 WR=55.5% T=1109 Pos= 6.1/0 Exp=  64% Churn= 123/yr (22s)
+[ 29/158]  A_c20_vb00_mpp20                              Full   Ann= 17.1% MDD= -10.4% Cal= 1.649 Sh=1.789 WR=53.9% T=1930 Pos= 5.4/0 Exp=  58% Churn= 102/yr (41s)
+[ 30/158]  A_c20_vb00_mpp20                              OOS    Ann= 24.6% MDD=  -6.8% Cal= 3.635 Sh=2.175 WR=54.1% T=1070 Pos= 5.9/0 Exp=  66% Churn= 119/yr (22s)
+[ 31/158]  A_c20_vb00_mpp25                              Full   Ann= 18.9% MDD= -10.6% Cal= 1.783 Sh=1.894 WR=54.2% T=1918 Pos= 5.4/0 Exp=  59% Churn= 101/yr (41s)
+[ 32/158]  A_c20_vb00_mpp25                              OOS    Ann= 27.7% MDD=  -8.7% Cal= 3.184 Sh=2.315 WR=53.8% T=1080 Pos= 5.8/0 Exp=  67% Churn= 120/yr (22s)
+[ 33/158]  A_c20_vb20_mpp15                              Full   Ann= 15.1% MDD= -11.4% Cal= 1.327 Sh=1.631 WR=53.5% T=2028 Pos= 5.6/0 Exp=  57% Churn= 107/yr (41s)
+[ 34/158]  A_c20_vb20_mpp15                              OOS    Ann= 23.3% MDD=  -7.0% Cal= 3.343 Sh=2.091 WR=54.1% T=1123 Pos= 6.0/0 Exp=  64% Churn= 125/yr (22s)
+[ 35/158]  A_c20_vb20_mpp20                              Full   Ann= 17.1% MDD= -10.2% Cal= 1.672 Sh=1.777 WR=54.6% T=1963 Pos= 5.5/0 Exp=  58% Churn= 103/yr (41s)
+[ 36/158]  A_c20_vb20_mpp20                              OOS    Ann= 25.4% MDD=  -7.1% Cal= 3.579 Sh=2.211 WR=54.1% T=1075 Pos= 5.9/0 Exp=  66% Churn= 119/yr (22s)
+[ 37/158]  A_c20_vb20_mpp25                              Full   Ann= 17.3% MDD=  -9.7% Cal= 1.784 Sh=1.753 WR=54.2% T=1928 Pos= 5.4/0 Exp=  59% Churn= 101/yr (40s)
+[ 38/158]  A_c20_vb20_mpp25                              OOS    Ann= 25.7% MDD=  -6.5% Cal= 3.973 Sh=2.195 WR=54.1% T=1082 Pos= 5.8/0 Exp=  67% Churn= 120/yr (22s)
+[ 39/158]  B_balanced                                    Full   Ann= 14.8% MDD= -10.2% Cal= 1.441 Sh=1.617 WR=52.2% T=1980 Pos= 5.8/0 Exp=  59% Churn= 104/yr (51s)
+[ 40/158]  B_balanced                                    OOS    Ann= 21.7% MDD=  -6.3% Cal= 3.468 Sh=2.127 WR=52.3% T=1096 Pos= 6.4/0 Exp=  68% Churn= 122/yr (28s)
+[ 41/158]  B_mom_heavy                                   Full   Ann= 16.7% MDD= -11.6% Cal= 1.446 Sh=1.772 WR=54.0% T=1895 Pos= 5.7/0 Exp=  59% Churn= 100/yr (50s)
+[ 42/158]  B_mom_heavy                                   OOS    Ann= 24.4% MDD=  -6.7% Cal= 3.633 Sh=2.250 WR=53.7% T=1069 Pos= 6.2/0 Exp=  67% Churn= 119/yr (27s)
+[ 43/158]  B_quality                                     Full   Ann= 13.2% MDD= -12.3% Cal= 1.071 Sh=1.440 WR=53.1% T=2018 Pos= 5.9/0 Exp=  59% Churn= 106/yr (51s)
+[ 44/158]  B_quality                                     OOS    Ann= 19.8% MDD=  -6.6% Cal= 2.974 Sh=1.948 WR=52.6% T=1121 Pos= 6.4/0 Exp=  68% Churn= 125/yr (28s)
+[ 45/158]  B_fresh                                       Full   Ann= 13.9% MDD= -10.2% Cal= 1.357 Sh=1.545 WR=52.4% T=1980 Pos= 5.8/0 Exp=  59% Churn= 104/yr (51s)
+[ 46/158]  B_fresh                                       OOS    Ann= 19.6% MDD=  -8.4% Cal= 2.343 Sh=1.944 WR=51.7% T=1109 Pos= 6.4/0 Exp=  68% Churn= 123/yr (28s)
+[ 47/158]  B_agree                                       Full   Ann= 15.1% MDD= -11.4% Cal= 1.329 Sh=1.648 WR=52.3% T=2003 Pos= 5.8/0 Exp=  59% Churn= 105/yr (51s)
+[ 48/158]  B_agree                                       OOS    Ann= 22.3% MDD=  -6.0% Cal= 3.695 Sh=2.162 WR=52.2% T=1112 Pos= 6.5/0 Exp=  68% Churn= 124/yr (28s)
+[ 49/158]  B_min_er                                      Full   Ann= 16.4% MDD= -12.0% Cal= 1.368 Sh=1.726 WR=53.5% T=1917 Pos= 5.6/0 Exp=  59% Churn= 101/yr (50s)
+[ 50/158]  B_min_er                                      OOS    Ann= 25.4% MDD=  -7.5% Cal= 3.389 Sh=2.309 WR=53.8% T=1074 Pos= 6.1/0 Exp=  67% Churn= 119/yr (27s)
+[ 51/158]  B_min_mtf                                     Full   Ann= 16.6% MDD= -12.2% Cal= 1.370 Sh=1.764 WR=53.5% T=1926 Pos= 5.7/0 Exp=  58% Churn= 101/yr (49s)
+[ 52/158]  B_min_mtf                                     OOS    Ann= 24.4% MDD=  -6.8% Cal= 3.586 Sh=2.252 WR=53.3% T=1075 Pos= 6.2/0 Exp=  67% Churn= 119/yr (26s)
+[ 53/158]  B_even                                        Full   Ann= 14.9% MDD=  -9.3% Cal= 1.593 Sh=1.670 WR=53.0% T=1988 Pos= 5.9/0 Exp=  60% Churn= 105/yr (51s)
+[ 54/158]  B_even                                        OOS    Ann= 21.5% MDD=  -6.7% Cal= 3.209 Sh=2.147 WR=52.3% T=1096 Pos= 6.6/0 Exp=  68% Churn= 122/yr (28s)
+[ 55/158]  C_g00_smb00_abs                               Full   Ann= 14.9% MDD=  -9.8% Cal= 1.522 Sh=1.638 WR=51.2% T=2136 Pos= 6.5/0 Exp=  62% Churn= 112/yr (51s)
+[ 56/158]  C_g00_smb00_abs                               OOS    Ann= 19.9% MDD=  -8.5% Cal= 2.339 Sh=1.974 WR=49.9% T=1200 Pos= 7.0/0 Exp=  70% Churn= 133/yr (27s)
+[ 57/158]  C_g00_smb00_noabs                             Full   Ann= 14.2% MDD= -13.4% Cal= 1.056 Sh=1.585 WR=50.7% T=2250 Pos= 6.6/0 Exp=  62% Churn= 118/yr (63s)
+[ 58/158]  C_g00_smb00_noabs                             OOS    Ann= 19.8% MDD=  -8.1% Cal= 2.437 Sh=2.014 WR=51.3% T=1255 Pos= 7.2/0 Exp=  70% Churn= 139/yr (34s)
+[ 59/158]  C_g00_smb25_abs                               Full   Ann= 17.8% MDD= -10.6% Cal= 1.686 Sh=1.835 WR=51.9% T=2762 Pos= 7.7/0 Exp=  68% Churn= 145/yr (54s)
+[ 60/158]  C_g00_smb25_abs                               OOS    Ann= 25.7% MDD=  -6.1% Cal= 4.229 Sh=2.386 WR=51.4% T=1451 Pos= 8.1/0 Exp=  76% Churn= 161/yr (29s)
+[ 61/158]  C_g00_smb25_noabs                             Full   Ann= 17.6% MDD= -10.7% Cal= 1.637 Sh=1.843 WR=52.2% T=2984 Pos= 8.1/0 Exp=  69% Churn= 157/yr (68s)
+[ 62/158]  C_g00_smb25_noabs                             OOS    Ann= 24.2% MDD=  -8.1% Cal= 2.981 Sh=2.350 WR=53.4% T=1510 Pos= 8.4/0 Exp=  76% Churn= 168/yr (36s)
+[ 63/158]  C_g05_smb00_abs                               Full   Ann= 14.5% MDD=  -9.8% Cal= 1.477 Sh=1.594 WR=52.9% T=2053 Pos= 6.1/0 Exp=  60% Churn= 108/yr (52s)
+[ 64/158]  C_g05_smb00_abs                               OOS    Ann= 20.3% MDD=  -6.0% Cal= 3.350 Sh=1.995 WR=52.8% T=1139 Pos= 6.7/0 Exp=  69% Churn= 127/yr (28s)
+[ 65/158]  C_g05_smb00_noabs                             Full   Ann= 14.3% MDD=  -9.8% Cal= 1.452 Sh=1.598 WR=52.3% T=2092 Pos= 6.2/0 Exp=  60% Churn= 110/yr (65s)
+[ 66/158]  C_g05_smb00_noabs                             OOS    Ann= 19.8% MDD=  -7.3% Cal= 2.705 Sh=1.984 WR=51.9% T=1191 Pos= 6.8/0 Exp=  69% Churn= 132/yr (35s)
+[ 67/158]  C_g05_smb25_abs                               Full   Ann= 16.6% MDD= -10.2% Cal= 1.618 Sh=1.732 WR=52.4% T=2618 Pos= 7.2/0 Exp=  66% Churn= 138/yr (55s)
+[ 68/158]  C_g05_smb25_abs                               OOS    Ann= 22.7% MDD=  -6.0% Cal= 3.747 Sh=2.146 WR=51.9% T=1381 Pos= 7.7/0 Exp=  73% Churn= 153/yr (29s)
+[ 69/158]  C_g05_smb25_noabs                             Full   Ann= 18.0% MDD= -10.4% Cal= 1.740 Sh=1.867 WR=52.6% T=2703 Pos= 7.3/0 Exp=  66% Churn= 142/yr (68s)
+[ 70/158]  C_g05_smb25_noabs                             OOS    Ann= 24.5% MDD=  -7.3% Cal= 3.350 Sh=2.280 WR=52.8% T=1445 Pos= 7.8/0 Exp=  73% Churn= 161/yr (36s)
+[ 71/158]  C_g10_smb00_abs                               Full   Ann= 14.8% MDD= -10.2% Cal= 1.441 Sh=1.617 WR=52.2% T=1980 Pos= 5.8/0 Exp=  59% Churn= 104/yr (51s)
+[ 72/158]  C_g10_smb00_abs                               OOS    Ann= 21.7% MDD=  -6.3% Cal= 3.468 Sh=2.127 WR=52.3% T=1096 Pos= 6.4/0 Exp=  68% Churn= 122/yr (28s)
+[ 73/158]  C_g10_smb00_noabs                             Full   Ann= 15.1% MDD= -12.2% Cal= 1.237 Sh=1.664 WR=53.6% T=2017 Pos= 5.8/0 Exp=  59% Churn= 106/yr (64s)
+[ 74/158]  C_g10_smb00_noabs                             OOS    Ann= 22.5% MDD=  -6.5% Cal= 3.461 Sh=2.195 WR=53.9% T=1114 Pos= 6.4/0 Exp=  68% Churn= 124/yr (34s)
+[ 75/158]  C_g10_smb25_abs                               Full   Ann= 16.9% MDD= -11.7% Cal= 1.448 Sh=1.738 WR=53.1% T=2507 Pos= 6.7/0 Exp=  63% Churn= 132/yr (53s)
+[ 76/158]  C_g10_smb25_abs                               OOS    Ann= 24.3% MDD=  -5.7% Cal= 4.297 Sh=2.250 WR=53.2% T=1333 Pos= 7.2/0 Exp=  71% Churn= 148/yr (29s)
+[ 77/158]  C_g10_smb25_noabs                             Full   Ann= 17.9% MDD=  -9.5% Cal= 1.887 Sh=1.873 WR=53.5% T=2551 Pos= 6.8/0 Exp=  63% Churn= 134/yr (66s)
+[ 78/158]  C_g10_smb25_noabs                             OOS    Ann= 26.2% MDD=  -6.7% Cal= 3.890 Sh=2.438 WR=54.4% T=1354 Pos= 7.3/0 Exp=  72% Churn= 150/yr (36s)
+[ 79/158]  C_g15_smb00_abs                               Full   Ann= 14.3% MDD= -11.2% Cal= 1.272 Sh=1.551 WR=53.0% T=1843 Pos= 5.3/0 Exp=  58% Churn=  97/yr (50s)
+[ 80/158]  C_g15_smb00_abs                               OOS    Ann= 20.1% MDD=  -7.7% Cal= 2.623 Sh=1.940 WR=53.0% T=1035 Pos= 5.8/0 Exp=  65% Churn= 115/yr (27s)
+[ 81/158]  C_g15_smb00_noabs                             Full   Ann= 14.1% MDD= -11.4% Cal= 1.239 Sh=1.533 WR=53.6% T=1857 Pos= 5.3/0 Exp=  57% Churn=  98/yr (63s)
+[ 82/158]  C_g15_smb00_noabs                             OOS    Ann= 20.4% MDD=  -7.4% Cal= 2.745 Sh=1.973 WR=53.3% T=1038 Pos= 5.9/0 Exp=  65% Churn= 115/yr (34s)
+[ 83/158]  C_g15_smb25_abs                               Full   Ann= 16.6% MDD= -12.0% Cal= 1.382 Sh=1.699 WR=54.2% T=2268 Pos= 6.0/0 Exp=  61% Churn= 119/yr (52s)
+[ 84/158]  C_g15_smb25_abs                               OOS    Ann= 25.6% MDD=  -7.3% Cal= 3.493 Sh=2.308 WR=54.5% T=1212 Pos= 6.5/0 Exp=  68% Churn= 135/yr (28s)
+[ 85/158]  C_g15_smb25_noabs                             Full   Ann= 15.4% MDD= -12.7% Cal= 1.210 Sh=1.621 WR=53.2% T=2295 Pos= 6.1/0 Exp=  60% Churn= 121/yr (65s)
+[ 86/158]  C_g15_smb25_noabs                             OOS    Ann= 24.1% MDD=  -7.0% Cal= 3.447 Sh=2.242 WR=54.6% T=1230 Pos= 6.6/0 Exp=  68% Churn= 137/yr (35s)
+[ 87/158]  D_s03_h02_t02                                 Full   Ann= 15.3% MDD= -12.2% Cal= 1.249 Sh=1.837 WR=52.7% T=2301 Pos= 4.9/0 Exp=  53% Churn= 121/yr (48s)
+[ 88/158]  D_s03_h02_t02                                 OOS    Ann= 22.6% MDD=  -7.4% Cal= 3.060 Sh=2.357 WR=53.2% T=1276 Pos= 5.4/0 Exp=  62% Churn= 142/yr (26s)
+[ 89/158]  D_s03_h03_t02                                 Full   Ann= 15.8% MDD=  -9.7% Cal= 1.629 Sh=1.832 WR=51.2% T=2216 Pos= 5.1/0 Exp=  55% Churn= 117/yr (49s)
+[ 90/158]  D_s03_h03_t02                                 OOS    Ann= 22.3% MDD=  -8.6% Cal= 2.605 Sh=2.285 WR=51.8% T=1234 Pos= 5.7/0 Exp=  63% Churn= 137/yr (27s)
+[ 91/158]  D_s03_h02_t03                                 Full   Ann= 16.4% MDD= -11.8% Cal= 1.387 Sh=1.907 WR=51.8% T=2108 Pos= 5.3/0 Exp=  56% Churn= 111/yr (50s)
+[ 92/158]  D_s03_h02_t03                                 OOS    Ann= 23.7% MDD=  -9.2% Cal= 2.567 Sh=2.405 WR=52.0% T=1158 Pos= 5.8/0 Exp=  64% Churn= 129/yr (27s)
+[ 93/158]  D_s03_h03_t03                                 Full   Ann= 14.8% MDD= -11.5% Cal= 1.282 Sh=1.682 WR=49.7% T=2050 Pos= 5.4/0 Exp=  57% Churn= 108/yr (50s)
+[ 94/158]  D_s03_h03_t03                                 OOS    Ann= 22.3% MDD=  -5.4% Cal= 4.114 Sh=2.263 WR=50.6% T=1128 Pos= 6.0/0 Exp=  65% Churn= 125/yr (27s)
+[ 95/158]  D_s03_h02_t04                                 Full   Ann= 15.3% MDD= -12.8% Cal= 1.197 Sh=1.723 WR=48.7% T=1997 Pos= 5.5/0 Exp=  57% Churn= 105/yr (51s)
+[ 96/158]  D_s03_h02_t04                                 OOS    Ann= 22.8% MDD=  -6.2% Cal= 3.678 Sh=2.199 WR=49.9% T=1083 Pos= 6.2/0 Exp=  66% Churn= 120/yr (28s)
+[ 97/158]  D_s03_h03_t04                                 Full   Ann= 15.2% MDD= -11.5% Cal= 1.323 Sh=1.676 WR=48.7% T=1944 Pos= 5.7/0 Exp=  58% Churn= 102/yr (51s)
+[ 98/158]  D_s03_h03_t04                                 OOS    Ann= 22.9% MDD=  -6.9% Cal= 3.332 Sh=2.167 WR=49.8% T=1062 Pos= 6.3/0 Exp=  66% Churn= 118/yr (28s)
+[ 99/158]  D_s04_h02_t02                                 Full   Ann= 16.6% MDD= -11.3% Cal= 1.472 Sh=1.904 WR=57.4% T=2247 Pos= 5.2/0 Exp=  56% Churn= 118/yr (49s)
+[100/158]  D_s04_h02_t02                                 OOS    Ann= 23.9% MDD=  -7.8% Cal= 3.051 Sh=2.372 WR=56.2% T=1272 Pos= 5.7/0 Exp=  64% Churn= 141/yr (27s)
+[101/158]  D_s04_h03_t02                                 Full   Ann= 14.8% MDD= -10.9% Cal= 1.354 Sh=1.620 WR=52.9% T=2141 Pos= 5.4/0 Exp=  58% Churn= 113/yr (50s)
+[102/158]  D_s04_h03_t02                                 OOS    Ann= 21.4% MDD=  -6.4% Cal= 3.324 Sh=2.066 WR=53.1% T=1210 Pos= 6.0/0 Exp=  66% Churn= 134/yr (27s)
+[103/158]  D_s04_h02_t03                                 Full   Ann= 15.1% MDD= -13.3% Cal= 1.135 Sh=1.736 WR=53.8% T=2068 Pos= 5.6/0 Exp=  58% Churn= 109/yr (51s)
+[104/158]  D_s04_h02_t03                                 OOS    Ann= 20.9% MDD=  -6.8% Cal= 3.058 Sh=2.119 WR=52.6% T=1161 Pos= 6.2/0 Exp=  66% Churn= 129/yr (27s)
+[105/158]  D_s04_h03_t03                                 Full   Ann= 14.8% MDD= -10.2% Cal= 1.441 Sh=1.617 WR=52.2% T=1980 Pos= 5.8/0 Exp=  59% Churn= 104/yr (51s)
+[106/158]  D_s04_h03_t03                                 OOS    Ann= 21.7% MDD=  -6.3% Cal= 3.468 Sh=2.127 WR=52.3% T=1096 Pos= 6.4/0 Exp=  68% Churn= 122/yr (28s)
+[107/158]  D_s04_h02_t04                                 Full   Ann= 15.1% MDD= -12.5% Cal= 1.203 Sh=1.604 WR=51.5% T=1935 Pos= 5.9/0 Exp=  59% Churn= 102/yr (52s)
+[108/158]  D_s04_h02_t04                                 OOS    Ann= 22.2% MDD=  -7.2% Cal= 3.081 Sh=2.079 WR=51.0% T=1063 Pos= 6.5/0 Exp=  68% Churn= 118/yr (28s)
+[109/158]  D_s04_h03_t04                                 Full   Ann= 15.1% MDD=  -9.7% Cal= 1.555 Sh=1.622 WR=50.7% T=1883 Pos= 6.1/0 Exp=  60% Churn=  99/yr (52s)
+[110/158]  D_s04_h03_t04                                 OOS    Ann= 23.5% MDD=  -6.6% Cal= 3.543 Sh=2.152 WR=51.4% T=1032 Pos= 6.6/0 Exp=  69% Churn= 115/yr (28s)
+[111/158]  D_s05_h02_t02                                 Full   Ann= 15.9% MDD= -13.0% Cal= 1.220 Sh=1.736 WR=59.8% T=2196 Pos= 5.4/0 Exp=  57% Churn= 116/yr (50s)
+[112/158]  D_s05_h02_t02                                 OOS    Ann= 21.8% MDD=  -9.5% Cal= 2.291 Sh=2.091 WR=57.9% T=1224 Pos= 5.9/0 Exp=  65% Churn= 136/yr (27s)
+[113/158]  D_s05_h03_t02                                 Full   Ann= 15.1% MDD= -11.5% Cal= 1.313 Sh=1.616 WR=55.6% T=2098 Pos= 5.8/0 Exp=  60% Churn= 110/yr (51s)
+[114/158]  D_s05_h03_t02                                 OOS    Ann= 20.0% MDD=  -9.6% Cal= 2.090 Sh=1.903 WR=53.5% T=1171 Pos= 6.3/0 Exp=  68% Churn= 130/yr (27s)
+[115/158]  D_s05_h02_t03                                 Full   Ann= 14.0% MDD= -13.0% Cal= 1.072 Sh=1.578 WR=56.1% T=2014 Pos= 5.8/0 Exp=  59% Churn= 106/yr (51s)
+[116/158]  D_s05_h02_t03                                 OOS    Ann= 18.1% MDD=  -8.4% Cal= 2.144 Sh=1.815 WR=53.5% T=1128 Pos= 6.3/0 Exp=  67% Churn= 125/yr (27s)
+[117/158]  D_s05_h03_t03                                 Full   Ann= 12.8% MDD= -11.8% Cal= 1.083 Sh=1.380 WR=54.5% T=1941 Pos= 6.0/0 Exp=  61% Churn= 102/yr (51s)
+[118/158]  D_s05_h03_t03                                 OOS    Ann= 17.8% MDD=  -8.0% Cal= 2.232 Sh=1.702 WR=51.7% T=1092 Pos= 6.6/0 Exp=  69% Churn= 121/yr (28s)
+[119/158]  D_s05_h02_t04                                 Full   Ann= 13.8% MDD= -14.8% Cal= 0.933 Sh=1.461 WR=52.7% T=1876 Pos= 6.1/0 Exp=  60% Churn=  99/yr (52s)
+[120/158]  D_s05_h02_t04                                 OOS    Ann= 20.4% MDD=  -7.0% Cal= 2.937 Sh=1.929 WR=51.3% T=1041 Pos= 6.7/0 Exp=  69% Churn= 116/yr (28s)
+[121/158]  D_s05_h03_t04                                 Full   Ann= 15.0% MDD= -13.6% Cal= 1.097 Sh=1.553 WR=52.6% T=1814 Pos= 6.3/0 Exp=  62% Churn=  95/yr (52s)
+[122/158]  D_s05_h03_t04                                 OOS    Ann= 21.8% MDD=  -6.8% Cal= 3.205 Sh=1.964 WR=52.3% T=1007 Pos= 6.9/0 Exp=  70% Churn= 112/yr (28s)
+[123/158]  D_s06_h02_t02                                 Full   Ann= 15.1% MDD= -14.4% Cal= 1.048 Sh=1.638 WR=60.6% T=2150 Pos= 5.5/0 Exp=  59% Churn= 113/yr (50s)
+[124/158]  D_s06_h02_t02                                 OOS    Ann= 20.4% MDD=  -9.5% Cal= 2.140 Sh=1.924 WR=58.2% T=1204 Pos= 6.1/0 Exp=  67% Churn= 134/yr (27s)
+[125/158]  D_s06_h03_t02                                 Full   Ann= 14.7% MDD= -12.6% Cal= 1.164 Sh=1.537 WR=58.1% T=2062 Pos= 5.9/0 Exp=  60% Churn= 109/yr (51s)
+[126/158]  D_s06_h03_t02                                 OOS    Ann= 19.0% MDD=  -8.6% Cal= 2.218 Sh=1.764 WR=56.4% T=1154 Pos= 6.4/0 Exp=  69% Churn= 128/yr (28s)
+[127/158]  D_s06_h02_t03                                 Full   Ann= 13.4% MDD= -12.7% Cal= 1.059 Sh=1.441 WR=56.8% T=1978 Pos= 6.0/0 Exp=  60% Churn= 104/yr (51s)
+[128/158]  D_s06_h02_t03                                 OOS    Ann= 17.8% MDD=  -8.7% Cal= 2.050 Sh=1.701 WR=53.8% T=1097 Pos= 6.6/0 Exp=  69% Churn= 122/yr (28s)
+[129/158]  D_s06_h03_t03                                 Full   Ann= 13.2% MDD= -13.0% Cal= 1.017 Sh=1.367 WR=56.2% T=1907 Pos= 6.2/0 Exp=  62% Churn= 100/yr (52s)
+[130/158]  D_s06_h03_t03                                 OOS    Ann= 16.2% MDD=  -9.2% Cal= 1.755 Sh=1.509 WR=53.1% T=1088 Pos= 6.7/0 Exp=  70% Churn= 121/yr (28s)
+[131/158]  D_s06_h02_t04                                 Full   Ann= 13.9% MDD= -13.1% Cal= 1.059 Sh=1.449 WR=53.7% T=1819 Pos= 6.3/0 Exp=  61% Churn=  96/yr (52s)
+[132/158]  D_s06_h02_t04                                 OOS    Ann= 18.2% MDD=  -8.4% Cal= 2.155 Sh=1.686 WR=50.6% T=1021 Pos= 6.9/0 Exp=  70% Churn= 113/yr (28s)
+[133/158]  D_s06_h03_t04                                 Full   Ann= 14.1% MDD= -13.2% Cal= 1.066 Sh=1.436 WR=53.9% T=1778 Pos= 6.5/0 Exp=  63% Churn=  94/yr (53s)
+[134/158]  D_s06_h03_t04                                 OOS    Ann= 18.9% MDD=  -8.0% Cal= 2.373 Sh=1.690 WR=52.2% T=1006 Pos= 7.1/0 Exp=  71% Churn= 112/yr (29s)
+[135/158]  E_c20_mpp20_v2bal                             Full   Ann= 15.4% MDD=  -9.9% Cal= 1.560 Sh=1.676 WR=52.9% T=2078 Pos= 6.1/0 Exp=  61% Churn= 109/yr (65s)
+[136/158]  E_c20_mpp20_v2bal                             OOS    Ann= 21.7% MDD=  -8.7% Cal= 2.494 Sh=2.095 WR=52.1% T=1178 Pos= 6.8/0 Exp=  69% Churn= 131/yr (35s)
+[137/158]  E_c20_mpp25_v2bal                             Full   Ann= 15.4% MDD=  -9.7% Cal= 1.590 Sh=1.663 WR=52.0% T=2066 Pos= 6.1/0 Exp=  61% Churn= 109/yr (64s)
+[138/158]  E_c20_mpp25_v2bal                             OOS    Ann= 21.1% MDD=  -9.5% Cal= 2.229 Sh=2.025 WR=50.5% T=1186 Pos= 6.7/0 Exp=  70% Churn= 132/yr (35s)
+[139/158]  E_c25_mpp20_v2bal                             Full   Ann= 14.4% MDD= -10.1% Cal= 1.421 Sh=1.574 WR=53.2% T=2077 Pos= 6.1/0 Exp=  61% Churn= 109/yr (65s)
+[140/158]  E_c25_mpp20_v2bal                             OOS    Ann= 20.3% MDD=  -7.8% Cal= 2.606 Sh=2.004 WR=51.6% T=1176 Pos= 6.7/0 Exp=  70% Churn= 131/yr (35s)
+[141/158]  E_c25_mpp25_v2bal                             Full   Ann= 14.8% MDD= -10.7% Cal= 1.386 Sh=1.593 WR=51.5% T=2057 Pos= 6.1/0 Exp=  61% Churn= 108/yr (65s)
+[142/158]  E_c25_mpp25_v2bal                             OOS    Ann= 21.1% MDD=  -7.1% Cal= 2.959 Sh=2.046 WR=51.1% T=1181 Pos= 6.7/0 Exp=  70% Churn= 131/yr (35s)
+[143/158]  E_c15_qual_smb00                              Full   Ann= 13.8% MDD= -11.8% Cal= 1.175 Sh=1.503 WR=53.5% T=2086 Pos= 6.6/0 Exp=  63% Churn= 110/yr (66s)
+[144/158]  E_c15_qual_smb00                              OOS    Ann= 19.9% MDD=  -9.1% Cal= 2.191 Sh=1.922 WR=53.5% T=1158 Pos= 7.3/0 Exp=  72% Churn= 129/yr (36s)
+[145/158]  E_c15_qual_smb25                              Full   Ann= 16.9% MDD= -11.6% Cal= 1.458 Sh=1.743 WR=54.1% T=2656 Pos= 7.8/0 Exp=  68% Churn= 140/yr (70s)
+[146/158]  E_c15_qual_smb25                              OOS    Ann= 22.9% MDD=  -8.7% Cal= 2.630 Sh=2.135 WR=53.4% T=1391 Pos= 8.3/0 Exp=  76% Churn= 155/yr (37s)
+[147/158]  E_c20_qual_smb00                              Full   Ann= 14.5% MDD= -12.1% Cal= 1.199 Sh=1.580 WR=53.9% T=2056 Pos= 6.5/0 Exp=  63% Churn= 108/yr (66s)
+[148/158]  E_c20_qual_smb00                              OOS    Ann= 20.1% MDD=  -9.1% Cal= 2.207 Sh=1.939 WR=53.8% T=1132 Pos= 7.1/0 Exp=  71% Churn= 126/yr (35s)
+[149/158]  E_c20_qual_smb25                              Full   Ann= 15.4% MDD= -12.2% Cal= 1.256 Sh=1.561 WR=53.6% T=2678 Pos= 7.8/0 Exp=  68% Churn= 141/yr (69s)
+[150/158]  E_c20_qual_smb25                              OOS    Ann= 22.4% MDD=  -8.0% Cal= 2.796 Sh=2.108 WR=53.3% T=1383 Pos= 8.2/0 Exp=  76% Churn= 154/yr (37s)
+[151/158]  E_s05_t04_g05_soft                            Full   Ann= 17.6% MDD= -12.4% Cal= 1.423 Sh=1.705 WR=53.1% T=2436 Pos= 7.8/0 Exp=  69% Churn= 128/yr (57s)
+[152/158]  E_s05_t04_g05_soft                            OOS    Ann= 25.4% MDD=  -6.8% Cal= 3.721 Sh=2.170 WR=53.2% T=1277 Pos= 8.2/0 Exp=  77% Churn= 142/yr (30s)
+[153/158]  E_s05_t04_g10_soft                            Full   Ann= 14.9% MDD= -13.1% Cal= 1.136 Sh=1.486 WR=53.2% T=2324 Pos= 7.3/0 Exp=  66% Churn= 122/yr (55s)
+[154/158]  E_s05_t04_g10_soft                            OOS    Ann= 20.8% MDD=  -8.4% Cal= 2.488 Sh=1.828 WR=53.2% T=1224 Pos= 7.6/0 Exp=  75% Churn= 136/yr (29s)
+[155/158]  E_s06_t04_g05_soft                            Full   Ann= 15.1% MDD= -13.1% Cal= 1.153 Sh=1.458 WR=53.5% T=2430 Pos= 8.0/0 Exp=  70% Churn= 128/yr (57s)
+[156/158]  E_s06_t04_g05_soft                            OOS    Ann= 19.8% MDD=  -9.0% Cal= 2.200 Sh=1.706 WR=52.5% T=1267 Pos= 8.4/0 Exp=  78% Churn= 141/yr (30s)
+[157/158]  E_s06_t04_g10_soft                            Full   Ann= 14.6% MDD= -13.6% Cal= 1.068 Sh=1.411 WR=55.7% T=2263 Pos= 7.4/0 Exp=  68% Churn= 119/yr (55s)
+[158/158]  E_s06_t04_g10_soft                            OOS    Ann= 18.5% MDD=  -9.6% Cal= 1.932 Sh=1.614 WR=54.3% T=1201 Pos= 7.9/0 Exp=  76% Churn= 133/yr (30s)
+
+Saved: /home/kit/TimonSignalLab/runs/results/gen31_score_weighted_20260225_175549.csv
+
+========================================================================================================================
+★ ALL TARGETS: Full Ann% ≥ 20% AND MDD ≥ -15% AND Avg Pos ≥ 10
+========================================================================================================================
+  No configs hit all targets.
+
+========================================================================================================================
+✓ DEALBREAKERS PASS: Full Ann% ≥ 20% AND MDD ≥ -20% AND Avg Pos ≥ 10
+========================================================================================================================
+  No configs pass dealbreakers.
+
+========================================================================================================================
+CLOSEST TO TARGET (gap score — lower = better)
+========================================================================================================================
+    REF_g29_vpnf_mpp25                             Ann= 19.9%  MDD= -11.3%  Pos= 2.9/0  Cal= 1.754  Churn=  55/yr  gap=6.96
+    A_c20_vb00_mpp25                               Ann= 18.9%  MDD= -10.6%  Pos= 5.4/0  Cal= 1.783  Churn= 101/yr  gap=7.43
+    C_g05_smb25_noabs                              Ann= 18.0%  MDD= -10.4%  Pos= 7.3/0  Cal= 1.740  Churn= 142/yr  gap=8.08
+    C_g00_smb25_abs                                Ann= 17.8%  MDD= -10.6%  Pos= 7.7/0  Cal= 1.686  Churn= 145/yr  gap=8.40
+    C_g00_smb25_noabs                              Ann= 17.6%  MDD= -10.7%  Pos= 8.1/0  Cal= 1.637  Churn= 157/yr  gap=8.72
+    E_s05_t04_g05_soft                             Ann= 17.6%  MDD= -12.4%  Pos= 7.8/0  Cal= 1.423  Churn= 128/yr  gap=8.90
+    C_g10_smb25_noabs                              Ann= 17.9%  MDD=  -9.5%  Pos= 6.8/0  Cal= 1.887  Churn= 134/yr  gap=9.09
+    A_c15_vb00_mpp25                               Ann= 18.2%  MDD= -10.7%  Pos= 5.5/0  Cal= 1.699  Churn= 101/yr  gap=9.43
+    E_c15_qual_smb25                               Ann= 16.9%  MDD= -11.6%  Pos= 7.8/0  Cal= 1.458  Churn= 140/yr  gap=11.09
+    A_c20_vb20_mpp25                               Ann= 17.3%  MDD=  -9.7%  Pos= 5.4/0  Cal= 1.784  Churn= 102/yr  gap=12.17
+    C_g10_smb25_abs                                Ann= 16.9%  MDD= -11.7%  Pos= 6.7/0  Cal= 1.448  Churn= 132/yr  gap=12.22
+    C_g05_smb25_abs                                Ann= 16.6%  MDD= -10.2%  Pos= 7.2/0  Cal= 1.618  Churn= 138/yr  gap=12.59
+    A_c20_vb00_mpp20                               Ann= 17.1%  MDD= -10.4%  Pos= 5.4/0  Cal= 1.649  Churn= 102/yr  gap=12.68
+    A_c20_vb20_mpp20                               Ann= 17.1%  MDD= -10.2%  Pos= 5.5/0  Cal= 1.672  Churn= 103/yr  gap=12.70
+    A_c15_vb20_mpp20                               Ann= 17.0%  MDD= -11.0%  Pos= 5.6/0  Cal= 1.544  Churn= 104/yr  gap=12.81
+    B_mom_heavy                                    Ann= 16.7%  MDD= -11.6%  Pos= 5.7/0  Cal= 1.446  Churn= 100/yr  gap=13.70
+    A_c10_vb00_mpp25                               Ann= 16.7%  MDD= -11.2%  Pos= 5.5/0  Cal= 1.492  Churn= 102/yr  gap=13.78
+    C_g15_smb25_abs                                Ann= 16.6%  MDD= -12.0%  Pos= 6.0/0  Cal= 1.382  Churn= 119/yr  gap=13.85
+    B_min_mtf                                      Ann= 16.6%  MDD= -12.2%  Pos= 5.7/0  Cal= 1.370  Churn= 101/yr  gap=13.85
+    A_c15_vb00_mpp20                               Ann= 16.6%  MDD= -10.2%  Pos= 5.5/0  Cal= 1.633  Churn= 103/yr  gap=14.08
+    D_s04_h02_t02                                  Ann= 16.6%  MDD= -11.3%  Pos= 5.2/0  Cal= 1.472  Churn= 118/yr  gap=14.38
+    A_c10_vb20_mpp20                               Ann= 16.5%  MDD= -11.3%  Pos= 5.6/0  Cal= 1.466  Churn= 104/yr  gap=14.40
+    B_min_er                                       Ann= 16.4%  MDD= -12.0%  Pos= 5.6/0  Cal= 1.368  Churn= 101/yr  gap=14.76
+    A_c10_vb20_mpp25                               Ann= 16.3%  MDD= -11.3%  Pos= 5.5/0  Cal= 1.448  Churn= 103/yr  gap=15.04
+    D_s03_h02_t03                                  Ann= 16.4%  MDD= -11.8%  Pos= 5.3/0  Cal= 1.387  Churn= 111/yr  gap=15.09
+
+========================================================================================================================
+PHASE A: Allocator effect (ScoreWeighted vs Gen29 VolParity nF)
+========================================================================================================================
+  REF_g29_vpnf_mpp25                             Ann= 19.9%  MDD= -11.3%  Pos= 2.9/0  Cal= 1.754  Churn=  55/yr  Exp=  55%
+  A_c20_vb00_mpp25                               Ann= 18.9%  MDD= -10.6%  Pos= 5.4/0  Cal= 1.783  Churn= 101/yr  Exp=  59%
+  A_c15_vb00_mpp25                               Ann= 18.2%  MDD= -10.7%  Pos= 5.5/0  Cal= 1.699  Churn= 101/yr  Exp=  59%
+  A_c20_vb20_mpp25                               Ann= 17.3%  MDD=  -9.7%  Pos= 5.4/0  Cal= 1.784  Churn= 102/yr  Exp=  59%
+  A_c20_vb00_mpp20                               Ann= 17.1%  MDD= -10.4%  Pos= 5.4/0  Cal= 1.649  Churn= 102/yr  Exp=  58%
+  A_c20_vb20_mpp20                               Ann= 17.1%  MDD= -10.2%  Pos= 5.5/0  Cal= 1.672  Churn= 103/yr  Exp=  58%
+  A_c15_vb20_mpp20                               Ann= 17.0%  MDD= -11.0%  Pos= 5.6/0  Cal= 1.544  Churn= 104/yr  Exp=  58%
+  A_c10_vb00_mpp25                               Ann= 16.7%  MDD= -11.2%  Pos= 5.5/0  Cal= 1.492  Churn= 102/yr  Exp=  59%
+  A_c15_vb00_mpp20                               Ann= 16.6%  MDD= -10.2%  Pos= 5.5/0  Cal= 1.633  Churn= 103/yr  Exp=  58%
+  A_c10_vb20_mpp20                               Ann= 16.5%  MDD= -11.3%  Pos= 5.6/0  Cal= 1.466  Churn= 104/yr  Exp=  58%
+  A_c10_vb20_mpp25                               Ann= 16.3%  MDD= -11.3%  Pos= 5.5/0  Cal= 1.448  Churn= 103/yr  Exp=  58%
+  A_c15_vb20_mpp25                               Ann= 15.9%  MDD= -10.9%  Pos= 5.5/0  Cal= 1.452  Churn= 103/yr  Exp=  59%
+  A_c20_vb00_mpp15                               Ann= 15.6%  MDD= -11.0%  Pos= 5.6/0  Cal= 1.419  Churn= 105/yr  Exp=  57%
+  A_c15_vb00_mpp15                               Ann= 15.1%  MDD= -11.2%  Pos= 5.6/0  Cal= 1.343  Churn= 105/yr  Exp=  56%
+  A_c20_vb20_mpp15                               Ann= 15.1%  MDD= -11.4%  Pos= 5.6/0  Cal= 1.327  Churn= 107/yr  Exp=  57%
+  A_c10_vb00_mpp20                               Ann= 14.9%  MDD= -11.5%  Pos= 5.5/0  Cal= 1.302  Churn= 104/yr  Exp=  58%
+  A_c15_vb20_mpp15                               Ann= 14.8%  MDD= -11.9%  Pos= 5.7/0  Cal= 1.242  Churn= 107/yr  Exp=  57%
+  A_c10_vb00_mpp15                               Ann= 14.7%  MDD= -12.0%  Pos= 5.7/0  Cal= 1.220  Churn= 107/yr  Exp=  57%
+  A_c10_vb20_mpp15                               Ann= 14.7%  MDD= -11.9%  Pos= 5.7/0  Cal= 1.235  Churn= 106/yr  Exp=  56%
+
+========================================================================================================================
+PHASE B: Signal effect (composite_v2 weight mixes)
+========================================================================================================================
+  B_mom_heavy                                    Ann= 16.7%  MDD= -11.6%  Pos= 5.7/0  Cal= 1.446  Churn= 100/yr  Exp=  59%
+  B_min_mtf                                      Ann= 16.6%  MDD= -12.2%  Pos= 5.7/0  Cal= 1.370  Churn= 101/yr  Exp=  58%
+  B_min_er                                       Ann= 16.4%  MDD= -12.0%  Pos= 5.6/0  Cal= 1.368  Churn= 101/yr  Exp=  59%
+  B_agree                                        Ann= 15.1%  MDD= -11.4%  Pos= 5.8/0  Cal= 1.329  Churn= 105/yr  Exp=  59%
+  B_even                                         Ann= 14.9%  MDD=  -9.3%  Pos= 5.9/0  Cal= 1.593  Churn= 105/yr  Exp=  60%
+  B_balanced                                     Ann= 14.8%  MDD= -10.2%  Pos= 5.8/0  Cal= 1.441  Churn= 104/yr  Exp=  59%
+  B_fresh                                        Ann= 13.9%  MDD= -10.2%  Pos= 5.8/0  Cal= 1.357  Churn= 104/yr  Exp=  59%
+  B_quality                                      Ann= 13.2%  MDD= -12.3%  Pos= 5.9/0  Cal= 1.071  Churn= 106/yr  Exp=  59%
+
+========================================================================================================================
+PHASE C: Gate × Regime (top 15 by Ann%)
+========================================================================================================================
+  C_g05_smb25_noabs                              Ann= 18.0%  MDD= -10.4%  Pos= 7.3/0  Cal= 1.740  Churn= 142/yr
+  C_g10_smb25_noabs                              Ann= 17.9%  MDD=  -9.5%  Pos= 6.8/0  Cal= 1.887  Churn= 134/yr
+  C_g00_smb25_abs                                Ann= 17.8%  MDD= -10.6%  Pos= 7.7/0  Cal= 1.686  Churn= 145/yr
+  C_g00_smb25_noabs                              Ann= 17.6%  MDD= -10.7%  Pos= 8.1/0  Cal= 1.637  Churn= 157/yr
+  C_g10_smb25_abs                                Ann= 16.9%  MDD= -11.7%  Pos= 6.7/0  Cal= 1.448  Churn= 132/yr
+  C_g05_smb25_abs                                Ann= 16.6%  MDD= -10.2%  Pos= 7.2/0  Cal= 1.618  Churn= 138/yr
+  C_g15_smb25_abs                                Ann= 16.6%  MDD= -12.0%  Pos= 6.0/0  Cal= 1.382  Churn= 119/yr
+  C_g15_smb25_noabs                              Ann= 15.4%  MDD= -12.7%  Pos= 6.1/0  Cal= 1.210  Churn= 121/yr
+  C_g10_smb00_noabs                              Ann= 15.1%  MDD= -12.2%  Pos= 5.8/0  Cal= 1.237  Churn= 106/yr
+  C_g00_smb00_abs                                Ann= 14.9%  MDD=  -9.8%  Pos= 6.5/0  Cal= 1.522  Churn= 112/yr
+  C_g10_smb00_abs                                Ann= 14.8%  MDD= -10.2%  Pos= 5.8/0  Cal= 1.441  Churn= 104/yr
+  C_g05_smb00_abs                                Ann= 14.5%  MDD=  -9.8%  Pos= 6.1/0  Cal= 1.477  Churn= 108/yr
+  C_g15_smb00_abs                                Ann= 14.3%  MDD= -11.2%  Pos= 5.3/0  Cal= 1.272  Churn=  97/yr
+  C_g05_smb00_noabs                              Ann= 14.3%  MDD=  -9.8%  Pos= 6.2/0  Cal= 1.452  Churn= 110/yr
+  C_g00_smb00_noabs                              Ann= 14.2%  MDD= -13.4%  Pos= 6.6/0  Cal= 1.056  Churn= 118/yr
+
+========================================================================================================================
+PHASE D: RM re-optimisation (top 15 by Calmar)
+========================================================================================================================
+  D_s03_h03_t02                                  Ann= 15.8%  MDD=  -9.7%  Cal= 1.629  Sh=1.832  Pos= 5.1/0  Churn= 117/yr
+  D_s04_h03_t04                                  Ann= 15.1%  MDD=  -9.7%  Cal= 1.555  Sh=1.622  Pos= 6.1/0  Churn=  99/yr
+  D_s04_h02_t02                                  Ann= 16.6%  MDD= -11.3%  Cal= 1.472  Sh=1.904  Pos= 5.2/0  Churn= 118/yr
+  D_s04_h03_t03                                  Ann= 14.8%  MDD= -10.2%  Cal= 1.441  Sh=1.617  Pos= 5.8/0  Churn= 104/yr
+  D_s03_h02_t03                                  Ann= 16.4%  MDD= -11.8%  Cal= 1.387  Sh=1.907  Pos= 5.3/0  Churn= 111/yr
+  D_s04_h03_t02                                  Ann= 14.8%  MDD= -10.9%  Cal= 1.354  Sh=1.620  Pos= 5.4/0  Churn= 113/yr
+  D_s03_h03_t04                                  Ann= 15.2%  MDD= -11.5%  Cal= 1.323  Sh=1.676  Pos= 5.7/0  Churn= 102/yr
+  D_s05_h03_t02                                  Ann= 15.1%  MDD= -11.5%  Cal= 1.313  Sh=1.616  Pos= 5.8/0  Churn= 110/yr
+  D_s03_h03_t03                                  Ann= 14.8%  MDD= -11.5%  Cal= 1.282  Sh=1.682  Pos= 5.4/0  Churn= 108/yr
+  D_s03_h02_t02                                  Ann= 15.3%  MDD= -12.2%  Cal= 1.249  Sh=1.837  Pos= 4.9/0  Churn= 121/yr
+  D_s05_h02_t02                                  Ann= 15.9%  MDD= -13.0%  Cal= 1.220  Sh=1.736  Pos= 5.4/0  Churn= 116/yr
+  D_s04_h02_t04                                  Ann= 15.1%  MDD= -12.5%  Cal= 1.203  Sh=1.604  Pos= 5.9/0  Churn= 102/yr
+  D_s03_h02_t04                                  Ann= 15.3%  MDD= -12.8%  Cal= 1.197  Sh=1.723  Pos= 5.5/0  Churn= 105/yr
+  D_s06_h03_t02                                  Ann= 14.7%  MDD= -12.6%  Cal= 1.164  Sh=1.537  Pos= 5.9/0  Churn= 108/yr
+  D_s04_h02_t03                                  Ann= 15.1%  MDD= -13.3%  Cal= 1.135  Sh=1.736  Pos= 5.6/0  Churn= 109/yr
+
+========================================================================================================================
+OOS PERFORMANCE — Top 20 by Ann%
+========================================================================================================================
+  REF_g29_vpnf_mpp25                             Ann= 34.1%  MDD=  -7.8%  Cal= 4.366  Sh=2.478  Pos= 3.1  Churn=  64/yr
+  A_c20_vb00_mpp25                               Ann= 27.7%  MDD=  -8.7%  Cal= 3.184  Sh=2.315  Pos= 5.8  Churn= 120/yr
+  A_c15_vb00_mpp25                               Ann= 26.9%  MDD=  -6.7%  Cal= 3.994  Sh=2.250  Pos= 5.9  Churn= 120/yr
+  C_g10_smb25_noabs                              Ann= 26.2%  MDD=  -6.7%  Cal= 3.890  Sh=2.438  Pos= 7.3  Churn= 150/yr
+  A_c20_vb20_mpp25                               Ann= 25.7%  MDD=  -6.5%  Cal= 3.973  Sh=2.195  Pos= 5.8  Churn= 120/yr
+  C_g00_smb25_abs                                Ann= 25.7%  MDD=  -6.1%  Cal= 4.229  Sh=2.386  Pos= 8.1  Churn= 161/yr
+  A_c20_vb00_mpp15                               Ann= 25.6%  MDD=  -6.7%  Cal= 3.851  Sh=2.250  Pos= 6.1  Churn= 123/yr
+  C_g15_smb25_abs                                Ann= 25.6%  MDD=  -7.3%  Cal= 3.493  Sh=2.308  Pos= 6.5  Churn= 135/yr
+  B_min_er                                       Ann= 25.4%  MDD=  -7.5%  Cal= 3.389  Sh=2.309  Pos= 6.1  Churn= 119/yr
+  A_c20_vb20_mpp20                               Ann= 25.4%  MDD=  -7.1%  Cal= 3.579  Sh=2.211  Pos= 5.9  Churn= 120/yr
+  E_s05_t04_g05_soft                             Ann= 25.4%  MDD=  -6.8%  Cal= 3.721  Sh=2.170  Pos= 8.2  Churn= 142/yr
+  A_c10_vb00_mpp25                               Ann= 25.0%  MDD=  -8.0%  Cal= 3.111  Sh=2.204  Pos= 6.0  Churn= 120/yr
+  A_c15_vb20_mpp20                               Ann= 24.8%  MDD=  -7.2%  Cal= 3.469  Sh=2.186  Pos= 6.0  Churn= 123/yr
+  A_c15_vb20_mpp25                               Ann= 24.6%  MDD=  -7.8%  Cal= 3.169  Sh=2.140  Pos= 5.9  Churn= 121/yr
+  A_c20_vb00_mpp20                               Ann= 24.6%  MDD=  -6.8%  Cal= 3.635  Sh=2.175  Pos= 5.9  Churn= 119/yr
+  C_g05_smb25_noabs                              Ann= 24.5%  MDD=  -7.3%  Cal= 3.350  Sh=2.280  Pos= 7.8  Churn= 161/yr
+  B_min_mtf                                      Ann= 24.4%  MDD=  -6.8%  Cal= 3.586  Sh=2.252  Pos= 6.2  Churn= 120/yr
+  B_mom_heavy                                    Ann= 24.4%  MDD=  -6.7%  Cal= 3.633  Sh=2.250  Pos= 6.2  Churn= 119/yr
+  C_g10_smb25_abs                                Ann= 24.3%  MDD=  -5.7%  Cal= 4.297  Sh=2.250  Pos= 7.2  Churn= 148/yr
+  C_g00_smb25_noabs                              Ann= 24.2%  MDD=  -8.1%  Cal= 2.981  Sh=2.350  Pos= 8.4  Churn= 168/yr

@@ -1,0 +1,86 @@
+==========================================================================================
+TimonSignalLab — Gen 20: Multi-Timescale Momentum Blend
+Timescales: [(252, 21), (126, 21), (63, 5), (21, 2)]  Weights: [0.4, 0.3, 0.2, 0.1]
+Base RM: stop=-4%, hurdle=5%, trail=-3%, pb=21
+Configs: 10  |  Total runs: 30
+Acceptance: OOS Cal >= 2.661 (Gen19) AND T >= 500
+==========================================================================================
+Loading price data...
+Loaded 102 tickers
+Precomputing indicators...
+Precompute done: 10.8s
+[  1/30] gen19_baseline           Full  Sh=0.868 Ann=2.0% MDD=-3.7% Cal=0.545 WR=51.0% T=143 (4s)
+[  2/30] gen19_baseline           IS    Sh=0.584 Ann=1.1% MDD=-3.7% Cal=0.296 (2s)
+[  3/30] gen19_baseline           OOS   Sh=1.145 Ann=3.2% MDD=-2.8% Cal=1.133 (2s)
+[  4/30] gate_050                 Full  Sh=1.246 Ann=8.6% MDD=-9.0% Cal=0.948 WR=50.5% T=1607 (17s)
+[  5/30] gate_050                 IS    Sh=0.759 Ann=4.8% MDD=-9.0% Cal=0.530 (8s)
+[  6/30] gate_050                 OOS   Sh=1.747 Ann=13.1% MDD=-8.6% Cal=1.526 (9s)
+[  7/30] gate_060                 Full  Sh=1.251 Ann=8.8% MDD=-9.0% Cal=0.972 WR=51.0% T=1574 (16s)
+[  8/30] gate_060                 IS    Sh=0.863 Ann=5.7% MDD=-9.0% Cal=0.626 (8s)
+[  9/30] gate_060                 OOS   Sh=1.641 Ann=12.4% MDD=-8.0% Cal=1.548 (9s)
+[ 10/30] gate_070                 Full  Sh=1.329 Ann=9.5% MDD=-12.4% Cal=0.764 WR=51.9% T=1276 (13s)
+[ 11/30] gate_070                 IS    Sh=0.781 Ann=5.1% MDD=-12.4% Cal=0.408 (6s)
+[ 12/30] gate_070                 OOS   Sh=1.933 Ann=15.3% MDD=-7.0% Cal=2.191 (8s)
+[ 13/30] gate_080                 Full  Sh=1.251 Ann=8.8% MDD=-11.9% Cal=0.740 WR=50.8% T=804 (9s)
+[ 14/30] gate_080                 IS    Sh=0.721 Ann=4.3% MDD=-10.7% Cal=0.403 (4s)
+[ 15/30] gate_080                 OOS   Sh=1.768 Ann=14.4% MDD=-11.9% Cal=1.218 (5s)
+[ 16/30] rank_blend_w06           Full  Sh=1.413 Ann=9.7% MDD=-8.2% Cal=1.185 WR=51.3% T=1676 (17s)
+[ 17/30] rank_blend_w06           IS    Sh=0.944 Ann=5.8% MDD=-8.2% Cal=0.707 (8s)
+[ 18/30] rank_blend_w06           OOS   Sh=1.873 Ann=14.5% MDD=-6.3% Cal=2.297 (9s)
+[ 19/30] rank_blend_w04           Full  Sh=1.329 Ann=9.0% MDD=-9.4% Cal=0.955 WR=49.9% T=1730 (17s)
+[ 20/30] rank_blend_w04           IS    Sh=0.823 Ann=5.0% MDD=-9.4% Cal=0.525 (8s)
+[ 21/30] rank_blend_w04           OOS   Sh=1.817 Ann=13.9% MDD=-6.0% Cal=2.303 (10s)
+[ 22/30] full_blend_g60_w06       Full  Sh=1.377 Ann=9.6% MDD=-8.3% Cal=1.155 WR=51.4% T=1578 (15s)
+[ 23/30] full_blend_g60_w06       IS    Sh=0.885 Ann=5.6% MDD=-8.3% Cal=0.677 (7s)
+[ 24/30] full_blend_g60_w06       OOS   Sh=1.886 Ann=14.5% MDD=-6.1% Cal=2.362 (8s)
+[ 25/30] full_blend_g70_w06       Full  Sh=1.327 Ann=9.5% MDD=-12.4% Cal=0.762 WR=51.9% T=1282 (12s)
+[ 26/30] full_blend_g70_w06       IS    Sh=0.782 Ann=5.1% MDD=-12.4% Cal=0.408 (6s)
+[ 27/30] full_blend_g70_w06       OOS   Sh=1.931 Ann=15.3% MDD=-7.0% Cal=2.191 (7s)
+[ 28/30] full_blend_g60_w04       Full  Sh=1.379 Ann=9.6% MDD=-8.4% Cal=1.148 WR=51.6% T=1578 (15s)
+[ 29/30] full_blend_g60_w04       IS    Sh=0.876 Ann=5.6% MDD=-8.4% Cal=0.663 (7s)
+[ 30/30] full_blend_g60_w04       OOS   Sh=1.879 Ann=14.5% MDD=-6.0% Cal=2.431 (8s)
+
+Saved: results/gen20_blend_mom_20260224_012047.csv
+
+====================================================================================================
+BLEND MOMENTUM SWEEP — FULL RESULTS (sorted by OOS Calmar)
+====================================================================================================
+Config                     mode          gate   rw   Sh(F)  Ann%(F)  MDD%(F)  Cal(F)    WR%     T  Sh(OOS)  Ann%(OOS)  Cal(OOS)
+----------------------------------------------------------------------------------------------------
+full_blend_g60_w04         full_blend    0.60 0.40   1.379      9.6     -8.4   1.148   51.6  1578    1.879       14.5     2.431
+full_blend_g60_w06         full_blend    0.60 0.60   1.377      9.6     -8.3   1.155   51.4  1578    1.886       14.5     2.362
+rank_blend_w04             rank_blend    0.00 0.40   1.329      9.0     -9.4   0.955   49.9  1730    1.817       13.9     2.303
+rank_blend_w06             rank_blend    0.00 0.60   1.413      9.7     -8.2   1.185   51.3  1676    1.873       14.5     2.297
+gate_070                   gate_only     0.70 0.60   1.329      9.5    -12.4   0.764   51.9  1276    1.933       15.3     2.191
+full_blend_g70_w06         full_blend    0.70 0.60   1.327      9.5    -12.4   0.762   51.9  1282    1.931       15.3     2.191
+gate_060                   gate_only     0.60 0.60   1.251      8.8     -9.0   0.972   51.0  1574    1.641       12.4     1.548
+gate_050                   gate_only     0.50 0.60   1.246      8.6     -9.0   0.948   50.5  1607    1.747       13.1     1.526
+gate_080                   gate_only     0.80 0.60   1.251      8.8    -11.9   0.740   50.8   804    1.768       14.4     1.218
+gen19_baseline             gate_only     0.99 0.60   0.868      2.0     -3.7   0.545   51.0   143    1.145        3.2     1.133
+
+================================================================================
+ACCEPTANCE: OOS Cal > 2.661 AND T > 406
+================================================================================
+  No config beats Gen19 on both OOS Cal AND trade count.
+  Closest by OOS Cal:
+    full_blend_g60_w04         OOS Cal=2.431  T=1578  Full Ann=9.6%
+    full_blend_g60_w06         OOS Cal=2.362  T=1578  Full Ann=9.6%
+    rank_blend_w04             OOS Cal=2.303  T=1730  Full Ann=9.0%
+
+================================================================================
+TRADE COUNT vs OOS CALMAR TRADEOFF
+================================================================================
+  Config                       T(Full)   WR%(Full)   Ann%(Full)   OOS Cal
+  ──────────────────────────────────────────────────────────────────────
+  full_blend_g60_w04              1578        51.6          9.6     2.431
+  full_blend_g60_w06              1578        51.4          9.6     2.362
+  rank_blend_w04                  1730        49.9          9.0     2.303
+  rank_blend_w06                  1676        51.3          9.7     2.297
+  gate_070                        1276        51.9          9.5     2.191
+  full_blend_g70_w06              1282        51.9          9.5     2.191
+  gate_060                        1574        51.0          8.8     1.548
+  gate_050                        1607        50.5          8.6     1.526
+  gate_080                         804        50.8          8.8     1.218
+  gen19_baseline                   143        51.0          2.0     1.133
+
+Total runs: 30  |  Indicator precompute: 10.8s

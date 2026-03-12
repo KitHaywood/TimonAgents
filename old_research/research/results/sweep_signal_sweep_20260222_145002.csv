@@ -1,0 +1,8 @@
+sharpe,ann_return_pct,total_return_pct,mdd_pct,calmar,sortino,avg_exposure_pct,n_trades,avg_hold_days,win_rate_pct,win_loss_ratio,total_commission,final_nav,initial_nav,signal_mode,rm_policy,allocator,rebalance_freq,commission_bps,start_date,end_date
+0.7593,14.34,1171.08,-33.49,0.4281,0.9493,90.87,268,176.2,59.33,5.062,296802.62,12710846.44,1000000,momentum,NoRM,"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.461,9.02,414.75,-46.34,0.1947,0.6173,95.2,931,60.8,53.49,1.8866,709234.24,5147490.33,1000000,pacman,NoRM,"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.4005,7.89,322.06,-50.22,0.157,0.5365,104.72,2286,32.3,51.44,1.4225,1388790.78,4220566.52,1000000,kalman,NoRM,"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.7349,13.13,938.91,-34.25,0.3833,0.9023,89.85,361,131.8,55.68,3.5272,400709.5,10389101.35,1000000,momentum_pacman,NoRM,"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.7586,13.59,1022.62,-31.73,0.4284,0.952,90.43,371,127.5,54.72,4.0237,432177.88,11226190.5,1000000,composite,NoRM,"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.7908,14.68,1245.19,-31.63,0.4642,0.9899,89.73,270,174.8,54.07,5.2527,366089.55,13451884.85,1000000,composite,NoRM,"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.7756,14.54,1214.39,-33.37,0.4357,0.9708,90.43,323,145.8,55.11,4.6428,421634.42,13143851.19,1000000,momentum_d2exit,NoRM,"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31

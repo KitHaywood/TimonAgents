@@ -1,0 +1,183 @@
+nohup: ignoring input
+==================================================================================================================================
+TimonSignalLab — Gen 34B: Reactive Rebalance (fill_on_exit)
+  Targets: 22%+ Ann | ≥-12% MDD | ≥12 pos (good) | ≥15d hold | ≥70% exposure
+  Configs: 35  |  Periods: 2  |  Total runs: 70
+==================================================================================================================================
+Loading price data...
+  ⚠ IAU: ratio-adjusted 2 price discontinuities
+  ⚠ LIN: ratio-adjusted 1 price discontinuity
+  ⚠ META: ratio-adjusted 1 price discontinuity
+  ⚠ MS: ratio-adjusted 1 price discontinuity
+  ⚠ RTX: ratio-adjusted 1 price discontinuity
+Loaded 101 tickers
+Precomputing indicators...
+  Computing indicators: 10/101 (AMZN)
+  Computing indicators: 20/101 (CL)
+  Computing indicators: 30/101 (EBAY)
+  Computing indicators: 40/101 (HPQ)
+  Computing indicators: 50/101 (LIN)
+  Computing indicators: 60/101 (MRK)
+  Computing indicators: 70/101 (OXY)
+  Computing indicators: 80/101 (SBUX)
+  Computing indicators: 90/101 (TXN)
+  Computing indicators: 100/101 (WMT)
+Precompute done: 43.9s
+
+[  1/70]✓ REF_gen32_nofill                              Full   Ann= 22.5% MDD= -11.5% Cal= 1.962 Sh=2.089 PosG= 8.8 Hold=11.9d Exp=  71% [  0-100%] Churn= 173/yr (63s)
+[  2/70]  REF_gen32_nofill                              OOS    Ann= 32.3% MDD=  -6.4% Cal= 5.035 Sh=2.641 PosG= 9.1 Hold=11.4d Exp=  78% [  0-100%] Churn= 193/yr (33s)
+[  3/70]  B_fill_t05                                    Full   Ann= 22.5% MDD= -12.1% Cal= 1.862 Sh=1.869 PosG= 9.4 Hold=11.4d Exp=  81% [  0-100%] Churn= 194/yr (156s)
+[  4/70]  B_fill_t05                                    OOS    Ann= 32.5% MDD= -12.5% Cal= 2.605 Sh=2.332 PosG= 9.5 Hold=10.8d Exp=  89% [  7-100%] Churn= 216/yr (82s)
+[  5/70]  B_fill_t08                                    Full   Ann= 22.7% MDD= -12.5% Cal= 1.813 Sh=1.875 PosG= 9.3 Hold=11.5d Exp=  81% [  0-100%] Churn= 193/yr (145s)
+[  6/70]  B_fill_t08                                    OOS    Ann= 31.9% MDD= -12.5% Cal= 2.547 Sh=2.302 PosG= 9.5 Hold=10.9d Exp=  89% [  7-100%] Churn= 215/yr (75s)
+[  7/70]✓ B_fill_t10                                    Full   Ann= 22.9% MDD= -11.9% Cal= 1.926 Sh=1.901 PosG= 9.2 Hold=11.4d Exp=  81% [  0-100%] Churn= 192/yr (138s)
+[  8/70]  B_fill_t10                                    OOS    Ann= 31.9% MDD= -11.9% Cal= 2.693 Sh=2.325 PosG= 9.4 Hold=11.0d Exp=  88% [  7-100%] Churn= 212/yr (70s)
+[  9/70]  B_fill_t15                                    Full   Ann= 23.1% MDD= -12.6% Cal= 1.837 Sh=1.942 PosG= 9.3 Hold=11.5d Exp=  80% [  0-100%] Churn= 192/yr (127s)
+[ 10/70]  B_fill_t15                                    OOS    Ann= 32.3% MDD= -12.6% Cal= 2.566 Sh=2.379 PosG= 9.4 Hold=11.0d Exp=  88% [  7-100%] Churn= 211/yr (64s)
+[ 11/70]✓ B_fill_t20                                    Full   Ann= 22.6% MDD= -11.4% Cal= 1.987 Sh=1.915 PosG= 9.3 Hold=11.6d Exp=  79% [  0-100%] Churn= 190/yr (118s)
+[ 12/70]  B_fill_t20                                    OOS    Ann= 32.4% MDD= -11.4% Cal= 2.841 Sh=2.390 PosG= 9.5 Hold=11.0d Exp=  86% [  7-100%] Churn= 213/yr (60s)
+[ 13/70]  C_c100_ft05                                   Full   Ann= 18.6% MDD= -11.9% Cal= 1.567 Sh=1.780 PosG=10.7 Hold=11.4d Exp=  73% [  0-100%] Churn= 218/yr (186s)
+[ 14/70]  C_c100_ft05                                   OOS    Ann= 26.5% MDD= -11.9% Cal= 2.228 Sh=2.179 PosG=10.8 Hold=10.9d Exp=  81% [  5-100%] Churn= 240/yr (96s)
+[ 15/70]  C_c100_ft10                                   Full   Ann= 17.8% MDD= -11.9% Cal= 1.499 Sh=1.726 PosG=10.6 Hold=11.4d Exp=  73% [  0-100%] Churn= 218/yr (159s)
+[ 16/70]  C_c100_ft10                                   OOS    Ann= 24.8% MDD= -11.9% Cal= 2.082 Sh=2.081 PosG=10.8 Hold=10.9d Exp=  81% [  5-100%] Churn= 241/yr (80s)
+[ 17/70]  C_c125_ft05                                   Full   Ann= 18.1% MDD= -11.9% Cal= 1.519 Sh=1.739 PosG=10.7 Hold=11.4d Exp=  73% [  0-100%] Churn= 218/yr (187s)
+[ 18/70]  C_c125_ft05                                   OOS    Ann= 25.0% MDD= -11.9% Cal= 2.097 Sh=2.083 PosG=10.7 Hold=10.9d Exp=  81% [  5-100%] Churn= 240/yr (95s)
+[ 19/70]  C_c125_ft10                                   Full   Ann= 17.8% MDD= -11.9% Cal= 1.500 Sh=1.723 PosG=10.6 Hold=11.4d Exp=  73% [  0-100%] Churn= 218/yr (152s)
+[ 20/70]  C_c125_ft10                                   OOS    Ann= 24.9% MDD= -11.9% Cal= 2.099 Sh=2.091 PosG=10.7 Hold=10.9d Exp=  81% [  5-100%] Churn= 239/yr (77s)
+[ 21/70]  C_c150_ft05                                   Full   Ann= 18.0% MDD= -12.0% Cal= 1.499 Sh=1.725 PosG=10.7 Hold=11.4d Exp=  73% [  0-100%] Churn= 219/yr (183s)
+[ 22/70]  C_c150_ft05                                   OOS    Ann= 25.7% MDD= -12.0% Cal= 2.144 Sh=2.132 PosG=10.8 Hold=10.9d Exp=  81% [  5-100%] Churn= 240/yr (95s)
+[ 23/70]  C_c150_ft10                                   Full   Ann= 17.7% MDD= -12.0% Cal= 1.473 Sh=1.708 PosG=10.6 Hold=11.3d Exp=  73% [  0-100%] Churn= 218/yr (154s)
+[ 24/70]  C_c150_ft10                                   OOS    Ann= 25.4% MDD= -12.0% Cal= 2.114 Sh=2.120 PosG=10.7 Hold=10.9d Exp=  81% [  5-100%] Churn= 240/yr (77s)
+[ 25/70]  C_c100_ft05_wideRM                            Full   Ann= 16.7% MDD= -14.9% Cal= 1.120 Sh=1.366 PosG=11.4 Hold=15.3d Exp=  82% [  0-100%] Churn= 178/yr (167s)
+[ 26/70]  C_c100_ft05_wideRM                            OOS    Ann= 22.9% MDD= -14.9% Cal= 1.539 Sh=1.657 PosG=11.5 Hold=14.4d Exp=  90% [ 13-100%] Churn= 200/yr (86s)
+[ 27/70]  C_c100_ft10_wideRM                            Full   Ann= 16.8% MDD= -14.9% Cal= 1.124 Sh=1.371 PosG=11.4 Hold=15.4d Exp=  82% [  0-100%] Churn= 177/yr (131s)
+[ 28/70]  C_c100_ft10_wideRM                            OOS    Ann= 23.3% MDD= -14.9% Cal= 1.563 Sh=1.681 PosG=11.5 Hold=14.3d Exp=  89% [ 13-100%] Churn= 199/yr (68s)
+[ 29/70]  C_c125_ft05_wideRM                            Full   Ann= 16.8% MDD= -15.4% Cal= 1.092 Sh=1.374 PosG=11.4 Hold=15.3d Exp=  82% [  0-100%] Churn= 178/yr (167s)
+[ 30/70]  C_c125_ft05_wideRM                            OOS    Ann= 23.6% MDD= -15.4% Cal= 1.532 Sh=1.698 PosG=11.5 Hold=14.4d Exp=  89% [ 13-100%] Churn= 199/yr (87s)
+[ 31/70]  C_c125_ft10_wideRM                            Full   Ann= 16.8% MDD= -15.3% Cal= 1.092 Sh=1.369 PosG=11.3 Hold=15.3d Exp=  82% [  0-100%] Churn= 177/yr (131s)
+[ 32/70]  C_c125_ft10_wideRM                            OOS    Ann= 23.8% MDD= -15.3% Cal= 1.550 Sh=1.700 PosG=11.4 Hold=14.3d Exp=  89% [ 13-100%] Churn= 199/yr (67s)
+[ 33/70]  D_pb03_ft05                                   Full   Ann= 23.1% MDD= -16.6% Cal= 1.390 Sh=1.752 PosG=12.7 Hold=13.1d Exp=  84% [  0-100%] Churn= 243/yr (169s)
+[ 34/70]  D_pb03_ft05                                   OOS    Ann= 31.4% MDD= -16.6% Cal= 1.895 Sh=2.047 PosG=12.7 Hold=12.4d Exp=  92% [ 21-100%] Churn= 266/yr (88s)
+[ 35/70]  D_pb03_ft10                                   Full   Ann= 23.3% MDD= -16.7% Cal= 1.395 Sh=1.778 PosG=12.5 Hold=13.1d Exp=  84% [  0-100%] Churn= 240/yr (135s)
+[ 36/70]  D_pb03_ft10                                   OOS    Ann= 32.0% MDD= -16.7% Cal= 1.917 Sh=2.103 PosG=12.6 Hold=12.3d Exp=  91% [ 21-100%] Churn= 265/yr (68s)
+[ 37/70]  D_pb05_ft05                                   Full   Ann= 21.7% MDD= -16.9% Cal= 1.287 Sh=1.733 PosG=12.3 Hold=13.3d Exp=  82% [  0-100%] Churn= 229/yr (170s)
+[ 38/70]  D_pb05_ft05                                   OOS    Ann= 28.7% MDD= -16.9% Cal= 1.702 Sh=1.972 PosG=12.3 Hold=12.6d Exp=  90% [ 15-100%] Churn= 250/yr (88s)
+[ 39/70]  D_pb05_ft10                                   Full   Ann= 21.5% MDD= -17.1% Cal= 1.259 Sh=1.719 PosG=12.2 Hold=13.3d Exp=  82% [  0-100%] Churn= 227/yr (137s)
+[ 40/70]  D_pb05_ft10                                   OOS    Ann= 29.6% MDD= -17.1% Cal= 1.734 Sh=2.041 PosG=12.2 Hold=12.6d Exp=  90% [ 15-100%] Churn= 248/yr (69s)
+[ 41/70]  D_pb07_ft05                                   Full   Ann= 19.7% MDD= -14.9% Cal= 1.322 Sh=1.653 PosG=12.1 Hold=13.4d Exp=  81% [  0-100%] Churn= 220/yr (172s)
+[ 42/70]  D_pb07_ft05                                   OOS    Ann= 26.1% MDD= -14.9% Cal= 1.749 Sh=1.936 PosG=12.2 Hold=12.5d Exp=  89% [ 10-100%] Churn= 245/yr (90s)
+[ 43/70]  D_pb07_ft10                                   Full   Ann= 19.2% MDD= -14.6% Cal= 1.321 Sh=1.632 PosG=12.0 Hold=13.4d Exp=  80% [  0-100%] Churn= 217/yr (140s)
+[ 44/70]  D_pb07_ft10                                   OOS    Ann= 25.8% MDD= -14.6% Cal= 1.770 Sh=1.934 PosG=12.0 Hold=12.6d Exp=  88% [ 10-100%] Churn= 240/yr (72s)
+[ 45/70]  D_pb10_ft05                                   Full   Ann= 17.6% MDD= -12.9% Cal= 1.364 Sh=1.524 PosG=11.7 Hold=13.4d Exp=  79% [  0-100%] Churn= 209/yr (172s)
+[ 46/70]  D_pb10_ft05                                   OOS    Ann= 25.4% MDD= -12.9% Cal= 1.970 Sh=1.911 PosG=11.7 Hold=12.7d Exp=  87% [ 10-100%] Churn= 230/yr (91s)
+[ 47/70]  D_pb10_ft10                                   Full   Ann= 17.3% MDD= -12.1% Cal= 1.425 Sh=1.524 PosG=11.6 Hold=13.4d Exp=  78% [  0-100%] Churn= 208/yr (143s)
+[ 48/70]  D_pb10_ft10                                   OOS    Ann= 24.9% MDD= -12.1% Cal= 2.059 Sh=1.922 PosG=11.7 Hold=12.8d Exp=  87% [ 10-100%] Churn= 228/yr (72s)
+[ 49/70]  E_c100_pb05_smb50                             Full   Ann= 19.5% MDD= -16.2% Cal= 1.202 Sh=1.494 PosG=12.4 Hold=15.4d Exp=  84% [  0-100%] Churn= 201/yr (148s)
+[ 50/70]  E_c100_pb05_smb50                             OOS    Ann= 25.9% MDD= -16.2% Cal= 1.599 Sh=1.751 PosG=12.4 Hold=14.3d Exp=  92% [ 21-100%] Churn= 224/yr (77s)
+[ 51/70]  E_c100_pb05_smb65                             Full   Ann= 19.1% MDD= -17.8% Cal= 1.071 Sh=1.429 PosG=12.2 Hold=15.7d Exp=  86% [  0-100%] Churn= 189/yr (136s)
+[ 52/70]  E_c100_pb05_smb65                             OOS    Ann= 25.4% MDD= -17.8% Cal= 1.427 Sh=1.681 PosG=12.3 Hold=14.5d Exp=  94% [ 27-100%] Churn= 215/yr (71s)
+[ 53/70]  E_c100_pb07_smb50                             Full   Ann= 17.9% MDD= -15.5% Cal= 1.158 Sh=1.433 PosG=12.2 Hold=15.5d Exp=  83% [  0-100%] Churn= 194/yr (150s)
+[ 54/70]  E_c100_pb07_smb50                             OOS    Ann= 22.4% MDD= -15.5% Cal= 1.446 Sh=1.603 PosG=12.3 Hold=14.5d Exp=  91% [ 15-100%] Churn= 216/yr (78s)
+[ 55/70]  E_c100_pb07_smb65                             Full   Ann= 18.0% MDD= -17.8% Cal= 1.010 Sh=1.391 PosG=12.0 Hold=15.9d Exp=  85% [  0-100%] Churn= 184/yr (137s)
+[ 56/70]  E_c100_pb07_smb65                             OOS    Ann= 23.2% MDD= -17.8% Cal= 1.302 Sh=1.595 PosG=12.2 Hold=14.8d Exp=  93% [ 18-100%] Churn= 208/yr (72s)
+[ 57/70]  E_c125_pb05_smb50                             Full   Ann= 19.8% MDD= -16.3% Cal= 1.216 Sh=1.520 PosG=12.3 Hold=15.3d Exp=  84% [  0-100%] Churn= 201/yr (143s)
+[ 58/70]  E_c125_pb05_smb50                             OOS    Ann= 25.9% MDD= -16.3% Cal= 1.591 Sh=1.757 PosG=12.4 Hold=14.2d Exp=  92% [ 21-100%] Churn= 225/yr (72s)
+[ 59/70]  E_c125_pb05_smb65                             Full   Ann= 19.7% MDD= -18.0% Cal= 1.096 Sh=1.470 PosG=12.1 Hold=15.7d Exp=  86% [  0-100%] Churn= 188/yr (127s)
+[ 60/70]  E_c125_pb05_smb65                             OOS    Ann= 25.8% MDD= -18.0% Cal= 1.433 Sh=1.695 PosG=12.2 Hold=14.5d Exp=  94% [ 27-100%] Churn= 214/yr (67s)
+[ 61/70]  E_c125_pb07_smb50                             Full   Ann= 18.0% MDD= -15.6% Cal= 1.158 Sh=1.439 PosG=12.1 Hold=15.5d Exp=  83% [  0-100%] Churn= 194/yr (141s)
+[ 62/70]  E_c125_pb07_smb50                             OOS    Ann= 23.1% MDD= -15.6% Cal= 1.484 Sh=1.650 PosG=12.3 Hold=14.3d Exp=  90% [ 15-100%] Churn= 219/yr (74s)
+[ 63/70]  E_c125_pb07_smb65                             Full   Ann= 18.2% MDD= -17.9% Cal= 1.019 Sh=1.407 PosG=12.0 Hold=15.8d Exp=  85% [  0-100%] Churn= 184/yr (129s)
+[ 64/70]  E_c125_pb07_smb65                             OOS    Ann= 23.5% MDD= -17.9% Cal= 1.312 Sh=1.615 PosG=12.2 Hold=14.6d Exp=  93% [ 18-100%] Churn= 210/yr (68s)
+[ 65/70]  E_c100_g29_fill                               Full   Ann= 21.1% MDD= -19.0% Cal= 1.112 Sh=1.566 PosG=11.9 Hold=16.6d Exp=  84% [  0-100%] Churn= 173/yr (119s)
+[ 66/70]  E_c100_g29_fill                               OOS    Ann= 28.9% MDD= -19.0% Cal= 1.523 Sh=1.890 PosG=11.8 Hold=15.3d Exp=  92% [ 13-100%] Churn= 195/yr (62s)
+[ 67/70]  E_c125_g29_fill                               Full   Ann= 20.9% MDD= -19.3% Cal= 1.083 Sh=1.555 PosG=11.8 Hold=16.6d Exp=  84% [  0-100%] Churn= 173/yr (118s)
+[ 68/70]  E_c125_g29_fill                               OOS    Ann= 27.8% MDD= -19.3% Cal= 1.441 Sh=1.838 PosG=11.9 Hold=15.3d Exp=  92% [ 13-100%] Churn= 197/yr (62s)
+[ 69/70]  E_c100_invest100_fill                         Full   Ann= 20.3% MDD= -17.9% Cal= 1.131 Sh=1.507 PosG=12.1 Hold=15.9d Exp=  86% [  0-100%] Churn= 186/yr (148s)
+[ 70/70]  E_c100_invest100_fill                         OOS    Ann= 26.6% MDD= -17.9% Cal= 1.484 Sh=1.742 PosG=12.2 Hold=14.5d Exp=  94% [ 27-100%] Churn= 213/yr (79s)
+
+Saved: /home/kit/TimonSignalLab/research/runs/results/gen34b_reactive_rebal_20260304_034415.csv
+
+==================================================================================================================================
+★ ALL TARGETS MET: Ann≥22% | MDD≥-12% | PosG≥12 | Hold≥15d | Exp≥70%
+==================================================================================================================================
+  No configs hit all targets.
+
+==================================================================================================================================
+CLOSEST TO TARGET (gap score — lower = better)
+==================================================================================================================================
+    B_fill_t20                                     Ann= 22.6%  MDD= -11.4%  PosG= 9.3  Hold=11.6d  Exp=  79%  Cal= 1.987  Churn= 190/yr  gap=7.45
+    B_fill_t05                                     Ann= 22.5%  MDD= -12.1%  PosG= 9.4  Hold=11.4d  Exp=  81%  Cal= 1.862  Churn= 194/yr  gap=7.68
+    B_fill_t10                                     Ann= 22.9%  MDD= -11.9%  PosG= 9.2  Hold=11.4d  Exp=  81%  Cal= 1.926  Churn= 192/yr  gap=7.80
+    REF_gen32_nofill                               Ann= 22.5%  MDD= -11.5%  PosG= 8.8  Hold=11.9d  Exp=  71%  Cal= 1.962  Churn= 173/yr  gap=7.90
+    B_fill_t08                                     Ann= 22.7%  MDD= -12.5%  PosG= 9.3  Hold=11.5d  Exp=  81%  Cal= 1.813  Churn= 193/yr  gap=8.63
+    B_fill_t15                                     Ann= 23.1%  MDD= -12.6%  PosG= 9.3  Hold=11.5d  Exp=  80%  Cal= 1.837  Churn= 192/yr  gap=8.73
+    D_pb03_ft05                                    Ann= 23.1%  MDD= -16.6%  PosG=12.7  Hold=13.1d  Exp=  84%  Cal= 1.390  Churn= 243/yr  gap=11.08
+    D_pb03_ft10                                    Ann= 23.3%  MDD= -16.7%  PosG=12.5  Hold=13.1d  Exp=  84%  Cal= 1.395  Churn= 240/yr  gap=11.30
+    D_pb05_ft05                                    Ann= 21.7%  MDD= -16.9%  PosG=12.3  Hold=13.3d  Exp=  82%  Cal= 1.287  Churn= 229/yr  gap=12.32
+    D_pb05_ft10                                    Ann= 21.5%  MDD= -17.1%  PosG=12.2  Hold=13.3d  Exp=  82%  Cal= 1.259  Churn= 227/yr  gap=13.35
+    D_pb07_ft05                                    Ann= 19.7%  MDD= -14.9%  PosG=12.1  Hold=13.4d  Exp=  81%  Cal= 1.322  Churn= 220/yr  gap=14.31
+    D_pb07_ft10                                    Ann= 19.2%  MDD= -14.6%  PosG=12.0  Hold=13.4d  Exp=  80%  Cal= 1.321  Churn= 217/yr  gap=15.04
+    E_c125_pb05_smb50                              Ann= 19.8%  MDD= -16.3%  PosG=12.3  Hold=15.3d  Exp=  84%  Cal= 1.216  Churn= 201/yr  gap=15.21
+    C_c100_ft05                                    Ann= 18.6%  MDD= -11.9%  PosG=10.7  Hold=11.4d  Exp=  73%  Cal= 1.567  Churn= 218/yr  gap=15.66
+    E_c100_pb05_smb50                              Ann= 19.5%  MDD= -16.2%  PosG=12.4  Hold=15.4d  Exp=  84%  Cal= 1.202  Churn= 201/yr  gap=15.97
+    D_pb10_ft10                                    Ann= 17.3%  MDD= -12.1%  PosG=11.6  Hold=13.4d  Exp=  78%  Cal= 1.425  Churn= 208/yr  gap=16.63
+    E_c100_g29_fill                                Ann= 21.1%  MDD= -19.0%  PosG=11.9  Hold=16.6d  Exp=  84%  Cal= 1.112  Churn= 173/yr  gap=16.77
+    E_c100_invest100_fill                          Ann= 20.3%  MDD= -17.9%  PosG=12.1  Hold=15.9d  Exp=  86%  Cal= 1.131  Churn= 186/yr  gap=17.00
+    D_pb10_ft05                                    Ann= 17.6%  MDD= -12.9%  PosG=11.7  Hold=13.4d  Exp=  79%  Cal= 1.364  Churn= 209/yr  gap=17.05
+    C_c125_ft05                                    Ann= 18.1%  MDD= -11.9%  PosG=10.7  Hold=11.4d  Exp=  73%  Cal= 1.519  Churn= 218/yr  gap=17.25
+    C_c150_ft05                                    Ann= 18.0%  MDD= -12.0%  PosG=10.7  Hold=11.4d  Exp=  73%  Cal= 1.499  Churn= 219/yr  gap=17.58
+    E_c125_g29_fill                                Ann= 20.9%  MDD= -19.3%  PosG=11.8  Hold=16.6d  Exp=  84%  Cal= 1.083  Churn= 173/yr  gap=18.19
+    C_c125_ft10                                    Ann= 17.8%  MDD= -11.9%  PosG=10.6  Hold=11.4d  Exp=  73%  Cal= 1.500  Churn= 218/yr  gap=18.24
+    C_c100_ft10                                    Ann= 17.8%  MDD= -11.9%  PosG=10.6  Hold=11.4d  Exp=  73%  Cal= 1.499  Churn= 218/yr  gap=18.24
+    C_c150_ft10                                    Ann= 17.7%  MDD= -12.0%  PosG=10.6  Hold=11.3d  Exp=  73%  Cal= 1.473  Churn= 218/yr  gap=18.74
+
+==================================================================================================================================
+FILL vs NO-FILL DELTA (Phase B — same allocator/RM, only fill_on_exit differs)
+==================================================================================================================================
+  REF (no fill):  Ann= 22.5%  MDD= -11.5%  PosG= 8.8  Hold=11.9d  Exp=  71%
+  B_fill_t08                                     Ann= 22.7% (Δ+0.2)  MDD= -12.5% (Δ-1.1)  PosG= 9.3 (Δ+0.5)  Exp=  81% (Δ+10)
+  B_fill_t05                                     Ann= 22.5% (Δ+0.0)  MDD= -12.1% (Δ-0.6)  PosG= 9.4 (Δ+0.6)  Exp=  81% (Δ+10)
+  B_fill_t10                                     Ann= 22.9% (Δ+0.4)  MDD= -11.9% (Δ-0.4)  PosG= 9.2 (Δ+0.4)  Exp=  81% (Δ+10)
+  B_fill_t15                                     Ann= 23.1% (Δ+0.6)  MDD= -12.6% (Δ-1.1)  PosG= 9.3 (Δ+0.5)  Exp=  80% (Δ+9)
+  B_fill_t20                                     Ann= 22.6% (Δ+0.1)  MDD= -11.4% (Δ+0.1)  PosG= 9.3 (Δ+0.5)  Exp=  79% (Δ+8)
+
+==================================================================================================================================
+PHASE C: Reactive fill + flat alloc (top 15 by avg_exp)
+==================================================================================================================================
+  C_c100_ft05_wideRM                             Ann= 16.7%  MDD= -14.9%  PosG=11.4  Hold=15.3d  Exp=  82%  Cal= 1.120  Churn= 178/yr
+  C_c125_ft05_wideRM                             Ann= 16.8%  MDD= -15.4%  PosG=11.4  Hold=15.3d  Exp=  82%  Cal= 1.092  Churn= 178/yr
+  C_c100_ft10_wideRM                             Ann= 16.8%  MDD= -14.9%  PosG=11.4  Hold=15.4d  Exp=  82%  Cal= 1.124  Churn= 177/yr
+  C_c125_ft10_wideRM                             Ann= 16.8%  MDD= -15.3%  PosG=11.3  Hold=15.3d  Exp=  82%  Cal= 1.092  Churn= 177/yr
+  C_c150_ft05                                    Ann= 18.0%  MDD= -12.0%  PosG=10.7  Hold=11.4d  Exp=  73%  Cal= 1.499  Churn= 219/yr
+  C_c100_ft05                                    Ann= 18.6%  MDD= -11.9%  PosG=10.7  Hold=11.4d  Exp=  73%  Cal= 1.567  Churn= 218/yr
+  C_c125_ft05                                    Ann= 18.1%  MDD= -11.9%  PosG=10.7  Hold=11.4d  Exp=  73%  Cal= 1.519  Churn= 218/yr
+  C_c150_ft10                                    Ann= 17.7%  MDD= -12.0%  PosG=10.6  Hold=11.3d  Exp=  73%  Cal= 1.473  Churn= 218/yr
+  C_c125_ft10                                    Ann= 17.8%  MDD= -11.9%  PosG=10.6  Hold=11.4d  Exp=  73%  Cal= 1.500  Churn= 218/yr
+  C_c100_ft10                                    Ann= 17.8%  MDD= -11.9%  PosG=10.6  Hold=11.4d  Exp=  73%  Cal= 1.499  Churn= 218/yr
+
+==================================================================================================================================
+PHASE D: Reactive fill + penalty box (top 15 by avg_exp)
+==================================================================================================================================
+  D_pb03_ft05                                    Ann= 23.1%  MDD= -16.6%  PosG=12.7  Hold=13.1d  Exp=  84%  Cal= 1.390  Churn= 243/yr
+  D_pb03_ft10                                    Ann= 23.3%  MDD= -16.7%  PosG=12.5  Hold=13.1d  Exp=  84%  Cal= 1.395  Churn= 240/yr
+  D_pb05_ft05                                    Ann= 21.7%  MDD= -16.9%  PosG=12.3  Hold=13.3d  Exp=  82%  Cal= 1.287  Churn= 229/yr
+  D_pb05_ft10                                    Ann= 21.5%  MDD= -17.1%  PosG=12.2  Hold=13.3d  Exp=  82%  Cal= 1.259  Churn= 227/yr
+  D_pb07_ft05                                    Ann= 19.7%  MDD= -14.9%  PosG=12.1  Hold=13.4d  Exp=  81%  Cal= 1.322  Churn= 220/yr
+  D_pb07_ft10                                    Ann= 19.2%  MDD= -14.6%  PosG=12.0  Hold=13.4d  Exp=  80%  Cal= 1.321  Churn= 217/yr
+  D_pb10_ft05                                    Ann= 17.6%  MDD= -12.9%  PosG=11.7  Hold=13.4d  Exp=  79%  Cal= 1.364  Churn= 209/yr
+  D_pb10_ft10                                    Ann= 17.3%  MDD= -12.1%  PosG=11.6  Hold=13.4d  Exp=  78%  Cal= 1.425  Churn= 208/yr
+
+==================================================================================================================================
+PHASE E: Combined best (top 15 by ann_pct)
+==================================================================================================================================
+  E_c100_g29_fill                                Ann= 21.1%  MDD= -19.0%  PosG=11.9  Hold=16.6d  Exp=  84%  Cal= 1.112  Churn= 173/yr
+  E_c125_g29_fill                                Ann= 20.9%  MDD= -19.3%  PosG=11.8  Hold=16.6d  Exp=  84%  Cal= 1.083  Churn= 173/yr
+  E_c100_invest100_fill                          Ann= 20.3%  MDD= -17.9%  PosG=12.1  Hold=15.9d  Exp=  86%  Cal= 1.131  Churn= 186/yr
+  E_c125_pb05_smb50                              Ann= 19.8%  MDD= -16.3%  PosG=12.3  Hold=15.3d  Exp=  84%  Cal= 1.216  Churn= 201/yr
+  E_c125_pb05_smb65                              Ann= 19.7%  MDD= -18.0%  PosG=12.1  Hold=15.7d  Exp=  86%  Cal= 1.096  Churn= 188/yr
+  E_c100_pb05_smb50                              Ann= 19.5%  MDD= -16.2%  PosG=12.4  Hold=15.4d  Exp=  84%  Cal= 1.202  Churn= 201/yr
+  E_c100_pb05_smb65                              Ann= 19.1%  MDD= -17.8%  PosG=12.2  Hold=15.7d  Exp=  86%  Cal= 1.071  Churn= 189/yr
+  E_c125_pb07_smb65                              Ann= 18.2%  MDD= -17.9%  PosG=12.0  Hold=15.8d  Exp=  85%  Cal= 1.019  Churn= 184/yr
+  E_c125_pb07_smb50                              Ann= 18.0%  MDD= -15.6%  PosG=12.1  Hold=15.5d  Exp=  83%  Cal= 1.158  Churn= 194/yr
+  E_c100_pb07_smb65                              Ann= 18.0%  MDD= -17.8%  PosG=12.0  Hold=15.9d  Exp=  85%  Cal= 1.010  Churn= 184/yr
+  E_c100_pb07_smb50                              Ann= 17.9%  MDD= -15.5%  PosG=12.2  Hold=15.5d  Exp=  83%  Cal= 1.158  Churn= 194/yr

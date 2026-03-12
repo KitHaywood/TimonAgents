@@ -1,0 +1,13 @@
+sharpe,ann_return_pct,total_return_pct,mdd_pct,calmar,sortino,avg_exposure_pct,n_trades,avg_hold_days,win_rate_pct,win_loss_ratio,total_commission,final_nav,initial_nav,signal_mode,rm_policy,allocator,rebalance_freq,commission_bps,start_date,end_date
+0.7507,13.32,972.16,-31.73,0.4198,0.9389,90.75,386,124.1,54.92,3.9403,461458.57,10721550.43,1000000,composite,NoRM,"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.7281,12.9,898.85,-36.66,0.3518,0.9193,97.39,497,100.9,49.09,4.1117,562983.62,9988543.39,1000000,composite,FlatRM(sl=-10%),"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.6801,11.77,725.66,-36.77,0.3201,0.8504,95.5,450,110.4,51.11,3.4098,457396.95,8256582.74,1000000,composite,FlatRM(sl=-15%),"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.6573,11.68,712.62,-36.47,0.3202,0.8251,101.17,847,62.0,34.95,6.6551,801484.0,8126173.52,1000000,composite,"ATRScaledRM(k=1.5,stop)","EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.6638,11.77,725.96,-36.75,0.3203,0.8242,99.52,717,71.8,41.28,4.9386,674090.05,8259600.73,1000000,composite,"ATRScaledRM(k=2.0,stop)","EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.2698,2.94,73.4,-40.82,0.0721,0.327,85.65,3068,19.4,50.23,2.0907,989374.03,1733967.85,1000000,composite,"ATRScaledRM(k=2.0,trail)","EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.1142,0.63,12.65,-37.3,0.0169,0.1318,67.71,3458,15.1,50.93,1.5911,912369.17,1126516.75,1000000,composite,ConsecutiveCloseRM(n=3),"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.4751,7.53,296.31,-39.29,0.1916,0.5646,100.44,2135,28.7,53.21,1.6993,1366223.7,3963117.53,1000000,composite,ConsecutiveCloseRM(n=4),"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.7197,11.2,649.86,-30.74,0.3644,0.9032,87.63,658,76.5,57.75,2.1317,720412.93,7498646.78,1000000,composite,D2ReversalRM(er_thresh=0.3),"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.7199,11.99,757.53,-31.73,0.378,0.9037,90.32,433,111.1,56.81,2.9234,486598.71,8575321.65,1000000,composite,D2ReversalRM(er_thresh=0.4),"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.0528,-0.1,-1.79,-38.14,-0.0025,0.0607,61.93,3577,13.7,49.43,1.7136,875236.18,982118.33,1000000,composite,"CompositeRM([ATRScaledRM(k=2.0,stop), ConsecutiveCloseRM(n=3)])","EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.6356,9.64,473.64,-35.15,0.2744,0.8078,92.35,768,67.5,54.04,1.9857,691375.64,5736445.51,1000000,composite,"CompositeRM([D2ReversalRM(er_thresh=0.3), FlatRM(sl=-15%)])","EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31

@@ -1,0 +1,57 @@
+================================================================================
+TimonSignalLab — Gen 16: Commission Sensitivity (25bps vs 40bps)
+Configs: ['Gen16_pb21_25bps', 'Gen16_pb21_40bps', 'Gen15A_pb00_25bps', 'Gen15A_pb00_40bps']
+Total runs: 12
+================================================================================
+Loading price data...
+Loaded 102 tickers
+Precomputing indicators...
+Precompute done: 10.8s
+[ 1/12] Gen16_pb21_25bps           Full  Sh=1.236 Ann=9.0% MDD=-8.8% Cal=1.024 WR=56.3% T=1571 Comm=$1,025,482 (17s)
+[ 2/12] Gen16_pb21_25bps           IS    Sh=0.914 Ann=5.9% MDD=-8.8% Cal=0.674 (9s)
+[ 3/12] Gen16_pb21_25bps           OOS   Sh=1.510 Ann=12.4% MDD=-8.2% Cal=1.508 (9s)
+[ 4/12] Gen16_pb21_40bps           Full  Sh=1.029 Ann=7.4% MDD=-10.4% Cal=0.714 WR=54.0% T=1571 Comm=$1,390,512 (17s)
+[ 5/12] Gen16_pb21_40bps           IS    Sh=0.727 Ann=4.7% MDD=-10.4% Cal=0.447 (9s)
+[ 6/12] Gen16_pb21_40bps           OOS   Sh=1.281 Ann=10.5% MDD=-9.1% Cal=1.150 (9s)
+[ 7/12] Gen15A_pb00_25bps          Full  Sh=1.197 Ann=8.7% MDD=-8.5% Cal=1.012 WR=57.0% T=2151 Comm=$1,033,089 (21s)
+[ 8/12] Gen15A_pb00_25bps          IS    Sh=0.920 Ann=5.9% MDD=-7.4% Cal=0.800 (10s)
+[ 9/12] Gen15A_pb00_25bps          OOS   Sh=1.393 Ann=11.4% MDD=-8.5% Cal=1.331 (11s)
+[10/12] Gen15A_pb00_40bps          Full  Sh=0.984 Ann=7.1% MDD=-9.1% Cal=0.779 WR=54.9% T=2151 Comm=$1,396,297 (21s)
+[11/12] Gen15A_pb00_40bps          IS    Sh=0.725 Ann=4.6% MDD=-9.0% Cal=0.513 (10s)
+[12/12] Gen15A_pb00_40bps          OOS   Sh=1.158 Ann=9.4% MDD=-9.1% Cal=1.036 (11s)
+
+Saved: results/gen16_commission_20260223_235436.csv
+
+====================================================================================================
+COMMISSION SENSITIVITY SUMMARY
+====================================================================================================
+Config                        bps   pb   Sh(F)  Ann%(F)  MDD%(F)  Cal(F)   Sh(IS)  Cal(IS)   Sh(OOS)  Ann%(OOS)  Cal(OOS)     Comm($)
+----------------------------------------------------------------------------------------------------
+Gen16_pb21_25bps               25   21   1.236      9.0     -8.8   1.024    0.914    0.674     1.510       12.4     1.508   1,025,482
+Gen16_pb21_40bps               40   21   1.029      7.4    -10.4   0.714    0.727    0.447     1.281       10.5     1.150   1,390,512
+Gen15A_pb00_25bps              25    0   1.197      8.7     -8.5   1.012    0.920    0.800     1.393       11.4     1.331   1,033,089
+Gen15A_pb00_40bps              40    0   0.984      7.1     -9.1   0.779    0.725    0.513     1.158        9.4     1.036   1,396,297
+
+================================================================================
+COMMISSION DRAG ANALYSIS (40bps vs 25bps)
+================================================================================
+  Gen16_pb21:
+    Full Ann% drag:   +1.54pp  (9.0% → 7.4%)
+    OOS Calmar drag:  +0.359  (1.508 → 1.150)
+    Extra commission: $365,030 over full period
+  Gen15A_pb00:
+    Full Ann% drag:   +1.58pp  (8.7% → 7.1%)
+    OOS Calmar drag:  +0.295  (1.331 → 1.036)
+    Extra commission: $363,209 over full period
+
+================================================================================
+ACCEPTANCE CHECK AT 40bps: OOS Cal >= 1.00, Full Ann% >= 7.0%, Full MDD% >= -12%
+================================================================================
+  Gen16_pb21_40bps: PASS
+    ✓ OOS Calmar >= 1.00
+    ✓ Full Ann% >= 7.0%
+    ✓ Full MDD% >= -12%
+  Gen15A_pb00_40bps: PASS
+    ✓ OOS Calmar >= 1.00
+    ✓ Full Ann% >= 7.0%
+    ✓ Full MDD% >= -12%

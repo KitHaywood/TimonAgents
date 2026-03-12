@@ -1,0 +1,5 @@
+sharpe,ann_return_pct,total_return_pct,mdd_pct,calmar,sortino,avg_exposure_pct,n_trades,avg_hold_days,win_rate_pct,win_loss_ratio,total_commission,final_nav,initial_nav,signal_mode,rm_policy,allocator,rebalance_freq,commission_bps,start_date,end_date
+0.7593,14.34,1171.08,-33.49,0.4281,0.9493,90.87,268,176.2,59.33,5.062,296802.62,12710846.44,1000000,momentum,NoRM,"EqualWeight(n=20,max=12%)",monthly,25.0,2006-01-01,2024-12-31
+0.7086,9.92,501.68,-29.29,0.3387,0.851,71.52,801,112.5,56.8,2.6826,290907.25,6016791.16,1000000,momentum,NoRM,"ConvictionWeight(strong=7%,std=5%,weak=3%)",monthly,25.0,2006-01-01,2024-12-31
+0.8686,18.38,2357.07,-35.57,0.5167,1.1106,89.09,125,206.7,61.6,9.7341,329713.29,24570709.84,1000000,momentum,NoRM,VolParity(target_vol=1.0%),monthly,25.0,2006-01-01,2024-12-31
+0.7322,12.36,813.1,-31.27,0.3953,0.9075,91.17,581,134.3,58.52,2.793,391217.3,9131014.75,1000000,momentum,NoRM,SalamiV2(base=5%),monthly,25.0,2006-01-01,2024-12-31

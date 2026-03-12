@@ -1,0 +1,950 @@
+================================================================================
+TimonSignalLab — Phase C: Signal Quality Diagnostic
+Config: Gen17 champion (s06_h02_t04, pb=21, composite_ewlsr)
+================================================================================
+Loading price data...
+Loaded 102 tickers
+Precomputing indicators...
+Precompute done: 10.8s
+
+Running Gen17 champion (Full 2006-2024)...
+Run time: 17.0s
+Sh=1.249 Ann=8.8% MDD=-8.8% Cal=1.007 WR=54.7% T=1596
+Raw trade records: 1596
+Trade columns: ['ticker', 'direction', 'entry_date', 'exit_date', 'entry_price', 'exit_price', 'shares', 'entry_value', 'exit_value', 'gross_pnl', 'commission', 'net_pnl', 'holding_days', 'exit_reason', 'gross_pnl_pct', 'net_pnl_pct']
+Total trades: 1596
+
+Enriching trades with entry-day indicators...
+Enriched 1596 trades
+Saved: results/signal_diagnostic_20260224_003110.csv
+
+================================================================================
+TRADE SUMMARY
+================================================================================
+  Total trades:     1596
+  Valid (has P&L):  1596
+  Winners:          873 (54.7%)
+  Mean P&L:         1.79%
+  Median P&L:       0.58%
+  Std P&L:          7.35%
+  Mean hold days:   24.0
+  Median hold days: 20
+
+================================================================================
+EXIT REASON BREAKDOWN
+================================================================================
+
+  Exit reason:
+                 Value     N     WR%  Mean P&L%  Median P&L%
+  ───────────────────────────────────────────────────────
+  adaptive_flat_stop(-4.50%, regime=bad)   105     0.0      -4.60        -4.52
+  adaptive_flat_stop(-5.10%, regime=degraded)   155     0.6      -5.21        -5.07
+  adaptive_flat_stop(-6.00%, regime=good)   135     0.0      -6.71        -6.07
+  adaptive_trail(-3.00% from HWM, hwm_gain=11.16%, regime=bad)     1   100.0       7.29         7.29
+  adaptive_trail(-3.00% from HWM, hwm_gain=11.27%, regime=bad)     1   100.0       9.67         9.67
+  adaptive_trail(-3.00% from HWM, hwm_gain=11.29%, regime=bad)     1   100.0       8.29         8.29
+  adaptive_trail(-3.00% from HWM, hwm_gain=11.35%, regime=bad)     1   100.0       7.00         7.00
+  adaptive_trail(-3.00% from HWM, hwm_gain=12.48%, regime=bad)     1   100.0      11.39        11.39
+  adaptive_trail(-3.00% from HWM, hwm_gain=13.51%, regime=bad)     1   100.0       8.48         8.48
+  adaptive_trail(-3.00% from HWM, hwm_gain=13.56%, regime=bad)     1   100.0       9.90         9.90
+  adaptive_trail(-3.00% from HWM, hwm_gain=13.73%, regime=bad)     1   100.0      10.05        10.05
+  adaptive_trail(-3.00% from HWM, hwm_gain=13.74%, regime=bad)     1   100.0      11.48        11.48
+  adaptive_trail(-3.00% from HWM, hwm_gain=14.14%, regime=bad)     1   100.0       9.73         9.73
+  adaptive_trail(-3.00% from HWM, hwm_gain=17.01%, regime=bad)     1   100.0      14.96        14.96
+  adaptive_trail(-3.00% from HWM, hwm_gain=17.04%, regime=bad)     1   100.0      15.01        15.01
+  adaptive_trail(-3.00% from HWM, hwm_gain=18.63%, regime=bad)     1   100.0      14.56        14.56
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.05%, regime=bad)     1     0.0      -1.04        -1.04
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.08%, regime=bad)     1     0.0      -0.07        -0.07
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.13%, regime=bad)     1   100.0       0.93         0.93
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.16%, regime=bad)     1     0.0      -1.37        -1.37
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.19%, regime=bad)     1     0.0      -1.66        -1.66
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.32%, regime=bad)     2    50.0      -0.36        -0.36
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.34%, regime=bad)     1   100.0       0.34         0.34
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.35%, regime=bad)     1   100.0       0.34         0.34
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.37%, regime=bad)     1     0.0      -1.62        -1.62
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.38%, regime=bad)     1   100.0       0.24         0.24
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.39%, regime=bad)     1     0.0      -1.63        -1.63
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.41%, regime=bad)     1     0.0      -1.51        -1.51
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.43%, regime=bad)     1     0.0      -0.52        -0.52
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.46%, regime=bad)     1   100.0       0.81         0.81
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.70%, regime=bad)     1     0.0      -0.24        -0.24
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.73%, regime=bad)     1     0.0      -0.95        -0.95
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.75%, regime=bad)     1   100.0       1.01         1.01
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.76%, regime=bad)     1     0.0      -1.00        -1.00
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.92%, regime=bad)     1     0.0      -0.48        -0.48
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.94%, regime=bad)     1   100.0       0.05         0.05
+  adaptive_trail(-3.00% from HWM, hwm_gain=2.97%, regime=bad)     1     0.0      -1.34        -1.34
+  adaptive_trail(-3.00% from HWM, hwm_gain=20.32%, regime=bad)     1   100.0      17.26        17.26
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.14%, regime=bad)     1     0.0      -0.73        -0.73
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.16%, regime=bad)     1     0.0      -0.82        -0.82
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.37%, regime=bad)     1   100.0       1.54         1.54
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.40%, regime=bad)     1     0.0      -0.05        -0.05
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.43%, regime=bad)     1     0.0      -0.83        -0.83
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.51%, regime=bad)     1   100.0       1.02         1.02
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.52%, regime=bad)     1   100.0       0.08         0.08
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.68%, regime=bad)     1     0.0      -0.17        -0.17
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.79%, regime=bad)     1   100.0       2.87         2.87
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.81%, regime=bad)     1   100.0       0.61         0.61
+  adaptive_trail(-3.00% from HWM, hwm_gain=3.94%, regime=bad)     1   100.0       1.80         1.80
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.00%, regime=bad)     1   100.0       0.03         0.03
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.01%, regime=bad)     1   100.0       1.45         1.45
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.14%, regime=bad)     1   100.0       1.05         1.05
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.33%, regime=bad)     1   100.0       1.98         1.98
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.40%, regime=bad)     1   100.0       2.14         2.14
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.43%, regime=bad)     1   100.0       1.77         1.77
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.46%, regime=bad)     1   100.0       1.51         1.51
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.48%, regime=bad)     1   100.0       2.69         2.69
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.49%, regime=bad)     1     0.0      -0.22        -0.22
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.56%, regime=bad)     1   100.0       3.99         3.99
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.59%, regime=bad)     1   100.0       4.11         4.11
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.75%, regime=bad)     1   100.0       3.47         3.47
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.77%, regime=bad)     1     0.0      -1.66        -1.66
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.79%, regime=bad)     1   100.0       5.16         5.16
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.84%, regime=bad)     1     0.0      -1.53        -1.53
+  adaptive_trail(-3.00% from HWM, hwm_gain=4.92%, regime=bad)     1   100.0       2.89         2.89
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.20%, regime=bad)     1   100.0       3.01         3.01
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.31%, regime=bad)     1   100.0       3.32         3.32
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.35%, regime=bad)     1     0.0      -0.55        -0.55
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.36%, regime=bad)     1   100.0       2.85         2.85
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.44%, regime=bad)     1   100.0       2.67         2.67
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.52%, regime=bad)     1   100.0       3.69         3.69
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.61%, regime=bad)     1     0.0      -1.52        -1.52
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.64%, regime=bad)     1   100.0       3.52         3.52
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.77%, regime=bad)     1   100.0       1.06         1.06
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.87%, regime=bad)     1   100.0       1.15         1.15
+  adaptive_trail(-3.00% from HWM, hwm_gain=5.89%, regime=bad)     1   100.0       4.07         4.07
+  adaptive_trail(-3.00% from HWM, hwm_gain=6.30%, regime=bad)     1   100.0       2.43         2.43
+  adaptive_trail(-3.00% from HWM, hwm_gain=6.34%, regime=bad)     1   100.0       2.96         2.96
+  adaptive_trail(-3.00% from HWM, hwm_gain=6.36%, regime=bad)     1   100.0       3.39         3.39
+  adaptive_trail(-3.00% from HWM, hwm_gain=6.37%, regime=bad)     1   100.0       2.27         2.27
+  adaptive_trail(-3.00% from HWM, hwm_gain=6.50%, regime=bad)     1   100.0       3.28         3.28
+  adaptive_trail(-3.00% from HWM, hwm_gain=6.52%, regime=bad)     2   100.0       3.12         3.12
+  adaptive_trail(-3.00% from HWM, hwm_gain=6.66%, regime=bad)     1   100.0       3.27         3.27
+  adaptive_trail(-3.00% from HWM, hwm_gain=6.92%, regime=bad)     1   100.0       2.90         2.90
+  adaptive_trail(-3.00% from HWM, hwm_gain=6.97%, regime=bad)     1   100.0       4.29         4.29
+  adaptive_trail(-3.00% from HWM, hwm_gain=7.14%, regime=bad)     2   100.0       4.63         4.63
+  adaptive_trail(-3.00% from HWM, hwm_gain=7.15%, regime=bad)     1   100.0       5.09         5.09
+  adaptive_trail(-3.00% from HWM, hwm_gain=7.30%, regime=bad)     1   100.0       4.59         4.59
+  adaptive_trail(-3.00% from HWM, hwm_gain=7.48%, regime=bad)     1   100.0       6.12         6.12
+  adaptive_trail(-3.00% from HWM, hwm_gain=7.54%, regime=bad)     1   100.0       4.14         4.14
+  adaptive_trail(-3.00% from HWM, hwm_gain=7.55%, regime=bad)     1   100.0       3.56         3.56
+  adaptive_trail(-3.00% from HWM, hwm_gain=7.62%, regime=bad)     1   100.0       4.39         4.39
+  adaptive_trail(-3.00% from HWM, hwm_gain=7.66%, regime=bad)     1   100.0       5.12         5.12
+  adaptive_trail(-3.00% from HWM, hwm_gain=8.27%, regime=bad)     1   100.0       6.17         6.17
+  adaptive_trail(-3.00% from HWM, hwm_gain=8.30%, regime=bad)     1   100.0       4.86         4.86
+  adaptive_trail(-3.00% from HWM, hwm_gain=8.36%, regime=bad)     1   100.0       3.36         3.36
+  adaptive_trail(-3.00% from HWM, hwm_gain=8.70%, regime=bad)     1   100.0       5.76         5.76
+  adaptive_trail(-3.00% from HWM, hwm_gain=9.09%, regime=bad)     1   100.0       5.23         5.23
+  adaptive_trail(-3.00% from HWM, hwm_gain=9.63%, regime=bad)     1   100.0       8.01         8.01
+  adaptive_trail(-3.00% from HWM, hwm_gain=9.97%, regime=bad)     1   100.0       6.53         6.53
+  adaptive_trail(-3.40% from HWM, hwm_gain=10.28%, regime=degraded)     2   100.0       6.77         6.77
+  adaptive_trail(-3.40% from HWM, hwm_gain=10.29%, regime=degraded)     1   100.0       7.67         7.67
+  adaptive_trail(-3.40% from HWM, hwm_gain=10.47%, regime=degraded)     1   100.0       5.16         5.16
+  adaptive_trail(-3.40% from HWM, hwm_gain=10.54%, regime=degraded)     1   100.0       4.85         4.85
+  adaptive_trail(-3.40% from HWM, hwm_gain=10.61%, regime=degraded)     1   100.0       7.08         7.08
+  adaptive_trail(-3.40% from HWM, hwm_gain=10.87%, regime=degraded)     1   100.0       7.44         7.44
+  adaptive_trail(-3.40% from HWM, hwm_gain=10.98%, regime=degraded)     1   100.0       6.43         6.43
+  adaptive_trail(-3.40% from HWM, hwm_gain=11.29%, regime=degraded)     1   100.0       6.63         6.63
+  adaptive_trail(-3.40% from HWM, hwm_gain=11.37%, regime=degraded)     1   100.0       7.15         7.15
+  adaptive_trail(-3.40% from HWM, hwm_gain=11.45%, regime=degraded)     1   100.0       7.50         7.50
+  adaptive_trail(-3.40% from HWM, hwm_gain=11.88%, regime=degraded)     1   100.0       5.76         5.76
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.10%, regime=degraded)     1   100.0      10.51        10.51
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.15%, regime=degraded)     1   100.0      10.25        10.25
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.30%, regime=degraded)     1   100.0      10.00        10.00
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.32%, regime=degraded)     1   100.0       7.26         7.26
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.45%, regime=degraded)     1   100.0       9.48         9.48
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.55%, regime=degraded)     1   100.0      10.25        10.25
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.57%, regime=degraded)     1   100.0      10.45        10.45
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.59%, regime=degraded)     1   100.0       8.43         8.43
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.74%, regime=degraded)     1   100.0      10.64        10.64
+  adaptive_trail(-3.40% from HWM, hwm_gain=12.81%, regime=degraded)     1   100.0       9.89         9.89
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.12%, regime=degraded)     1   100.0       8.03         8.03
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.28%, regime=degraded)     1   100.0       8.68         8.68
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.29%, regime=degraded)     1   100.0       9.51         9.51
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.32%, regime=degraded)     1   100.0       9.85         9.85
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.45%, regime=degraded)     1   100.0      10.48        10.48
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.48%, regime=degraded)     1   100.0      10.03        10.03
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.54%, regime=degraded)     1   100.0      10.33        10.33
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.56%, regime=degraded)     1   100.0       8.52         8.52
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.68%, regime=degraded)     1   100.0      11.22        11.22
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.79%, regime=degraded)     1   100.0       9.58         9.58
+  adaptive_trail(-3.40% from HWM, hwm_gain=13.84%, regime=degraded)     1   100.0       9.65         9.65
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.08%, regime=degraded)     1   100.0       9.31         9.31
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.14%, regime=degraded)     1   100.0       8.38         8.38
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.30%, regime=degraded)     1   100.0      11.44        11.44
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.42%, regime=degraded)     1   100.0       9.45         9.45
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.45%, regime=degraded)     1   100.0      12.04        12.04
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.46%, regime=degraded)     1   100.0       9.75         9.75
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.79%, regime=degraded)     1   100.0      10.29        10.29
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.92%, regime=degraded)     1   100.0      11.86        11.86
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.98%, regime=degraded)     1   100.0      12.15        12.15
+  adaptive_trail(-3.40% from HWM, hwm_gain=14.99%, regime=degraded)     1   100.0       8.44         8.44
+  adaptive_trail(-3.40% from HWM, hwm_gain=15.20%, regime=degraded)     1   100.0      11.00        11.00
+  adaptive_trail(-3.40% from HWM, hwm_gain=15.41%, regime=degraded)     1   100.0       9.47         9.47
+  adaptive_trail(-3.40% from HWM, hwm_gain=15.93%, regime=degraded)     1   100.0      11.77        11.77
+  adaptive_trail(-3.40% from HWM, hwm_gain=16.06%, regime=degraded)     1   100.0       9.76         9.76
+  adaptive_trail(-3.40% from HWM, hwm_gain=16.38%, regime=degraded)     1   100.0      11.72        11.72
+  adaptive_trail(-3.40% from HWM, hwm_gain=16.43%, regime=degraded)     1   100.0      15.45        15.45
+  adaptive_trail(-3.40% from HWM, hwm_gain=16.74%, regime=degraded)     1   100.0       8.76         8.76
+  adaptive_trail(-3.40% from HWM, hwm_gain=16.99%, regime=degraded)     1   100.0      13.14        13.14
+  adaptive_trail(-3.40% from HWM, hwm_gain=17.50%, regime=degraded)     1   100.0      15.47        15.47
+  adaptive_trail(-3.40% from HWM, hwm_gain=18.20%, regime=degraded)     1   100.0      14.26        14.26
+  adaptive_trail(-3.40% from HWM, hwm_gain=18.42%, regime=degraded)     1   100.0      15.27        15.27
+  adaptive_trail(-3.40% from HWM, hwm_gain=18.60%, regime=degraded)     1   100.0      12.30        12.30
+  adaptive_trail(-3.40% from HWM, hwm_gain=18.68%, regime=degraded)     1   100.0      15.38        15.38
+  adaptive_trail(-3.40% from HWM, hwm_gain=19.09%, regime=degraded)     1   100.0      14.96        14.96
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.00%, regime=degraded)     1     0.0      -2.42        -2.42
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.02%, regime=degraded)     1     0.0      -0.55        -0.55
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.08%, regime=degraded)     1     0.0      -2.45        -2.45
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.13%, regime=degraded)     2     0.0      -0.46        -0.46
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.14%, regime=degraded)     1     0.0      -2.23        -2.23
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.17%, regime=degraded)     1     0.0      -1.78        -1.78
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.20%, regime=degraded)     1     0.0      -1.98        -1.98
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.21%, regime=degraded)     2     0.0      -1.06        -1.06
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.23%, regime=degraded)     1     0.0      -4.37        -4.37
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.24%, regime=degraded)     1     0.0      -1.75        -1.75
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.25%, regime=degraded)     1     0.0      -1.03        -1.03
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.28%, regime=degraded)     1     0.0      -1.82        -1.82
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.29%, regime=degraded)     1     0.0      -1.51        -1.51
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.30%, regime=degraded)     1     0.0      -0.87        -0.87
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.31%, regime=degraded)     1     0.0      -1.52        -1.52
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.32%, regime=degraded)     2     0.0      -1.80        -1.80
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.35%, regime=degraded)     1     0.0      -1.39        -1.39
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.36%, regime=degraded)     1     0.0      -1.42        -1.42
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.38%, regime=degraded)     1   100.0       0.96         0.96
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.39%, regime=degraded)     1     0.0      -1.11        -1.11
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.40%, regime=degraded)     3     0.0      -1.73        -1.31
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.41%, regime=degraded)     1     0.0      -3.99        -3.99
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.44%, regime=degraded)     1     0.0      -1.71        -1.71
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.48%, regime=degraded)     2     0.0      -1.26        -1.26
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.51%, regime=degraded)     3     0.0      -1.39        -1.29
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.53%, regime=degraded)     1     0.0      -1.25        -1.25
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.66%, regime=degraded)     2     0.0      -2.35        -2.35
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.70%, regime=degraded)     1     0.0      -0.29        -0.29
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.74%, regime=degraded)     1     0.0      -0.84        -0.84
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.75%, regime=degraded)     2     0.0      -2.20        -2.20
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.78%, regime=degraded)     1     0.0      -0.54        -0.54
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.81%, regime=degraded)     1   100.0       0.09         0.09
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.89%, regime=degraded)     1     0.0      -1.62        -1.62
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.94%, regime=degraded)     1   100.0       0.43         0.43
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.95%, regime=degraded)     1     0.0      -1.47        -1.47
+  adaptive_trail(-3.40% from HWM, hwm_gain=2.98%, regime=degraded)     1     0.0      -0.48        -0.48
+  adaptive_trail(-3.40% from HWM, hwm_gain=20.21%, regime=degraded)     1   100.0      14.82        14.82
+  adaptive_trail(-3.40% from HWM, hwm_gain=20.42%, regime=degraded)     1   100.0      16.55        16.55
+  adaptive_trail(-3.40% from HWM, hwm_gain=20.67%, regime=degraded)     1   100.0      17.16        17.16
+  adaptive_trail(-3.40% from HWM, hwm_gain=21.71%, regime=degraded)     1   100.0      17.83        17.83
+  adaptive_trail(-3.40% from HWM, hwm_gain=23.48%, regime=degraded)     1   100.0      13.25        13.25
+  adaptive_trail(-3.40% from HWM, hwm_gain=24.01%, regime=degraded)     1   100.0      19.97        19.97
+  adaptive_trail(-3.40% from HWM, hwm_gain=24.72%, regime=degraded)     1   100.0      21.91        21.91
+  adaptive_trail(-3.40% from HWM, hwm_gain=29.28%, regime=degraded)     1   100.0      26.47        26.47
+  adaptive_trail(-3.40% from HWM, hwm_gain=29.67%, regime=degraded)     1   100.0      24.68        24.68
+  adaptive_trail(-3.40% from HWM, hwm_gain=29.88%, regime=degraded)     1   100.0      27.73        27.73
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.04%, regime=degraded)     1   100.0       0.21         0.21
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.07%, regime=degraded)     1     0.0      -1.32        -1.32
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.11%, regime=degraded)     1     0.0      -1.53        -1.53
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.15%, regime=degraded)     2    50.0      -0.58        -0.58
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.18%, regime=degraded)     1   100.0       0.00         0.00
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.22%, regime=degraded)     1   100.0       0.38         0.38
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.23%, regime=degraded)     1     0.0      -1.14        -1.14
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.24%, regime=degraded)     1     0.0      -0.45        -0.45
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.33%, regime=degraded)     1     0.0      -0.38        -0.38
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.35%, regime=degraded)     1     0.0      -2.27        -2.27
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.36%, regime=degraded)     1     0.0      -0.43        -0.43
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.40%, regime=degraded)     1     0.0      -1.55        -1.55
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.43%, regime=degraded)     1     0.0      -1.57        -1.57
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.45%, regime=degraded)     1   100.0       0.55         0.55
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.47%, regime=degraded)     1   100.0       0.52         0.52
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.50%, regime=degraded)     1   100.0       0.44         0.44
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.53%, regime=degraded)     2   100.0       0.98         0.98
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.56%, regime=degraded)     1   100.0       0.49         0.49
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.60%, regime=degraded)     1     0.0      -0.26        -0.26
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.61%, regime=degraded)     1     0.0      -0.48        -0.48
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.65%, regime=degraded)     1   100.0       0.53         0.53
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.76%, regime=degraded)     1   100.0       0.99         0.99
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.77%, regime=degraded)     1     0.0      -0.63        -0.63
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.80%, regime=degraded)     1     0.0      -0.41        -0.41
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.83%, regime=degraded)     1   100.0       0.60         0.60
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.87%, regime=degraded)     1   100.0       1.63         1.63
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.91%, regime=degraded)     1     0.0      -0.83        -0.83
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.93%, regime=degraded)     1     0.0      -0.04        -0.04
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.95%, regime=degraded)     1     0.0      -1.50        -1.50
+  adaptive_trail(-3.40% from HWM, hwm_gain=3.99%, regime=degraded)     1     0.0      -0.63        -0.63
+  adaptive_trail(-3.40% from HWM, hwm_gain=33.02%, regime=degraded)     1   100.0      28.60        28.60
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.00%, regime=degraded)     1     0.0      -0.59        -0.59
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.13%, regime=degraded)     1     0.0      -0.30        -0.30
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.17%, regime=degraded)     1     0.0      -2.25        -2.25
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.19%, regime=degraded)     1   100.0       0.95         0.95
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.23%, regime=degraded)     1     0.0      -0.65        -0.65
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.24%, regime=degraded)     1   100.0       1.85         1.85
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.27%, regime=degraded)     2   100.0       1.36         1.36
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.28%, regime=degraded)     1   100.0       2.03         2.03
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.31%, regime=degraded)     1     0.0      -0.83        -0.83
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.32%, regime=degraded)     1   100.0       1.88         1.88
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.34%, regime=degraded)     1   100.0       0.98         0.98
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.39%, regime=degraded)     1   100.0       1.26         1.26
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.42%, regime=degraded)     2   100.0       1.61         1.61
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.46%, regime=degraded)     1   100.0       0.12         0.12
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.56%, regime=degraded)     1   100.0       0.49         0.49
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.66%, regime=degraded)     1   100.0       2.89         2.89
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.68%, regime=degraded)     3    66.7       0.67         0.22
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.69%, regime=degraded)     1   100.0       1.31         1.31
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.75%, regime=degraded)     1   100.0       0.56         0.56
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.78%, regime=degraded)     2   100.0       3.00         3.00
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.79%, regime=degraded)     1     0.0      -0.52        -0.52
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.80%, regime=degraded)     1   100.0       0.28         0.28
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.85%, regime=degraded)     1   100.0       0.07         0.07
+  adaptive_trail(-3.40% from HWM, hwm_gain=4.90%, regime=degraded)     1   100.0       0.15         0.15
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.03%, regime=degraded)     2    50.0       0.37         0.37
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.05%, regime=degraded)     1   100.0       2.06         2.06
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.10%, regime=degraded)     1   100.0       2.75         2.75
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.13%, regime=degraded)     1   100.0       2.26         2.26
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.18%, regime=degraded)     2   100.0       2.91         2.91
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.21%, regime=degraded)     1   100.0       2.41         2.41
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.23%, regime=degraded)     1   100.0       1.96         1.96
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.25%, regime=degraded)     1   100.0       1.90         1.90
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.27%, regime=degraded)     1   100.0       2.99         2.99
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.38%, regime=degraded)     2    50.0       1.39         1.39
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.42%, regime=degraded)     1   100.0       1.36         1.36
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.44%, regime=degraded)     1   100.0       1.95         1.95
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.49%, regime=degraded)     1   100.0       0.77         0.77
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.51%, regime=degraded)     1   100.0       1.50         1.50
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.56%, regime=degraded)     1   100.0       4.70         4.70
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.59%, regime=degraded)     1   100.0       0.71         0.71
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.61%, regime=degraded)     2    50.0      -0.64        -0.64
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.63%, regime=degraded)     1   100.0       2.22         2.22
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.67%, regime=degraded)     1   100.0       1.22         1.22
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.77%, regime=degraded)     1     0.0      -0.36        -0.36
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.83%, regime=degraded)     1   100.0       0.10         0.10
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.84%, regime=degraded)     1   100.0       2.34         2.34
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.86%, regime=degraded)     1     0.0      -0.42        -0.42
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.92%, regime=degraded)     1   100.0       1.34         1.34
+  adaptive_trail(-3.40% from HWM, hwm_gain=5.95%, regime=degraded)     1   100.0       0.97         0.97
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.03%, regime=degraded)     1   100.0       4.08         4.08
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.06%, regime=degraded)     1   100.0       1.64         1.64
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.08%, regime=degraded)     1   100.0       2.91         2.91
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.09%, regime=degraded)     1   100.0       3.70         3.70
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.16%, regime=degraded)     1   100.0       3.43         3.43
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.24%, regime=degraded)     1   100.0       2.89         2.89
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.31%, regime=degraded)     1   100.0       2.27         2.27
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.35%, regime=degraded)     1   100.0       2.71         2.71
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.42%, regime=degraded)     1   100.0       2.89         2.89
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.44%, regime=degraded)     1   100.0       1.97         1.97
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.47%, regime=degraded)     1   100.0       3.50         3.50
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.49%, regime=degraded)     1   100.0       2.43         2.43
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.56%, regime=degraded)     1   100.0       3.11         3.11
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.58%, regime=degraded)     1   100.0       1.84         1.84
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.68%, regime=degraded)     1   100.0       2.95         2.95
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.72%, regime=degraded)     1   100.0       4.24         4.24
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.79%, regime=degraded)     1   100.0       4.85         4.85
+  adaptive_trail(-3.40% from HWM, hwm_gain=6.88%, regime=degraded)     1   100.0       5.29         5.29
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.02%, regime=degraded)     1   100.0       2.44         2.44
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.05%, regime=degraded)     1   100.0       3.53         3.53
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.06%, regime=degraded)     1   100.0       4.47         4.47
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.07%, regime=degraded)     1   100.0       2.24         2.24
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.10%, regime=degraded)     1   100.0       2.26         2.26
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.19%, regime=degraded)     1   100.0       3.68         3.68
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.21%, regime=degraded)     1   100.0       2.26         2.26
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.31%, regime=degraded)     1   100.0       3.79         3.79
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.32%, regime=degraded)     2   100.0       4.76         4.76
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.34%, regime=degraded)     1   100.0       6.05         6.05
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.46%, regime=degraded)     1   100.0       3.32         3.32
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.69%, regime=degraded)     1   100.0       4.33         4.33
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.82%, regime=degraded)     1   100.0       4.54         4.54
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.88%, regime=degraded)     1   100.0       4.75         4.75
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.92%, regime=degraded)     1   100.0       5.23         5.23
+  adaptive_trail(-3.40% from HWM, hwm_gain=7.93%, regime=degraded)     1   100.0       5.05         5.05
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.02%, regime=degraded)     1   100.0       4.38         4.38
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.03%, regime=degraded)     1   100.0       2.70         2.70
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.08%, regime=degraded)     1   100.0       3.83         3.83
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.14%, regime=degraded)     1   100.0       5.67         5.67
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.26%, regime=degraded)     1   100.0       4.68         4.68
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.46%, regime=degraded)     1   100.0       5.72         5.72
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.48%, regime=degraded)     1   100.0       4.51         4.51
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.50%, regime=degraded)     1   100.0       6.08         6.08
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.67%, regime=degraded)     1   100.0       2.82         2.82
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.70%, regime=degraded)     1   100.0       3.57         3.57
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.75%, regime=degraded)     2   100.0       6.88         6.88
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.77%, regime=degraded)     1   100.0       6.62         6.62
+  adaptive_trail(-3.40% from HWM, hwm_gain=8.98%, regime=degraded)     1   100.0       4.56         4.56
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.03%, regime=degraded)     1   100.0       5.46         5.46
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.25%, regime=degraded)     1   100.0       5.25         5.25
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.35%, regime=degraded)     2   100.0       6.70         6.70
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.46%, regime=degraded)     1   100.0       3.52         3.52
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.65%, regime=degraded)     1   100.0       7.81         7.81
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.79%, regime=degraded)     2   100.0       5.47         5.47
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.82%, regime=degraded)     1   100.0       5.09         5.09
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.84%, regime=degraded)     1   100.0       6.17         6.17
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.85%, regime=degraded)     1   100.0       5.80         5.80
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.93%, regime=degraded)     1   100.0       6.36         6.36
+  adaptive_trail(-3.40% from HWM, hwm_gain=9.95%, regime=degraded)     1   100.0       4.95         4.95
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.04%, regime=good)     1   100.0       4.78         4.78
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.14%, regime=good)     1   100.0       6.06         6.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.18%, regime=good)     1   100.0       5.59         5.59
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.21%, regime=good)     1   100.0       4.67         4.67
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.30%, regime=good)     1   100.0       5.39         5.39
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.31%, regime=good)     2   100.0       7.15         7.15
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.35%, regime=good)     1   100.0       6.98         6.98
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.37%, regime=good)     1   100.0       7.87         7.87
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.44%, regime=good)     1   100.0       6.95         6.95
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.46%, regime=good)     1   100.0       5.37         5.37
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.53%, regime=good)     1   100.0       8.10         8.10
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.59%, regime=good)     1   100.0       6.54         6.54
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.63%, regime=good)     1   100.0       6.67         6.67
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.65%, regime=good)     1   100.0       5.68         5.68
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.71%, regime=good)     1   100.0       8.01         8.01
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.73%, regime=good)     1   100.0       5.27         5.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.79%, regime=good)     1   100.0      13.58        13.58
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.80%, regime=good)     1   100.0       8.33         8.33
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.82%, regime=good)     1   100.0       9.15         9.15
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.93%, regime=good)     1   100.0      10.55        10.55
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.94%, regime=good)     1   100.0       8.40         8.40
+  adaptive_trail(-4.00% from HWM, hwm_gain=10.96%, regime=good)     1   100.0       6.19         6.19
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.02%, regime=good)     1   100.0       9.24         9.24
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.03%, regime=good)     1   100.0       7.43         7.43
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.04%, regime=good)     1   100.0       5.18         5.18
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.12%, regime=good)     2   100.0       6.68         6.68
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.22%, regime=good)     1   100.0       7.06         7.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.25%, regime=good)     1   100.0       7.09         7.09
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.27%, regime=good)     1   100.0       6.59         6.59
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.32%, regime=good)     3   100.0       7.83         6.58
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.38%, regime=good)     1   100.0       8.28         8.28
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.43%, regime=good)     1   100.0       6.11         6.11
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.51%, regime=good)     1   100.0      10.88        10.88
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.52%, regime=good)     1   100.0       7.97         7.97
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.54%, regime=good)     1   100.0       6.10         6.10
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.57%, regime=good)     1   100.0       6.48         6.48
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.60%, regime=good)     1   100.0      10.55        10.55
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.61%, regime=good)     1   100.0       9.55         9.55
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.65%, regime=good)     1   100.0       5.86         5.86
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.66%, regime=good)     2   100.0       8.37         8.37
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.77%, regime=good)     1   100.0       7.50         7.50
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.86%, regime=good)     1   100.0       8.71         8.71
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.94%, regime=good)     1   100.0       7.06         7.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=11.98%, regime=good)     2   100.0       8.25         8.25
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.01%, regime=good)     1   100.0       5.54         5.54
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.10%, regime=good)     1   100.0       8.09         8.09
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.11%, regime=good)     1   100.0       7.87         7.87
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.15%, regime=good)     1   100.0       6.78         6.78
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.16%, regime=good)     1   100.0       9.25         9.25
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.28%, regime=good)     1   100.0       7.90         7.90
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.29%, regime=good)     1   100.0       7.15         7.15
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.30%, regime=good)     1   100.0       7.63         7.63
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.33%, regime=good)     1   100.0       9.38         9.38
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.37%, regime=good)     1   100.0       7.70         7.70
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.39%, regime=good)     1   100.0      10.17        10.17
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.41%, regime=good)     1   100.0       7.32         7.32
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.45%, regime=good)     1   100.0       8.46         8.46
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.54%, regime=good)     1   100.0       9.14         9.14
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.59%, regime=good)     1   100.0       7.62         7.62
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.70%, regime=good)     1   100.0       6.54         6.54
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.73%, regime=good)     1   100.0       9.19         9.19
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.75%, regime=good)     1   100.0       6.66         6.66
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.81%, regime=good)     1   100.0       9.51         9.51
+  adaptive_trail(-4.00% from HWM, hwm_gain=12.92%, regime=good)     1   100.0       9.28         9.28
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.07%, regime=good)     1   100.0      10.65        10.65
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.18%, regime=good)     1   100.0      10.61        10.61
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.34%, regime=good)     1   100.0       8.77         8.77
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.39%, regime=good)     1   100.0      12.23        12.23
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.46%, regime=good)     1   100.0      10.65        10.65
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.48%, regime=good)     1   100.0       7.36         7.36
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.62%, regime=good)     1   100.0      11.56        11.56
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.67%, regime=good)     1   100.0      13.13        13.13
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.69%, regime=good)     1   100.0       5.45         5.45
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.73%, regime=good)     1     0.0     -10.74       -10.74
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.75%, regime=good)     1   100.0       9.21         9.21
+  adaptive_trail(-4.00% from HWM, hwm_gain=13.92%, regime=good)     1   100.0       8.95         8.95
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.06%, regime=good)     1   100.0       9.74         9.74
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.14%, regime=good)     1   100.0      11.00        11.00
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.23%, regime=good)     1   100.0      10.09        10.09
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.30%, regime=good)     1   100.0      13.43        13.43
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.34%, regime=good)     1   100.0       8.95         8.95
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.36%, regime=good)     1   100.0      10.13        10.13
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.47%, regime=good)     1   100.0      11.06        11.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.52%, regime=good)     1   100.0      10.76        10.76
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.55%, regime=good)     1   100.0      10.62        10.62
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.58%, regime=good)     1   100.0       9.98         9.98
+  adaptive_trail(-4.00% from HWM, hwm_gain=14.85%, regime=good)     1   100.0      11.30        11.30
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.00%, regime=good)     1   100.0      10.20        10.20
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.08%, regime=good)     1   100.0      10.83        10.83
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.18%, regime=good)     1   100.0      10.20        10.20
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.20%, regime=good)     1   100.0       8.22         8.22
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.39%, regime=good)     1   100.0      10.56        10.56
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.61%, regime=good)     1   100.0      11.96        11.96
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.72%, regime=good)     1   100.0       7.75         7.75
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.84%, regime=good)     1   100.0       8.87         8.87
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.92%, regime=good)     1   100.0      14.46        14.46
+  adaptive_trail(-4.00% from HWM, hwm_gain=15.95%, regime=good)     1   100.0      10.40        10.40
+  adaptive_trail(-4.00% from HWM, hwm_gain=16.05%, regime=good)     1   100.0      11.95        11.95
+  adaptive_trail(-4.00% from HWM, hwm_gain=16.13%, regime=good)     1   100.0      10.89        10.89
+  adaptive_trail(-4.00% from HWM, hwm_gain=16.14%, regime=good)     1   100.0       8.53         8.53
+  adaptive_trail(-4.00% from HWM, hwm_gain=16.52%, regime=good)     1   100.0      11.50        11.50
+  adaptive_trail(-4.00% from HWM, hwm_gain=16.66%, regime=good)     1   100.0       7.16         7.16
+  adaptive_trail(-4.00% from HWM, hwm_gain=16.67%, regime=good)     1   100.0      11.13        11.13
+  adaptive_trail(-4.00% from HWM, hwm_gain=16.74%, regime=good)     1   100.0       9.58         9.58
+  adaptive_trail(-4.00% from HWM, hwm_gain=16.84%, regime=good)     1   100.0      11.96        11.96
+  adaptive_trail(-4.00% from HWM, hwm_gain=16.95%, regime=good)     1   100.0      15.77        15.77
+  adaptive_trail(-4.00% from HWM, hwm_gain=17.14%, regime=good)     1   100.0      11.98        11.98
+  adaptive_trail(-4.00% from HWM, hwm_gain=17.25%, regime=good)     1   100.0      13.62        13.62
+  adaptive_trail(-4.00% from HWM, hwm_gain=17.34%, regime=good)     1   100.0      13.38        13.38
+  adaptive_trail(-4.00% from HWM, hwm_gain=17.80%, regime=good)     1   100.0      13.67        13.67
+  adaptive_trail(-4.00% from HWM, hwm_gain=17.83%, regime=good)     1   100.0      13.50        13.50
+  adaptive_trail(-4.00% from HWM, hwm_gain=17.90%, regime=good)     1   100.0      10.01        10.01
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.04%, regime=good)     1   100.0      13.48        13.48
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.25%, regime=good)     1   100.0      12.77        12.77
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.28%, regime=good)     1   100.0      11.82        11.82
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.30%, regime=good)     1   100.0      15.44        15.44
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.42%, regime=good)     1   100.0      11.23        11.23
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.45%, regime=good)     1   100.0      11.55        11.55
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.47%, regime=good)     1   100.0      11.63        11.63
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.58%, regime=good)     1   100.0      10.62        10.62
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.60%, regime=good)     1   100.0      12.56        12.56
+  adaptive_trail(-4.00% from HWM, hwm_gain=18.83%, regime=good)     1   100.0      16.16        16.16
+  adaptive_trail(-4.00% from HWM, hwm_gain=19.07%, regime=good)     1   100.0      15.24        15.24
+  adaptive_trail(-4.00% from HWM, hwm_gain=19.22%, regime=good)     1   100.0      13.61        13.61
+  adaptive_trail(-4.00% from HWM, hwm_gain=19.25%, regime=good)     1   100.0      13.92        13.92
+  adaptive_trail(-4.00% from HWM, hwm_gain=19.27%, regime=good)     2   100.0      13.51        13.51
+  adaptive_trail(-4.00% from HWM, hwm_gain=19.37%, regime=good)     1   100.0      16.66        16.66
+  adaptive_trail(-4.00% from HWM, hwm_gain=19.43%, regime=good)     1   100.0      14.86        14.86
+  adaptive_trail(-4.00% from HWM, hwm_gain=19.65%, regime=good)     1   100.0      15.63        15.63
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.00%, regime=good)     1     0.0      -4.56        -4.56
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.01%, regime=good)     1     0.0      -3.32        -3.32
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.02%, regime=good)     3     0.0      -1.88        -1.38
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.04%, regime=good)     1     0.0      -1.65        -1.65
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.05%, regime=good)     1     0.0      -2.41        -2.41
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.06%, regime=good)     1     0.0      -2.06        -2.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.07%, regime=good)     1     0.0      -1.83        -1.83
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.09%, regime=good)     1     0.0      -0.29        -0.29
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.11%, regime=good)     2     0.0      -1.92        -1.92
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.13%, regime=good)     1     0.0      -0.79        -0.79
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.14%, regime=good)     1     0.0      -1.74        -1.74
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.16%, regime=good)     1     0.0      -1.24        -1.24
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.17%, regime=good)     1     0.0      -1.55        -1.55
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.18%, regime=good)     1     0.0      -3.31        -3.31
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.20%, regime=good)     1     0.0      -2.42        -2.42
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.21%, regime=good)     1     0.0      -1.55        -1.55
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.22%, regime=good)     1   100.0       0.68         0.68
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.23%, regime=good)     1     0.0      -3.64        -3.64
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.25%, regime=good)     1   100.0       1.07         1.07
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.26%, regime=good)     2     0.0      -1.42        -1.42
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.27%, regime=good)     1     0.0      -0.51        -0.51
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.32%, regime=good)     4    25.0      -1.47        -2.34
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.33%, regime=good)     1     0.0      -4.39        -4.39
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.34%, regime=good)     3     0.0      -2.43        -2.58
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.36%, regime=good)     2     0.0      -2.07        -2.07
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.37%, regime=good)     1     0.0      -3.59        -3.59
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.38%, regime=good)     1   100.0       0.00         0.00
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.40%, regime=good)     4    50.0      -0.48        -0.71
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.43%, regime=good)     1     0.0      -1.23        -1.23
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.45%, regime=good)     1     0.0      -0.38        -0.38
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.51%, regime=good)     2     0.0      -2.92        -2.92
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.54%, regime=good)     1     0.0      -1.97        -1.97
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.57%, regime=good)     1     0.0      -1.35        -1.35
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.59%, regime=good)     1     0.0      -1.17        -1.17
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.60%, regime=good)     2     0.0      -1.32        -1.32
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.63%, regime=good)     1     0.0      -0.38        -0.38
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.65%, regime=good)     1     0.0      -1.46        -1.46
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.68%, regime=good)     1     0.0      -0.75        -0.75
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.70%, regime=good)     1     0.0      -0.95        -0.95
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.71%, regime=good)     2     0.0      -1.20        -1.20
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.72%, regime=good)     1     0.0      -0.26        -0.26
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.76%, regime=good)     2     0.0      -0.69        -0.69
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.78%, regime=good)     2     0.0      -1.67        -1.67
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.79%, regime=good)     1     0.0      -0.29        -0.29
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.80%, regime=good)     1     0.0      -1.27        -1.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.81%, regime=good)     2     0.0      -1.92        -1.92
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.82%, regime=good)     1     0.0      -1.66        -1.66
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.86%, regime=good)     1     0.0      -0.23        -0.23
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.89%, regime=good)     2     0.0      -2.00        -2.00
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.91%, regime=good)     1   100.0       1.81         1.81
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.93%, regime=good)     1     0.0      -2.36        -2.36
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.95%, regime=good)     1   100.0       0.08         0.08
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.96%, regime=good)     1     0.0      -1.06        -1.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.98%, regime=good)     1     0.0      -6.49        -6.49
+  adaptive_trail(-4.00% from HWM, hwm_gain=2.99%, regime=good)     1     0.0      -1.27        -1.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=20.05%, regime=good)     1   100.0      16.00        16.00
+  adaptive_trail(-4.00% from HWM, hwm_gain=20.26%, regime=good)     1   100.0      13.78        13.78
+  adaptive_trail(-4.00% from HWM, hwm_gain=20.43%, regime=good)     1   100.0      15.83        15.83
+  adaptive_trail(-4.00% from HWM, hwm_gain=20.59%, regime=good)     1   100.0      15.85        15.85
+  adaptive_trail(-4.00% from HWM, hwm_gain=20.66%, regime=good)     1   100.0      16.53        16.53
+  adaptive_trail(-4.00% from HWM, hwm_gain=20.84%, regime=good)     1   100.0      13.32        13.32
+  adaptive_trail(-4.00% from HWM, hwm_gain=21.21%, regime=good)     1   100.0      16.78        16.78
+  adaptive_trail(-4.00% from HWM, hwm_gain=21.50%, regime=good)     1   100.0      15.64        15.64
+  adaptive_trail(-4.00% from HWM, hwm_gain=22.55%, regime=good)     1   100.0      18.31        18.31
+  adaptive_trail(-4.00% from HWM, hwm_gain=22.79%, regime=good)     1   100.0      22.78        22.78
+  adaptive_trail(-4.00% from HWM, hwm_gain=23.33%, regime=good)     1   100.0      16.89        16.89
+  adaptive_trail(-4.00% from HWM, hwm_gain=23.57%, regime=good)     1   100.0      20.57        20.57
+  adaptive_trail(-4.00% from HWM, hwm_gain=23.83%, regime=good)     1   100.0      18.34        18.34
+  adaptive_trail(-4.00% from HWM, hwm_gain=23.85%, regime=good)     1   100.0      22.60        22.60
+  adaptive_trail(-4.00% from HWM, hwm_gain=23.87%, regime=good)     1   100.0      16.71        16.71
+  adaptive_trail(-4.00% from HWM, hwm_gain=24.10%, regime=good)     1   100.0      17.68        17.68
+  adaptive_trail(-4.00% from HWM, hwm_gain=24.82%, regime=good)     1   100.0      23.76        23.76
+  adaptive_trail(-4.00% from HWM, hwm_gain=24.85%, regime=good)     1   100.0      18.61        18.61
+  adaptive_trail(-4.00% from HWM, hwm_gain=25.14%, regime=good)     1   100.0      23.52        23.52
+  adaptive_trail(-4.00% from HWM, hwm_gain=25.31%, regime=good)     1   100.0      19.93        19.93
+  adaptive_trail(-4.00% from HWM, hwm_gain=26.02%, regime=good)     1   100.0      19.82        19.82
+  adaptive_trail(-4.00% from HWM, hwm_gain=26.13%, regime=good)     1   100.0      22.87        22.87
+  adaptive_trail(-4.00% from HWM, hwm_gain=26.26%, regime=good)     1   100.0      24.85        24.85
+  adaptive_trail(-4.00% from HWM, hwm_gain=26.98%, regime=good)     1   100.0      24.05        24.05
+  adaptive_trail(-4.00% from HWM, hwm_gain=27.26%, regime=good)     1   100.0      24.60        24.60
+  adaptive_trail(-4.00% from HWM, hwm_gain=27.28%, regime=good)     1   100.0      26.64        26.64
+  adaptive_trail(-4.00% from HWM, hwm_gain=29.25%, regime=good)     1   100.0      24.66        24.66
+  adaptive_trail(-4.00% from HWM, hwm_gain=29.84%, regime=good)     1   100.0      26.18        26.18
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.03%, regime=good)     1     0.0      -0.84        -0.84
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.05%, regime=good)     1     0.0      -1.06        -1.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.06%, regime=good)     1     0.0      -1.03        -1.03
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.07%, regime=good)     1     0.0      -1.80        -1.80
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.08%, regime=good)     1     0.0      -0.99        -0.99
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.09%, regime=good)     1     0.0      -0.21        -0.21
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.11%, regime=good)     1     0.0      -0.63        -0.63
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.12%, regime=good)     2     0.0      -1.28        -1.28
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.17%, regime=good)     1   100.0       1.05         1.05
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.24%, regime=good)     2     0.0      -0.45        -0.45
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.27%, regime=good)     2     0.0      -0.73        -0.73
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.28%, regime=good)     1     0.0      -4.28        -4.28
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.30%, regime=good)     1     0.0      -2.26        -2.26
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.38%, regime=good)     1   100.0       0.10         0.10
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.39%, regime=good)     1     0.0      -1.02        -1.02
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.42%, regime=good)     1     0.0      -1.10        -1.10
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.43%, regime=good)     2    50.0      -0.04        -0.04
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.46%, regime=good)     1     0.0      -3.67        -3.67
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.49%, regime=good)     1   100.0       0.65         0.65
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.50%, regime=good)     1   100.0       2.85         2.85
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.52%, regime=good)     1     0.0      -1.51        -1.51
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.53%, regime=good)     1   100.0       3.00         3.00
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.56%, regime=good)     4    50.0      -0.06        -0.14
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.57%, regime=good)     2     0.0      -1.59        -1.59
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.58%, regime=good)     1     0.0      -1.11        -1.11
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.60%, regime=good)     1   100.0       0.03         0.03
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.63%, regime=good)     2     0.0      -0.60        -0.60
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.64%, regime=good)     1   100.0       1.11         1.11
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.65%, regime=good)     4    25.0      -0.83        -0.92
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.67%, regime=good)     1     0.0      -0.14        -0.14
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.69%, regime=good)     2    50.0      -1.00        -1.00
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.72%, regime=good)     1     0.0      -1.53        -1.53
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.73%, regime=good)     1   100.0       2.25         2.25
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.74%, regime=good)     2     0.0      -0.40        -0.40
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.76%, regime=good)     2     0.0      -2.17        -2.17
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.78%, regime=good)     3    66.7       0.47         0.31
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.86%, regime=good)     2     0.0      -0.76        -0.76
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.94%, regime=good)     2   100.0       1.07         1.07
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.95%, regime=good)     2     0.0      -0.99        -0.99
+  adaptive_trail(-4.00% from HWM, hwm_gain=3.97%, regime=good)     1   100.0       0.59         0.59
+  adaptive_trail(-4.00% from HWM, hwm_gain=32.37%, regime=good)     1   100.0      20.01        20.01
+  adaptive_trail(-4.00% from HWM, hwm_gain=33.26%, regime=good)     1   100.0      30.54        30.54
+  adaptive_trail(-4.00% from HWM, hwm_gain=33.29%, regime=good)     1   100.0      28.61        28.61
+  adaptive_trail(-4.00% from HWM, hwm_gain=33.73%, regime=good)     1   100.0      23.41        23.41
+  adaptive_trail(-4.00% from HWM, hwm_gain=33.99%, regime=good)     1   100.0      29.26        29.26
+  adaptive_trail(-4.00% from HWM, hwm_gain=37.12%, regime=good)     1   100.0      31.59        31.59
+  adaptive_trail(-4.00% from HWM, hwm_gain=37.93%, regime=good)     1   100.0      33.27        33.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=38.35%, regime=good)     1   100.0      35.84        35.84
+  adaptive_trail(-4.00% from HWM, hwm_gain=38.74%, regime=good)     1   100.0      36.00        36.00
+  adaptive_trail(-4.00% from HWM, hwm_gain=39.65%, regime=good)     1   100.0      36.27        36.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.00%, regime=good)     1     0.0      -0.51        -0.51
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.01%, regime=good)     1   100.0       1.58         1.58
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.03%, regime=good)     1     0.0      -0.10        -0.10
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.05%, regime=good)     1     0.0      -2.36        -2.36
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.06%, regime=good)     2   100.0       0.72         0.72
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.07%, regime=good)     1     0.0      -2.69        -2.69
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.08%, regime=good)     1     0.0      -0.29        -0.29
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.11%, regime=good)     1   100.0       0.10         0.10
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.21%, regime=good)     1   100.0       1.06         1.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.23%, regime=good)     3   100.0       0.85         1.10
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.24%, regime=good)     1     0.0      -1.13        -1.13
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.26%, regime=good)     2   100.0       1.30         1.30
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.27%, regime=good)     1     0.0      -0.06        -0.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.28%, regime=good)     1   100.0       2.34         2.34
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.30%, regime=good)     1     0.0      -2.41        -2.41
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.32%, regime=good)     1   100.0       1.04         1.04
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.33%, regime=good)     1   100.0       2.45         2.45
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.37%, regime=good)     1   100.0       0.33         0.33
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.38%, regime=good)     4   100.0       1.55         0.74
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.40%, regime=good)     1   100.0       0.48         0.48
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.41%, regime=good)     1   100.0       3.12         3.12
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.42%, regime=good)     1   100.0       0.09         0.09
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.44%, regime=good)     1   100.0       0.59         0.59
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.45%, regime=good)     1     0.0      -0.20        -0.20
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.46%, regime=good)     2    50.0       1.08         1.08
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.47%, regime=good)     1   100.0       0.14         0.14
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.49%, regime=good)     1     0.0      -0.04        -0.04
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.50%, regime=good)     1   100.0       0.82         0.82
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.54%, regime=good)     1     0.0      -0.55        -0.55
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.55%, regime=good)     1   100.0       1.16         1.16
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.57%, regime=good)     2   100.0       0.36         0.36
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.59%, regime=good)     1     0.0      -1.11        -1.11
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.63%, regime=good)     1   100.0       2.66         2.66
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.64%, regime=good)     1   100.0       1.71         1.71
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.66%, regime=good)     3    66.7       0.41         0.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.67%, regime=good)     3   100.0       0.99         0.64
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.68%, regime=good)     1   100.0       0.95         0.95
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.69%, regime=good)     3    66.7      -0.33         0.11
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.74%, regime=good)     1   100.0       1.56         1.56
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.76%, regime=good)     1   100.0       1.01         1.01
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.77%, regime=good)     2   100.0       0.79         0.79
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.78%, regime=good)     2    50.0      -0.08        -0.08
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.79%, regime=good)     1     0.0      -1.48        -1.48
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.82%, regime=good)     3   100.0       0.39         0.38
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.83%, regime=good)     1     0.0      -0.31        -0.31
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.84%, regime=good)     1     0.0      -0.49        -0.49
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.85%, regime=good)     1     0.0      -0.44        -0.44
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.86%, regime=good)     2    50.0       0.22         0.22
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.88%, regime=good)     1   100.0       2.37         2.37
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.90%, regime=good)     1   100.0       0.69         0.69
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.91%, regime=good)     1   100.0       1.14         1.14
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.95%, regime=good)     1   100.0       0.55         0.55
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.97%, regime=good)     2   100.0       1.06         1.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=4.98%, regime=good)     3    66.7       0.83         1.66
+  adaptive_trail(-4.00% from HWM, hwm_gain=41.54%, regime=good)     1   100.0      39.62        39.62
+  adaptive_trail(-4.00% from HWM, hwm_gain=46.23%, regime=good)     1   100.0      42.24        42.24
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.00%, regime=good)     1   100.0       0.77         0.77
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.01%, regime=good)     1     0.0      -0.00        -0.00
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.02%, regime=good)     1   100.0       1.58         1.58
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.04%, regime=good)     1   100.0       3.66         3.66
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.06%, regime=good)     1   100.0       2.49         2.49
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.10%, regime=good)     1   100.0       1.97         1.97
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.13%, regime=good)     1   100.0       0.41         0.41
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.16%, regime=good)     1   100.0       0.47         0.47
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.17%, regime=good)     1     0.0      -2.02        -2.02
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.19%, regime=good)     1   100.0       4.02         4.02
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.20%, regime=good)     1   100.0       3.76         3.76
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.22%, regime=good)     1   100.0       1.69         1.69
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.25%, regime=good)     1   100.0       1.84         1.84
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.28%, regime=good)     1   100.0       2.61         2.61
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.30%, regime=good)     1   100.0       1.20         1.20
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.32%, regime=good)     1   100.0       0.79         0.79
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.37%, regime=good)     2   100.0       1.39         1.39
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.39%, regime=good)     1     0.0      -0.52        -0.52
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.43%, regime=good)     1     0.0      -0.76        -0.76
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.45%, regime=good)     1   100.0       0.99         0.99
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.47%, regime=good)     1   100.0       1.22         1.22
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.53%, regime=good)     1   100.0       0.44         0.44
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.57%, regime=good)     1   100.0       2.05         2.05
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.58%, regime=good)     1     0.0      -0.37        -0.37
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.63%, regime=good)     1   100.0       0.18         0.18
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.64%, regime=good)     1   100.0       5.27         5.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.66%, regime=good)     1   100.0       1.99         1.99
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.67%, regime=good)     1   100.0       3.62         3.62
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.69%, regime=good)     1   100.0       1.09         1.09
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.74%, regime=good)     2   100.0       1.53         1.53
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.75%, regime=good)     1   100.0       4.70         4.70
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.77%, regime=good)     1   100.0       4.51         4.51
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.78%, regime=good)     2   100.0       2.13         2.13
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.82%, regime=good)     1   100.0       1.29         1.29
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.83%, regime=good)     1   100.0       2.91         2.91
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.86%, regime=good)     1   100.0       2.90         2.90
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.91%, regime=good)     1   100.0       1.73         1.73
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.94%, regime=good)     1   100.0       1.22         1.22
+  adaptive_trail(-4.00% from HWM, hwm_gain=5.99%, regime=good)     1   100.0       0.92         0.92
+  adaptive_trail(-4.00% from HWM, hwm_gain=58.65%, regime=good)     1   100.0      47.70        47.70
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.05%, regime=good)     1   100.0       2.40         2.40
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.09%, regime=good)     1   100.0       1.44         1.44
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.13%, regime=good)     1   100.0       2.36         2.36
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.16%, regime=good)     1   100.0       1.72         1.72
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.23%, regime=good)     1   100.0       1.80         1.80
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.24%, regime=good)     1   100.0       0.47         0.47
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.29%, regime=good)     1   100.0       3.24         3.24
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.44%, regime=good)     1   100.0       2.99         2.99
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.45%, regime=good)     1   100.0       3.71         3.71
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.46%, regime=good)     1   100.0       3.51         3.51
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.48%, regime=good)     1   100.0       0.09         0.09
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.52%, regime=good)     2   100.0       2.92         2.92
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.53%, regime=good)     1   100.0       2.07         2.07
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.54%, regime=good)     2   100.0       2.51         2.51
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.56%, regime=good)     1   100.0       1.11         1.11
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.58%, regime=good)     1   100.0       3.12         3.12
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.59%, regime=good)     2   100.0       3.24         3.24
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.73%, regime=good)     1   100.0       3.14         3.14
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.75%, regime=good)     1   100.0       1.97         1.97
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.76%, regime=good)     1   100.0       2.76         2.76
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.78%, regime=good)     1   100.0       4.45         4.45
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.80%, regime=good)     1   100.0       1.97         1.97
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.84%, regime=good)     1   100.0       0.32         0.32
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.88%, regime=good)     1   100.0       1.97         1.97
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.89%, regime=good)     1   100.0       3.76         3.76
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.90%, regime=good)     1   100.0       3.90         3.90
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.93%, regime=good)     1   100.0       3.99         3.99
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.94%, regime=good)     1   100.0       6.44         6.44
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.95%, regime=good)     1   100.0       2.48         2.48
+  adaptive_trail(-4.00% from HWM, hwm_gain=6.98%, regime=good)     1   100.0       1.88         1.88
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.02%, regime=good)     2   100.0       1.68         1.68
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.03%, regime=good)     3   100.0       2.05         2.25
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.04%, regime=good)     1   100.0       3.45         3.45
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.05%, regime=good)     1   100.0       4.13         4.13
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.08%, regime=good)     1   100.0       1.04         1.04
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.10%, regime=good)     1   100.0       4.26         4.26
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.14%, regime=good)     1   100.0       2.58         2.58
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.20%, regime=good)     1   100.0       3.91         3.91
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.21%, regime=good)     1   100.0       3.83         3.83
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.23%, regime=good)     1   100.0       0.78         0.78
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.30%, regime=good)     1   100.0       3.08         3.08
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.32%, regime=good)     1   100.0       3.22         3.22
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.33%, regime=good)     1   100.0       3.20         3.20
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.44%, regime=good)     1   100.0       3.63         3.63
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.46%, regime=good)     1   100.0       6.73         6.73
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.50%, regime=good)     1   100.0       2.46         2.46
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.51%, regime=good)     2   100.0       3.93         3.93
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.68%, regime=good)     1   100.0       4.73         4.73
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.70%, regime=good)     1   100.0       3.26         3.26
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.72%, regime=good)     1   100.0       4.68         4.68
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.76%, regime=good)     1   100.0       2.60         2.60
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.77%, regime=good)     1   100.0       3.43         3.43
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.82%, regime=good)     3   100.0       5.52         6.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.88%, regime=good)     1   100.0       3.22         3.22
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.90%, regime=good)     1   100.0       3.15         3.15
+  adaptive_trail(-4.00% from HWM, hwm_gain=7.98%, regime=good)     1   100.0       7.41         7.41
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.00%, regime=good)     1   100.0       7.01         7.01
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.04%, regime=good)     1   100.0       3.74         3.74
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.07%, regime=good)     1   100.0       6.23         6.23
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.14%, regime=good)     2   100.0       3.98         3.98
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.17%, regime=good)     1   100.0       5.75         5.75
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.19%, regime=good)     2   100.0       3.92         3.92
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.28%, regime=good)     1   100.0       3.68         3.68
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.30%, regime=good)     1   100.0       5.32         5.32
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.31%, regime=good)     1   100.0       4.29         4.29
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.33%, regime=good)     1   100.0       4.44         4.44
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.38%, regime=good)     1     0.0      -0.30        -0.30
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.40%, regime=good)     1   100.0       6.02         6.02
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.43%, regime=good)     1   100.0       5.05         5.05
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.45%, regime=good)     1   100.0       0.76         0.76
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.57%, regime=good)     1   100.0       3.27         3.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.58%, regime=good)     1   100.0       4.89         4.89
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.59%, regime=good)     1   100.0       3.66         3.66
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.72%, regime=good)     1   100.0       4.84         4.84
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.77%, regime=good)     1   100.0       5.28         5.28
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.78%, regime=good)     3   100.0       3.74         3.78
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.82%, regime=good)     1   100.0       3.83         3.83
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.85%, regime=good)     3   100.0       5.22         5.10
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.86%, regime=good)     2   100.0       4.32         4.32
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.91%, regime=good)     1   100.0       4.79         4.79
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.97%, regime=good)     1   100.0       5.59         5.59
+  adaptive_trail(-4.00% from HWM, hwm_gain=8.99%, regime=good)     1   100.0       7.30         7.30
+/home/kit/TimonSignalLab/diagnose_signal.py:168: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  for val, grp in valid.groupby(col):
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.07%, regime=good)     1   100.0       4.38         4.38
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.08%, regime=good)     1   100.0       5.39         5.39
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.18%, regime=good)     1   100.0       5.07         5.07
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.38%, regime=good)     1   100.0       4.38         4.38
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.46%, regime=good)     1   100.0       8.61         8.61
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.48%, regime=good)     1   100.0       4.96         4.96
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.49%, regime=good)     1   100.0       5.12         5.12
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.53%, regime=good)     2   100.0       5.27         5.27
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.54%, regime=good)     1   100.0       7.82         7.82
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.56%, regime=good)     3   100.0       5.31         5.09
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.57%, regime=good)     1   100.0       5.46         5.46
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.58%, regime=good)     2   100.0       5.11         5.11
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.60%, regime=good)     1   100.0       5.42         5.42
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.67%, regime=good)     1   100.0       4.01         4.01
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.68%, regime=good)     2   100.0       4.59         4.59
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.71%, regime=good)     1   100.0       5.34         5.34
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.73%, regime=good)     1   100.0       5.44         5.44
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.80%, regime=good)     1   100.0       8.06         8.06
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.81%, regime=good)     1   100.0       5.10         5.10
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.90%, regime=good)     1   100.0       6.74         6.74
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.94%, regime=good)     1   100.0       6.11         6.11
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.96%, regime=good)     2   100.0       5.99         5.99
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.97%, regime=good)     1   100.0       5.08         5.08
+  adaptive_trail(-4.00% from HWM, hwm_gain=9.99%, regime=good)     1   100.0       5.02         5.02
+  d2_reversal(er=0.40, d2_flip=-1)     2   100.0      13.87        13.87
+  d2_reversal(er=0.41, d2_flip=-1)     7   100.0       9.30         5.08
+  d2_reversal(er=0.42, d2_flip=-1)    15    86.7       9.19         8.34
+  d2_reversal(er=0.43, d2_flip=-1)     5    80.0      10.96        12.95
+  d2_reversal(er=0.44, d2_flip=-1)     3   100.0       6.89         5.82
+  d2_reversal(er=0.45, d2_flip=-1)     5    80.0      16.24        19.81
+  d2_reversal(er=0.46, d2_flip=-1)     2   100.0      15.32        15.32
+  d2_reversal(er=0.47, d2_flip=-1)     2    50.0      -0.03        -0.03
+  d2_reversal(er=0.48, d2_flip=-1)     2   100.0      11.62        11.62
+  d2_reversal(er=0.49, d2_flip=-1)     2   100.0       8.19         8.19
+  d2_reversal(er=0.51, d2_flip=-1)     1   100.0      19.18        19.18
+  d2_reversal(er=0.55, d2_flip=-1)     1     0.0      -0.48        -0.48
+  d2_reversal(er=0.57, d2_flip=-1)     2   100.0      10.90        10.90
+  d2_reversal(er=0.58, d2_flip=-1)     1     0.0      -1.26        -1.26
+  d2_reversal(er=0.59, d2_flip=-1)     2    50.0       0.03         0.03
+           signal_exit   224    61.6       2.04         1.17
+
+================================================================================
+HOLDING PERIOD ANALYSIS
+================================================================================
+
+  Holding period:
+                 Value     N     WR%  Mean P&L%  Median P&L%
+  ───────────────────────────────────────────────────────
+                  1-5d   142    12.0      -3.63        -3.80
+                 6-15d   459    39.0      -0.86        -1.24
+                16-30d   582    58.6       1.62         0.81
+                31-63d   339    77.6       5.76         4.78
+               64-126d    71    98.6      11.77        10.29
+                 127d+     3   100.0      12.87        16.16
+
+================================================================================
+ER (EFFICIENCY RATIO) AT ENTRY — KEY DIAGNOSTIC
+================================================================================
+
+  ER at entry (n=1596 trades, 5 quantile bins):
+   Bin              Range     N     WR%  Mean P&L%  Median P&L%
+  ────────────────────────────────────────────────────────────
+     1 [  0.000,   0.059]    320    55.9       1.79         0.91
+     2 [  0.059,   0.115]    319    59.6       2.28         0.79
+     3 [  0.115,   0.170]    319    47.0       1.08        -0.37
+     4 [  0.170,   0.244]    319    53.6       1.54         0.49
+     5 [  0.245,   0.650]    319    57.4       2.27         0.81
+
+  ER threshold simulation (how many trades survive, WinRate impact):
+    ER >=  N kept   % kept     WR%  Mean P&L%
+  ─────────────────────────────────────────────
+      0.0    1596    100.0%    54.7       1.79
+      0.1    1049     65.7%    51.7       1.59
+      0.2     493     30.9%    56.6       2.07
+      0.3     181     11.3%    56.9       2.03
+      0.4      49      3.1%    59.2       2.58
+      0.5       8      0.5%    25.0      -2.06
+      0.6       3      0.2%     0.0      -4.16
+
+================================================================================
+252d MOMENTUM AT ENTRY
+================================================================================
+
+  252d momentum at entry (n=1596 trades, 5 quantile bins):
+   Bin              Range     N     WR%  Mean P&L%  Median P&L%
+  ────────────────────────────────────────────────────────────
+     1 [ -0.285,   0.149]    320    51.9       1.47         0.17
+     2 [  0.150,   0.230]    319    48.6       0.60        -0.07
+     3 [  0.231,   0.321]    319    53.3       1.23         0.32
+     4 [  0.321,   0.477]    319    58.0       2.60         1.09
+     5 [  0.477,  16.988]    319    61.8       3.07         1.44
+
+================================================================================
+PACMAN SCORE AT ENTRY
+================================================================================
+
+  Pacman score at entry (n=1596 trades, 5 quantile bins):
+   Bin              Range     N     WR%  Mean P&L%  Median P&L%
+  ────────────────────────────────────────────────────────────
+     1 [ -0.127,   0.000]    338    51.5       1.39         0.10
+     2 [  0.000,   0.046]    301    62.8       2.18         1.36
+     3 [  0.046,   0.094]    319    52.0       1.74         0.21
+     4 [  0.094,   0.169]    319    52.7       2.10         0.36
+     5 [  0.169,   0.650]    319    55.2       1.60         0.62
+
+================================================================================
+IS vs OOS WINRATE COMPARISON
+================================================================================
+
+  IS vs OOS:
+                 Value     N     WR%  Mean P&L%  Median P&L%
+  ───────────────────────────────────────────────────────
+                    IS   721    54.1       1.44         0.53
+                   OOS   875    55.2       2.08         0.59
+
+================================================================================
+ER DISTRIBUTION: ENTRIES vs UNIVERSE AVERAGE
+================================================================================
+  Entry ER:   mean=0.158  median=0.140  std=0.109  p25=0.073  p75=0.222
+  Universe ER (2024-12-31): mean=0.150  median=0.139  std=0.088
+
+================================================================================
+KEY INSIGHTS FOR SIGNAL FILTER DESIGN
+================================================================================
+  Best ER threshold (max WR with n>=50): ER>=0.35 → WR=57.3% (96 trades, 6% of total)
+  Top 25% by pacman (>=0.143): WR=53.9%, mean P&L=1.73%, n=399 (25% of total)
+  Top 25% by 252d mom (>=0.42): WR=62.2%, mean P&L=3.27%, n=399 (25% of total)
+
+Diagnostic complete. Trade data saved to: signal_diagnostic_20260224_003110.csv

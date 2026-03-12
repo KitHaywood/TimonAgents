@@ -1,0 +1,36 @@
+{
+  "spy_bh": {
+    "sharpe": 0.513,
+    "ann_return_pct": 8.41,
+    "total_return_pct": 362.57,
+    "mdd_pct": -56.47,
+    "calmar": 0.1489,
+    "sortino": 0.6259,
+    "avg_exposure_pct": 100.0,
+    "n_trades": 0,
+    "avg_hold_days": 0.0,
+    "win_rate_pct": 0.0,
+    "win_loss_ratio": 0.0,
+    "total_commission": 0.0,
+    "final_nav": 4625730.07,
+    "initial_nav": 1000000,
+    "ticker": "SPY"
+  },
+  "ew_bh": {
+    "sharpe": 0.7957,
+    "ann_return_pct": 14.22,
+    "total_return_pct": 1146.06,
+    "mdd_pct": -45.19,
+    "calmar": 0.3148,
+    "sortino": 0.9982,
+    "avg_exposure_pct": 100.0,
+    "n_trades": 0,
+    "avg_hold_days": 0.0,
+    "win_rate_pct": 0.0,
+    "win_loss_ratio": 0.0,
+    "total_commission": 0.0,
+    "final_nav": 12460639.2,
+    "initial_nav": 1000000,
+    "ticker": "EW_BH"
+  }
+}

@@ -1,0 +1,23 @@
+========================================================================================================================
+BACKTEST RESULTS
+========================================================================================================================
+
+BENCHMARKS:
+  S&P B&H (SPY):  Sharpe=0.513  Ann%=8.4%  MDD=-56.5%  Calmar=0.149  Exposure=100%
+  EW B&H:         Sharpe=0.796  Ann%=14.2%  MDD=-45.2%  Calmar=0.315  Exposure=100%
+
+Signal                 RM                                  Alloc                     Freq      Sharpe    Ann%    MDD%  Calmar Sortino   Exp%  Trades   Hold    WR%    W/L
+------------------------------------------------------------------------------------------------------------------------
+composite              NoRM                                EqualWeight(n=20,max=12%) monthly    0.751    13.3   -31.7   0.420   0.939   90.8     386  124.1   54.9  3.940
+composite              FlatRM(sl=-10%)                     EqualWeight(n=20,max=12%) monthly    0.728    12.9   -36.7   0.352   0.919   97.4     497  100.9   49.1  4.112
+composite              D2ReversalRM(er_thresh=0.4)         EqualWeight(n=20,max=12%) monthly    0.720    12.0   -31.7   0.378   0.904   90.3     433  111.1   56.8  2.923
+composite              D2ReversalRM(er_thresh=0.3)         EqualWeight(n=20,max=12%) monthly    0.720    11.2   -30.7   0.364   0.903   87.6     658   76.5   57.8  2.132
+composite              FlatRM(sl=-15%)                     EqualWeight(n=20,max=12%) monthly    0.680    11.8   -36.8   0.320   0.850   95.5     450  110.4   51.1  3.410
+composite              ATRScaledRM(k=2.0,stop)             EqualWeight(n=20,max=12%) monthly    0.664    11.8   -36.8   0.320   0.824   99.5     717   71.8   41.3  4.939
+composite              ATRScaledRM(k=1.5,stop)             EqualWeight(n=20,max=12%) monthly    0.657    11.7   -36.5   0.320   0.825  101.2     847   62.0   35.0  6.655
+composite              CompositeRM([D2ReversalRM(er_thresh=0.3), FlatRM(sl=-15%)]) EqualWeight(n=20,max=12%) monthly    0.636     9.6   -35.1   0.274   0.808   92.3     768   67.5   54.0  1.986
+composite              ConsecutiveCloseRM(n=4)             EqualWeight(n=20,max=12%) monthly    0.475     7.5   -39.3   0.192   0.565  100.4    2135   28.7   53.2  1.699
+composite              ATRScaledRM(k=2.0,trail)            EqualWeight(n=20,max=12%) monthly    0.270     2.9   -40.8   0.072   0.327   85.7    3068   19.4   50.2  2.091
+composite              ConsecutiveCloseRM(n=3)             EqualWeight(n=20,max=12%) monthly    0.114     0.6   -37.3   0.017   0.132   67.7    3458   15.1   50.9  1.591
+composite              CompositeRM([ATRScaledRM(k=2.0,stop), ConsecutiveCloseRM(n=3)]) EqualWeight(n=20,max=12%) monthly    0.053    -0.1   -38.1  -0.003   0.061   61.9    3577   13.7   49.4  1.714
+========================================================================================================================

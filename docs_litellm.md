@@ -1,0 +1,32 @@
+# LiteLLM Local Setup
+
+Use LiteLLM as an in-process SDK inside `TimonAgents`. Do not use the proxy server for the MVP.
+
+## Setup
+
+```bash
+cd /home/kit/TimonAgents
+source /home/kit/TimonSignalLab/.venv/bin/activate
+pip install litellm
+cp .env.litellm.example .env.litellm
+```
+
+Edit `.env.litellm` and set:
+
+```bash
+OPENAI_API_KEY=...
+TIMON_AGENT_MODEL=openai/gpt-4o-mini
+```
+
+## First AI sandbox run
+
+```bash
+cd /home/kit/TimonAgents
+source /home/kit/TimonSignalLab/.venv/bin/activate
+set -a
+source .env.litellm
+set +a
+python -m timon_agents.cli ai-trial-run gen32 patches/risk_tighter_stop.yaml --provider litellm --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}"
+```
+
+This keeps AI fully inside the `TimonAgents` sandbox. Promotion into `TimonSignalLab` remains human-gated.

@@ -1,0 +1,158 @@
+================================================================================
+TimonSignalLab — Gen 20 WF Re-Run (updated RM s04_h02_t03)
+IS=3yr / OOS=1yr / Step=1yr  |  16 folds
+Configs: gen20_s04h02t03 (new), gen20_s04h05t03 (old), gen19_s04h05t03 (baseline)
+================================================================================
+Loading price data...
+Loaded 102 tickers
+Precomputing indicators...
+Precompute done: 11.0s
+
+================================================================================
+Running gen20_s04h02t03 (blend=full_blend, gate=0.6, stop=-4%, h=2%, t=-3%)...
+================================================================================
+  [ 1/16] gen20_s04h02t03 fold=2009  IS: Ann=2.9% Cal=1.040 T=94  OOS: Ann=15.5% Cal=4.188 WR=55.1% T=98 (2s)
+  [ 2/16] gen20_s04h02t03 fold=2010  IS: Ann=7.1% Cal=2.484 T=166  OOS: Ann=16.5% Cal=3.464 WR=62.5% T=104 (3s)
+  [ 3/16] gen20_s04h02t03 fold=2011  IS: Ann=7.4% Cal=1.463 T=255  OOS: Ann=-0.7% Cal=-0.093 WR=46.1% T=102 (3s)
+  [ 4/16] gen20_s04h02t03 fold=2012  IS: Ann=8.7% Cal=1.199 T=260  OOS: Ann=3.4% Cal=0.824 WR=51.7% T=118 (3s)
+  [ 5/16] gen20_s04h02t03 fold=2013  IS: Ann=5.7% Cal=0.601 T=288  OOS: Ann=25.7% Cal=7.886 WR=68.2% T=107 (4s)
+  [ 6/16] gen20_s04h02t03 fold=2014  IS: Ann=7.7% Cal=0.981 T=314  OOS: Ann=8.6% Cal=2.737 WR=57.6% T=118 (4s)
+  [ 7/16] gen20_s04h02t03 fold=2015  IS: Ann=10.8% Cal=2.648 T=330  OOS: Ann=5.0% Cal=1.409 WR=48.7% T=117 (4s)
+  [ 8/16] gen20_s04h02t03 fold=2016  IS: Ann=10.7% Cal=3.092 T=313  OOS: Ann=2.2% Cal=0.498 WR=46.2% T=119 (4s)
+  [ 9/16] gen20_s04h02t03 fold=2017  IS: Ann=3.6% Cal=0.521 T=307  OOS: Ann=19.7% Cal=9.977 WR=68.1% T=113 (4s)
+  [10/16] gen20_s04h02t03 fold=2018  IS: Ann=9.2% Cal=1.541 T=312  OOS: Ann=20.0% Cal=4.567 WR=64.4% T=118 (4s)
+  [11/16] gen20_s04h02t03 fold=2019  IS: Ann=13.8% Cal=3.058 T=323  OOS: Ann=16.4% Cal=5.840 WR=62.2% T=127 (5s)
+  [12/16] gen20_s04h02t03 fold=2020  IS: Ann=14.9% Cal=2.604 T=317  OOS: Ann=10.7% Cal=1.978 WR=60.5% T=114 (4s)
+  [13/16] gen20_s04h02t03 fold=2021  IS: Ann=12.9% Cal=2.166 T=324  OOS: Ann=24.3% Cal=8.453 WR=63.4% T=123 (4s)
+  [14/16] gen20_s04h02t03 fold=2022  IS: Ann=18.6% Cal=3.790 T=348  OOS: Ann=2.2% Cal=0.796 WR=37.3% T=126 (4s)
+  [15/16] gen20_s04h02t03 fold=2023  IS: Ann=11.8% Cal=2.182 T=295  OOS: Ann=9.6% Cal=2.086 WR=53.9% T=130 (3s)
+  [16/16] gen20_s04h02t03 fold=2024  IS: Ann=9.1% Cal=1.985 T=303  OOS: Ann=33.2% Cal=6.516 WR=67.4% T=129 (3s)
+
+================================================================================
+Running gen20_s04h05t03 (blend=full_blend, gate=0.6, stop=-4%, h=5%, t=-3%)...
+================================================================================
+  [ 1/16] gen20_s04h05t03 fold=2009  IS: Ann=2.6% Cal=0.889 T=91  OOS: Ann=11.8% Cal=3.284 WR=47.4% T=97 (2s)
+  [ 2/16] gen20_s04h05t03 fold=2010  IS: Ann=6.8% Cal=1.791 T=160  OOS: Ann=13.7% Cal=2.943 WR=60.0% T=100 (3s)
+  [ 3/16] gen20_s04h05t03 fold=2011  IS: Ann=5.5% Cal=0.846 T=243  OOS: Ann=1.1% Cal=0.183 WR=44.9% T=98 (3s)
+  [ 4/16] gen20_s04h05t03 fold=2012  IS: Ann=6.6% Cal=1.115 T=248  OOS: Ann=4.7% Cal=1.151 WR=51.4% T=111 (4s)
+  [ 5/16] gen20_s04h05t03 fold=2013  IS: Ann=4.8% Cal=0.926 T=273  OOS: Ann=25.4% Cal=7.260 WR=60.2% T=98 (4s)
+  [ 6/16] gen20_s04h05t03 fold=2014  IS: Ann=8.5% Cal=1.445 T=297  OOS: Ann=-0.6% Cal=-0.084 WR=50.0% T=110 (4s)
+  [ 7/16] gen20_s04h05t03 fold=2015  IS: Ann=9.0% Cal=1.072 T=305  OOS: Ann=7.9% Cal=3.492 WR=48.2% T=112 (5s)
+  [ 8/16] gen20_s04h05t03 fold=2016  IS: Ann=9.8% Cal=1.170 T=287  OOS: Ann=3.3% Cal=0.669 WR=47.3% T=110 (5s)
+  [ 9/16] gen20_s04h05t03 fold=2017  IS: Ann=2.4% Cal=0.329 T=284  OOS: Ann=21.9% Cal=10.708 WR=69.2% T=107 (5s)
+  [10/16] gen20_s04h05t03 fold=2018  IS: Ann=10.8% Cal=1.810 T=294  OOS: Ann=20.1% Cal=4.582 WR=57.5% T=113 (5s)
+  [11/16] gen20_s04h05t03 fold=2019  IS: Ann=14.2% Cal=2.844 T=306  OOS: Ann=16.9% Cal=4.644 WR=56.7% T=120 (5s)
+  [12/16] gen20_s04h05t03 fold=2020  IS: Ann=14.7% Cal=2.467 T=303  OOS: Ann=12.6% Cal=1.965 WR=55.4% T=112 (4s)
+  [13/16] gen20_s04h05t03 fold=2021  IS: Ann=13.8% Cal=2.160 T=310  OOS: Ann=26.8% Cal=8.716 WR=59.7% T=119 (4s)
+  [14/16] gen20_s04h05t03 fold=2022  IS: Ann=20.6% Cal=3.851 T=333  OOS: Ann=3.9% Cal=1.170 WR=32.8% T=122 (4s)
+  [15/16] gen20_s04h05t03 fold=2023  IS: Ann=12.6% Cal=1.968 T=284  OOS: Ann=10.1% Cal=2.547 WR=48.8% T=123 (4s)
+  [16/16] gen20_s04h05t03 fold=2024  IS: Ann=9.7% Cal=1.888 T=288  OOS: Ann=30.3% Cal=5.311 WR=58.4% T=125 (4s)
+
+================================================================================
+Running gen19_s04h05t03 (blend=gate_252d, gate=0.5, stop=-4%, h=5%, t=-3%)...
+================================================================================
+  [ 1/16] gen19_s04h05t03 fold=2009  IS: Ann=-0.5% Cal=-0.214 T=6  OOS: Ann=2.3% Cal=2.075 WR=62.5% T=8 (1s)
+  [ 2/16] gen19_s04h05t03 fold=2010  IS: Ann=0.3% Cal=0.117 T=14  OOS: Ann=19.2% Cal=6.061 WR=62.5% T=40 (1s)
+  [ 3/16] gen19_s04h05t03 fold=2011  IS: Ann=4.7% Cal=2.117 T=46  OOS: Ann=2.2% Cal=0.938 WR=41.7% T=12 (1s)
+  [ 4/16] gen19_s04h05t03 fold=2012  IS: Ann=5.3% Cal=2.229 T=53  OOS: Ann=8.4% Cal=5.929 WR=68.8% T=16 (1s)
+  [ 5/16] gen19_s04h05t03 fold=2013  IS: Ann=9.5% Cal=2.989 T=65  OOS: Ann=4.7% Cal=1.494 WR=52.0% T=25 (1s)
+  [ 6/16] gen19_s04h05t03 fold=2014  IS: Ann=4.5% Cal=1.446 T=49  OOS: Ann=0.8% Cal=0.357 WR=53.9% T=13 (1s)
+  [ 7/16] gen19_s04h05t03 fold=2015  IS: Ann=4.4% Cal=1.401 T=49  OOS: Ann=3.8% Cal=5.913 WR=75.0% T=8 (1s)
+  [ 8/16] gen19_s04h05t03 fold=2016  IS: Ann=2.4% Cal=0.756 T=41  OOS: Ann=-0.9% Cal=-0.750 WR=25.0% T=4 (1s)
+  [ 9/16] gen19_s04h05t03 fold=2017  IS: Ann=0.8% Cal=0.331 T=21  OOS: Ann=13.4% Cal=4.859 WR=64.0% T=25 (1s)
+  [10/16] gen19_s04h05t03 fold=2018  IS: Ann=5.4% Cal=1.966 T=35  OOS: Ann=22.1% Cal=5.576 WR=61.5% T=39 (1s)
+  [11/16] gen19_s04h05t03 fold=2019  IS: Ann=12.6% Cal=3.381 T=62  OOS: Ann=3.5% Cal=2.405 WR=33.3% T=3 (1s)
+  [12/16] gen19_s04h05t03 fold=2020  IS: Ann=12.5% Cal=2.524 T=60  OOS: Ann=19.4% Cal=4.925 WR=64.1% T=39 (1s)
+  [13/16] gen19_s04h05t03 fold=2021  IS: Ann=13.2% Cal=2.481 T=80  OOS: Ann=18.1% Cal=4.007 WR=56.1% T=82 (2s)
+  [14/16] gen19_s04h05t03 fold=2022  IS: Ann=14.4% Cal=3.434 T=122  OOS: Ann=0.4% Cal=0.167 WR=33.3% T=30 (2s)
+  [15/16] gen19_s04h05t03 fold=2023  IS: Ann=12.3% Cal=2.928 T=134  OOS: Ann=12.1% Cal=2.389 WR=58.6% T=29 (2s)
+  [16/16] gen19_s04h05t03 fold=2024  IS: Ann=9.0% Cal=1.770 T=122  OOS: Ann=38.2% Cal=7.379 WR=68.5% T=73 (2s)
+
+Saved: results/gen20_wf2_20260224_021124.csv
+
+================================================================================
+WALK-FORWARD SUMMARY
+================================================================================
+
+────────────────────────────────────────────────────────────────────────────────
+  gen20_s04h02t03 — Aggregate
+────────────────────────────────────────────────────────────────────────────────
+  OOS Calmar: median=3.100  mean=3.820  min=-0.093  max=9.977
+  OOS Ann%:   mean=13.3%  worst=-0.7%
+  Positive OOS folds: 15/16 (94%)
+  IS/OOS Calmar ratio: 0.51x
+  ✓ Median OOS Calmar >= 1.50: PASS
+  ✓ Positive OOS Ann% in >= 10/16 folds: PASS
+  ✓ No OOS fold worse than -20% Ann%: PASS
+  ✓ Mean OOS Ann% >= 10%: PASS
+  → ALL PASS
+
+────────────────────────────────────────────────────────────────────────────────
+  gen20_s04h05t03 — Aggregate
+────────────────────────────────────────────────────────────────────────────────
+  OOS Calmar: median=3.114  mean=3.659  min=-0.084  max=10.708
+  OOS Ann%:   mean=13.1%  worst=-0.6%
+  Positive OOS folds: 15/16 (94%)
+  IS/OOS Calmar ratio: 0.45x
+  ✓ Median OOS Calmar >= 1.50: PASS
+  ✓ Positive OOS Ann% in >= 10/16 folds: PASS
+  ✓ No OOS fold worse than -20% Ann%: PASS
+  ✓ Mean OOS Ann% >= 10%: PASS
+  → ALL PASS
+
+────────────────────────────────────────────────────────────────────────────────
+  gen19_s04h05t03 — Aggregate
+────────────────────────────────────────────────────────────────────────────────
+  OOS Calmar: median=3.206  mean=3.358  min=-0.750  max=7.379
+  OOS Ann%:   mean=10.5%  worst=-0.9%
+  Positive OOS folds: 15/16 (94%)
+  IS/OOS Calmar ratio: 0.55x
+  ✓ Median OOS Calmar >= 1.50: PASS
+  ✓ Positive OOS Ann% in >= 10/16 folds: PASS
+  ✓ No OOS fold worse than -20% Ann%: PASS
+  ✓ Mean OOS Ann% >= 10%: PASS
+  → ALL PASS
+
+================================================================================
+HEAD-TO-HEAD COMPARISON
+================================================================================
+  Metric                            gen20_s04h02t03      gen20_s04h05t03      gen19_s04h05t03
+  ────────────────────────────────────────────────────────────────────────────────
+  Median OOS Calmar                           3.100                3.114                3.206
+  Mean OOS Calmar                             3.820                3.659                3.358
+  Mean OOS Ann%                                13.3                 13.1                 10.5
+  Worst OOS Ann%                               -0.7                 -0.6                 -0.9
+  Positive folds                                 15                   15                   15
+  IS/OOS ratio                                 0.51                 0.45                 0.55
+  All pass                                     PASS                 PASS                 PASS
+
+  Per-fold OOS Calmar:
+   Fold      gen20_s04h02t03      gen20_s04h05t03      gen19_s04h05t03                  Best
+  ────────────────────────────────────────────────────────────────────────────────
+   2009                4.188                3.284                2.075       gen20_s04h02t03
+   2010                3.464                2.943                6.061       gen19_s04h05t03
+   2011               -0.093                0.183                0.938       gen19_s04h05t03
+   2012                0.824                1.151                5.929       gen19_s04h05t03
+   2013                7.886                7.260                1.494       gen20_s04h02t03
+   2014                2.737               -0.084                0.357       gen20_s04h02t03
+   2015                1.409                3.492                5.913       gen19_s04h05t03
+   2016                0.498                0.669               -0.750       gen20_s04h05t03
+   2017                9.977               10.708                4.859       gen20_s04h05t03
+   2018                4.567                4.582                5.576       gen19_s04h05t03
+   2019                5.840                4.644                2.405       gen20_s04h02t03
+   2020                1.978                1.965                4.925       gen19_s04h05t03
+   2021                8.453                8.716                4.007       gen20_s04h05t03
+   2022                0.796                1.170                0.167       gen20_s04h05t03
+   2023                2.086                2.547                2.389       gen20_s04h05t03
+   2024                6.516                5.311                7.379       gen19_s04h05t03
+
+  Fold wins:
+    gen20_s04h02t03: 4/16 folds
+    gen20_s04h05t03: 5/16 folds
+    gen19_s04h05t03: 7/16 folds
+
+================================================================================
+FINAL VERDICT
+================================================================================
+  Best by median OOS Cal: gen19_s04h05t03
+  Median=3.206  Mean Ann=10.5%  IS/OOS=0.55x  ALL PASS

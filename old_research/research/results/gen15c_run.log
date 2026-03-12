@@ -1,0 +1,315 @@
+================================================================================
+TimonSignalLab — Gen 15C: Aggressive RM (trail < hurdle, let winners run)
+Grid: stop=[-8, -10, -12, -15]%  hurdle=[5, 7, 10, 15]%  trail=[-3, -4, -6, -8]%
+Constraints: |trail| < hurdle (fires in profit)  AND  |stop| >= |trail|+1pp
+Valid combos: 50  |  Total runs: 150
+Baseline Gen15_A: stop=-6%, hurdle=+3%, trail=-4%  →  Ann=8.6%, OOS Cal=1.252
+Baseline Gen12_B: stop=-8%, hurdle=+3%, trail=-6%  →  Ann=8.5%, OOS Cal=1.004
+Target: Ann% > 9.5% (full), OOS Calmar >= 0.95
+Stretch: Ann% > 10.5% (full), OOS Calmar >= 0.85
+================================================================================
+
+Valid combos:
+  s08_h05_t03  stop=-8%  hurdle=5%  trail=-3%  worst-case-net=+2%
+  s08_h05_t04  stop=-8%  hurdle=5%  trail=-4%  worst-case-net=+1%
+  s08_h07_t03  stop=-8%  hurdle=7%  trail=-3%  worst-case-net=+4%
+  s08_h07_t04  stop=-8%  hurdle=7%  trail=-4%  worst-case-net=+3%
+  s08_h07_t06  stop=-8%  hurdle=7%  trail=-6%  worst-case-net=+1%
+  s08_h10_t03  stop=-8%  hurdle=10%  trail=-3%  worst-case-net=+7%
+  s08_h10_t04  stop=-8%  hurdle=10%  trail=-4%  worst-case-net=+6%
+  s08_h10_t06  stop=-8%  hurdle=10%  trail=-6%  worst-case-net=+4%
+  s08_h15_t03  stop=-8%  hurdle=15%  trail=-3%  worst-case-net=+12%
+  s08_h15_t04  stop=-8%  hurdle=15%  trail=-4%  worst-case-net=+11%
+  s08_h15_t06  stop=-8%  hurdle=15%  trail=-6%  worst-case-net=+9%
+  s10_h05_t03  stop=-10%  hurdle=5%  trail=-3%  worst-case-net=+2%
+  s10_h05_t04  stop=-10%  hurdle=5%  trail=-4%  worst-case-net=+1%
+  s10_h07_t03  stop=-10%  hurdle=7%  trail=-3%  worst-case-net=+4%
+  s10_h07_t04  stop=-10%  hurdle=7%  trail=-4%  worst-case-net=+3%
+  s10_h07_t06  stop=-10%  hurdle=7%  trail=-6%  worst-case-net=+1%
+  s10_h10_t03  stop=-10%  hurdle=10%  trail=-3%  worst-case-net=+7%
+  s10_h10_t04  stop=-10%  hurdle=10%  trail=-4%  worst-case-net=+6%
+  s10_h10_t06  stop=-10%  hurdle=10%  trail=-6%  worst-case-net=+4%
+  s10_h10_t08  stop=-10%  hurdle=10%  trail=-8%  worst-case-net=+2%
+  s10_h15_t03  stop=-10%  hurdle=15%  trail=-3%  worst-case-net=+12%
+  s10_h15_t04  stop=-10%  hurdle=15%  trail=-4%  worst-case-net=+11%
+  s10_h15_t06  stop=-10%  hurdle=15%  trail=-6%  worst-case-net=+9%
+  s10_h15_t08  stop=-10%  hurdle=15%  trail=-8%  worst-case-net=+7%
+  s12_h05_t03  stop=-12%  hurdle=5%  trail=-3%  worst-case-net=+2%
+  s12_h05_t04  stop=-12%  hurdle=5%  trail=-4%  worst-case-net=+1%
+  s12_h07_t03  stop=-12%  hurdle=7%  trail=-3%  worst-case-net=+4%
+  s12_h07_t04  stop=-12%  hurdle=7%  trail=-4%  worst-case-net=+3%
+  s12_h07_t06  stop=-12%  hurdle=7%  trail=-6%  worst-case-net=+1%
+  s12_h10_t03  stop=-12%  hurdle=10%  trail=-3%  worst-case-net=+7%
+  s12_h10_t04  stop=-12%  hurdle=10%  trail=-4%  worst-case-net=+6%
+  s12_h10_t06  stop=-12%  hurdle=10%  trail=-6%  worst-case-net=+4%
+  s12_h10_t08  stop=-12%  hurdle=10%  trail=-8%  worst-case-net=+2%
+  s12_h15_t03  stop=-12%  hurdle=15%  trail=-3%  worst-case-net=+12%
+  s12_h15_t04  stop=-12%  hurdle=15%  trail=-4%  worst-case-net=+11%
+  s12_h15_t06  stop=-12%  hurdle=15%  trail=-6%  worst-case-net=+9%
+  s12_h15_t08  stop=-12%  hurdle=15%  trail=-8%  worst-case-net=+7%
+  s15_h05_t03  stop=-15%  hurdle=5%  trail=-3%  worst-case-net=+2%
+  s15_h05_t04  stop=-15%  hurdle=5%  trail=-4%  worst-case-net=+1%
+  s15_h07_t03  stop=-15%  hurdle=7%  trail=-3%  worst-case-net=+4%
+  s15_h07_t04  stop=-15%  hurdle=7%  trail=-4%  worst-case-net=+3%
+  s15_h07_t06  stop=-15%  hurdle=7%  trail=-6%  worst-case-net=+1%
+  s15_h10_t03  stop=-15%  hurdle=10%  trail=-3%  worst-case-net=+7%
+  s15_h10_t04  stop=-15%  hurdle=10%  trail=-4%  worst-case-net=+6%
+  s15_h10_t06  stop=-15%  hurdle=10%  trail=-6%  worst-case-net=+4%
+  s15_h10_t08  stop=-15%  hurdle=10%  trail=-8%  worst-case-net=+2%
+  s15_h15_t03  stop=-15%  hurdle=15%  trail=-3%  worst-case-net=+12%
+  s15_h15_t04  stop=-15%  hurdle=15%  trail=-4%  worst-case-net=+11%
+  s15_h15_t06  stop=-15%  hurdle=15%  trail=-6%  worst-case-net=+9%
+  s15_h15_t08  stop=-15%  hurdle=15%  trail=-8%  worst-case-net=+7%
+
+Loading price data...
+Loaded 102 tickers
+Precomputing indicators...
+  Computing indicators: 10/102 (AMZN)
+  Computing indicators: 20/102 (CL)
+  Computing indicators: 30/102 (EBAY)
+  Computing indicators: 40/102 (HON)
+  Computing indicators: 50/102 (KO)
+  Computing indicators: 60/102 (MO)
+  Computing indicators: 70/102 (ORCL)
+  Computing indicators: 80/102 (RTX)
+  Computing indicators: 90/102 (TSLA)
+  Computing indicators: 100/102 (WFC)
+Precompute done: 18.6s
+[   1/150] s08_h05_t03  Full  Sh=1.178 Ann=9.3% MDD=-10.7% Cal=0.870 WR=60.4% T=1976 (21s)
+[   2/150] s08_h05_t03  IS    Sh=0.964 Ann=6.8% MDD=-8.2% Cal=0.827 (11s)
+[   3/150] s08_h05_t03  OOS   Sh=1.355 Ann=12.2% MDD=-10.7% Cal=1.143 (11s)
+[   4/150] s08_h05_t04  Full  Sh=1.119 Ann=9.0% MDD=-11.3% Cal=0.795 WR=59.4% T=1877 (22s)
+[   5/150] s08_h05_t04  IS    Sh=0.861 Ann=6.2% MDD=-8.2% Cal=0.751 (11s)
+[   6/150] s08_h05_t04  OOS   Sh=1.327 Ann=12.2% MDD=-11.3% Cal=1.075 (12s)
+[   7/150] s08_h07_t03  Full  Sh=1.054 Ann=8.7% MDD=-11.1% Cal=0.783 WR=55.8% T=1827 (22s)
+[   8/150] s08_h07_t03  IS    Sh=0.853 Ann=6.3% MDD=-9.6% Cal=0.655 (11s)
+[   9/150] s08_h07_t03  OOS   Sh=1.229 Ann=11.6% MDD=-11.1% Cal=1.039 (12s)
+[  10/150] s08_h07_t04  Full  Sh=1.024 Ann=8.6% MDD=-11.3% Cal=0.758 WR=55.1% T=1751 (22s)
+[  11/150] s08_h07_t04  IS    Sh=0.801 Ann=6.0% MDD=-9.1% Cal=0.655 (11s)
+[  12/150] s08_h07_t04  OOS   Sh=1.218 Ann=11.6% MDD=-11.3% Cal=1.026 (12s)
+[  13/150] s08_h07_t06  Full  Sh=0.955 Ann=8.3% MDD=-11.2% Cal=0.746 WR=54.0% T=1601 (23s)
+[  14/150] s08_h07_t06  IS    Sh=0.773 Ann=6.0% MDD=-8.2% Cal=0.729 (11s)
+[  15/150] s08_h07_t06  OOS   Sh=1.130 Ann=11.2% MDD=-11.2% Cal=0.999 (12s)
+[  16/150] s08_h10_t03  Full  Sh=0.971 Ann=8.5% MDD=-11.3% Cal=0.748 WR=50.6% T=1661 (23s)
+[  17/150] s08_h10_t03  IS    Sh=0.817 Ann=6.3% MDD=-9.1% Cal=0.693 (11s)
+[  18/150] s08_h10_t03  OOS   Sh=1.119 Ann=11.1% MDD=-11.3% Cal=0.978 (12s)
+[  19/150] s08_h10_t04  Full  Sh=0.969 Ann=8.5% MDD=-11.2% Cal=0.762 WR=50.5% T=1607 (23s)
+[  20/150] s08_h10_t04  IS    Sh=0.775 Ann=6.0% MDD=-9.1% Cal=0.666 (11s)
+[  21/150] s08_h10_t04  OOS   Sh=1.153 Ann=11.5% MDD=-11.2% Cal=1.030 (12s)
+[  22/150] s08_h10_t06  Full  Sh=0.918 Ann=8.2% MDD=-12.0% Cal=0.686 WR=50.0% T=1508 (24s)
+[  23/150] s08_h10_t06  IS    Sh=0.764 Ann=6.1% MDD=-8.6% Cal=0.709 (12s)
+[  24/150] s08_h10_t06  OOS   Sh=1.074 Ann=10.9% MDD=-11.2% Cal=0.977 (13s)
+[  25/150] s08_h15_t03  Full  Sh=0.942 Ann=8.8% MDD=-14.3% Cal=0.615 WR=47.2% T=1475 (24s)
+[  26/150] s08_h15_t03  IS    Sh=0.805 Ann=6.6% MDD=-9.9% Cal=0.662 (12s)
+[  27/150] s08_h15_t03  OOS   Sh=1.084 Ann=11.6% MDD=-14.3% Cal=0.810 (13s)
+[  28/150] s08_h15_t04  Full  Sh=0.938 Ann=8.8% MDD=-14.1% Cal=0.619 WR=47.0% T=1448 (24s)
+[  29/150] s08_h15_t04  IS    Sh=0.782 Ann=6.4% MDD=-9.7% Cal=0.660 (12s)
+[  30/150] s08_h15_t04  OOS   Sh=1.096 Ann=11.7% MDD=-14.1% Cal=0.828 (13s)
+[  31/150] s08_h15_t06  Full  Sh=0.898 Ann=8.4% MDD=-13.1% Cal=0.644 WR=47.1% T=1397 (24s)
+[  32/150] s08_h15_t06  IS    Sh=0.772 Ann=6.5% MDD=-9.5% Cal=0.678 (12s)
+[  33/150] s08_h15_t06  OOS   Sh=1.033 Ann=11.0% MDD=-13.1% Cal=0.837 (13s)
+[  34/150] s10_h05_t03  Full  Sh=1.144 Ann=9.5% MDD=-12.3% Cal=0.774 WR=63.7% T=1875 (22s)
+[  35/150] s10_h05_t03  IS    Sh=1.018 Ann=7.5% MDD=-9.3% Cal=0.804 (11s)
+[  36/150] s10_h05_t03  OOS   Sh=1.240 Ann=11.8% MDD=-12.3% Cal=0.962 (12s)
+[  37/150] s10_h05_t04  Full  Sh=1.087 Ann=9.2% MDD=-12.8% Cal=0.715 WR=62.5% T=1781 (22s)
+[  38/150] s10_h05_t04  IS    Sh=0.911 Ann=6.8% MDD=-9.1% Cal=0.745 (11s)
+[  39/150] s10_h05_t04  OOS   Sh=1.221 Ann=11.8% MDD=-12.8% Cal=0.919 (12s)
+[  40/150] s10_h07_t03  Full  Sh=1.015 Ann=8.8% MDD=-12.7% Cal=0.696 WR=59.0% T=1720 (23s)
+[  41/150] s10_h07_t03  IS    Sh=0.888 Ann=6.8% MDD=-9.1% Cal=0.745 (11s)
+[  42/150] s10_h07_t03  OOS   Sh=1.123 Ann=11.1% MDD=-12.7% Cal=0.880 (12s)
+[  43/150] s10_h07_t04  Full  Sh=0.979 Ann=8.6% MDD=-12.8% Cal=0.668 WR=58.1% T=1648 (23s)
+[  44/150] s10_h07_t04  IS    Sh=0.825 Ann=6.4% MDD=-9.0% Cal=0.713 (11s)
+[  45/150] s10_h07_t04  OOS   Sh=1.109 Ann=11.1% MDD=-12.8% Cal=0.865 (12s)
+[  46/150] s10_h07_t06  Full  Sh=0.908 Ann=8.2% MDD=-12.8% Cal=0.642 WR=56.6% T=1512 (24s)
+[  47/150] s10_h07_t06  IS    Sh=0.776 Ann=6.2% MDD=-8.7% Cal=0.718 (12s)
+[  48/150] s10_h07_t06  OOS   Sh=1.037 Ann=10.7% MDD=-12.7% Cal=0.842 (13s)
+[  49/150] s10_h10_t03  Full  Sh=0.950 Ann=8.7% MDD=-12.8% Cal=0.680 WR=54.1% T=1541 (24s)
+[  50/150] s10_h10_t03  IS    Sh=0.842 Ann=6.8% MDD=-9.9% Cal=0.692 (11s)
+[  51/150] s10_h10_t03  OOS   Sh=1.042 Ann=10.9% MDD=-12.8% Cal=0.848 (13s)
+[  52/150] s10_h10_t04  Full  Sh=0.937 Ann=8.7% MDD=-12.7% Cal=0.680 WR=53.8% T=1497 (24s)
+[  53/150] s10_h10_t04  IS    Sh=0.812 Ann=6.6% MDD=-9.8% Cal=0.678 (12s)
+[  54/150] s10_h10_t04  OOS   Sh=1.046 Ann=11.0% MDD=-12.7% Cal=0.862 (13s)
+[  55/150] s10_h10_t06  Full  Sh=0.891 Ann=8.3% MDD=-12.8% Cal=0.650 WR=52.9% T=1414 (24s)
+[  56/150] s10_h10_t06  IS    Sh=0.805 Ann=6.7% MDD=-9.1% Cal=0.730 (12s)
+[  57/150] s10_h10_t06  OOS   Sh=0.981 Ann=10.4% MDD=-12.6% Cal=0.828 (13s)
+[  58/150] s10_h10_t08  Full  Sh=0.806 Ann=7.6% MDD=-12.9% Cal=0.591 WR=52.3% T=1333 (25s)
+[  59/150] s10_h10_t08  IS    Sh=0.672 Ann=5.6% MDD=-9.9% Cal=0.564 (12s)
+[  60/150] s10_h10_t08  OOS   Sh=0.935 Ann=10.1% MDD=-12.9% Cal=0.780 (13s)
+[  61/150] s10_h15_t03  Full  Sh=0.889 Ann=8.7% MDD=-15.4% Cal=0.567 WR=50.1% T=1362 (25s)
+[  62/150] s10_h15_t03  IS    Sh=0.773 Ann=6.6% MDD=-10.5% Cal=0.631 (12s)
+[  63/150] s10_h15_t03  OOS   Sh=1.003 Ann=11.2% MDD=-15.4% Cal=0.731 (13s)
+[  64/150] s10_h15_t04  Full  Sh=0.896 Ann=8.8% MDD=-16.3% Cal=0.540 WR=50.1% T=1336 (25s)
+[  65/150] s10_h15_t04  IS    Sh=0.793 Ann=6.8% MDD=-10.3% Cal=0.657 (12s)
+[  66/150] s10_h15_t04  OOS   Sh=0.999 Ann=11.2% MDD=-16.3% Cal=0.690 (13s)
+[  67/150] s10_h15_t06  Full  Sh=0.868 Ann=8.5% MDD=-14.9% Cal=0.572 WR=50.0% T=1293 (25s)
+[  68/150] s10_h15_t06  IS    Sh=0.773 Ann=6.7% MDD=-10.0% Cal=0.673 (12s)
+[  69/150] s10_h15_t06  OOS   Sh=0.964 Ann=10.7% MDD=-14.9% Cal=0.718 (13s)
+[  70/150] s10_h15_t08  Full  Sh=0.849 Ann=8.4% MDD=-14.0% Cal=0.601 WR=49.6% T=1245 (25s)
+[  71/150] s10_h15_t08  IS    Sh=0.756 Ann=6.6% MDD=-10.4% Cal=0.633 (12s)
+[  72/150] s10_h15_t08  OOS   Sh=0.936 Ann=10.5% MDD=-14.0% Cal=0.750 (14s)
+[  73/150] s12_h05_t03  Full  Sh=1.081 Ann=9.2% MDD=-14.2% Cal=0.652 WR=65.2% T=1811 (22s)
+[  74/150] s12_h05_t03  IS    Sh=0.985 Ann=7.5% MDD=-11.3% Cal=0.662 (11s)
+[  75/150] s12_h05_t03  OOS   Sh=1.157 Ann=11.3% MDD=-14.2% Cal=0.797 (12s)
+[  76/150] s12_h05_t04  Full  Sh=1.048 Ann=9.1% MDD=-14.6% Cal=0.620 WR=64.2% T=1722 (23s)
+[  77/150] s12_h05_t04  IS    Sh=0.919 Ann=7.1% MDD=-11.0% Cal=0.645 (11s)
+[  78/150] s12_h05_t04  OOS   Sh=1.149 Ann=11.3% MDD=-14.6% Cal=0.775 (12s)
+[  79/150] s12_h07_t03  Full  Sh=0.977 Ann=8.7% MDD=-14.6% Cal=0.600 WR=60.6% T=1662 (23s)
+[  80/150] s12_h07_t03  IS    Sh=0.881 Ann=7.0% MDD=-11.1% Cal=0.632 (11s)
+[  81/150] s12_h07_t03  OOS   Sh=1.061 Ann=10.8% MDD=-14.6% Cal=0.742 (12s)
+[  82/150] s12_h07_t04  Full  Sh=0.958 Ann=8.6% MDD=-14.6% Cal=0.592 WR=60.0% T=1593 (24s)
+[  83/150] s12_h07_t04  IS    Sh=0.868 Ann=7.0% MDD=-10.7% Cal=0.650 (12s)
+[  84/150] s12_h07_t04  OOS   Sh=1.035 Ann=10.6% MDD=-14.6% Cal=0.727 (13s)
+[  85/150] s12_h07_t06  Full  Sh=0.885 Ann=8.2% MDD=-14.4% Cal=0.569 WR=58.4% T=1456 (24s)
+[  86/150] s12_h07_t06  IS    Sh=0.780 Ann=6.4% MDD=-10.4% Cal=0.619 (12s)
+[  87/150] s12_h07_t06  OOS   Sh=0.991 Ann=10.5% MDD=-14.4% Cal=0.725 (13s)
+[  88/150] s12_h10_t03  Full  Sh=0.908 Ann=8.5% MDD=-15.0% Cal=0.569 WR=55.8% T=1484 (24s)
+[  89/150] s12_h10_t03  IS    Sh=0.833 Ann=7.0% MDD=-11.9% Cal=0.583 (12s)
+[  90/150] s12_h10_t03  OOS   Sh=0.977 Ann=10.4% MDD=-15.0% Cal=0.695 (13s)
+[  91/150] s12_h10_t04  Full  Sh=0.909 Ann=8.6% MDD=-14.6% Cal=0.588 WR=55.6% T=1444 (25s)
+[  92/150] s12_h10_t04  IS    Sh=0.825 Ann=6.9% MDD=-11.7% Cal=0.594 (12s)
+[  93/150] s12_h10_t04  OOS   Sh=0.986 Ann=10.6% MDD=-14.6% Cal=0.724 (13s)
+[  94/150] s12_h10_t06  Full  Sh=0.865 Ann=8.3% MDD=-14.6% Cal=0.569 WR=54.8% T=1359 (25s)
+[  95/150] s12_h10_t06  IS    Sh=0.798 Ann=6.8% MDD=-10.8% Cal=0.624 (12s)
+[  96/150] s12_h10_t06  OOS   Sh=0.936 Ann=10.2% MDD=-14.6% Cal=0.699 (13s)
+[  97/150] s12_h10_t08  Full  Sh=0.788 Ann=7.6% MDD=-14.9% Cal=0.510 WR=54.0% T=1284 (25s)
+[  98/150] s12_h10_t08  IS    Sh=0.675 Ann=5.8% MDD=-11.8% Cal=0.489 (12s)
+[  99/150] s12_h10_t08  OOS   Sh=0.897 Ann=9.9% MDD=-14.9% Cal=0.661 (13s)
+[ 100/150] s12_h15_t03  Full  Sh=0.883 Ann=8.9% MDD=-15.8% Cal=0.563 WR=52.1% T=1302 (25s)
+[ 101/150] s12_h15_t03  IS    Sh=0.777 Ann=6.8% MDD=-13.1% Cal=0.522 (12s)
+[ 102/150] s12_h15_t03  OOS   Sh=0.994 Ann=11.4% MDD=-15.8% Cal=0.725 (14s)
+[ 103/150] s12_h15_t04  Full  Sh=0.882 Ann=8.9% MDD=-16.9% Cal=0.527 WR=52.1% T=1280 (25s)
+[ 104/150] s12_h15_t04  IS    Sh=0.798 Ann=7.0% MDD=-13.2% Cal=0.535 (12s)
+[ 105/150] s12_h15_t04  OOS   Sh=0.976 Ann=11.2% MDD=-16.9% Cal=0.666 (14s)
+[ 106/150] s12_h15_t06  Full  Sh=0.845 Ann=8.5% MDD=-16.2% Cal=0.524 WR=52.0% T=1240 (26s)
+[ 107/150] s12_h15_t06  IS    Sh=0.769 Ann=6.8% MDD=-12.3% Cal=0.555 (12s)
+[ 108/150] s12_h15_t06  OOS   Sh=0.930 Ann=10.5% MDD=-16.2% Cal=0.651 (14s)
+[ 109/150] s12_h15_t08  Full  Sh=0.822 Ann=8.3% MDD=-15.5% Cal=0.535 WR=51.3% T=1195 (26s)
+[ 110/150] s12_h15_t08  IS    Sh=0.753 Ann=6.8% MDD=-12.8% Cal=0.526 (13s)
+[ 111/150] s12_h15_t08  OOS   Sh=0.895 Ann=10.2% MDD=-15.5% Cal=0.658 (14s)
+[ 112/150] s15_h05_t03  Full  Sh=1.038 Ann=9.2% MDD=-14.8% Cal=0.621 WR=66.6% T=1765 (23s)
+[ 113/150] s15_h05_t03  IS    Sh=0.942 Ann=7.4% MDD=-12.5% Cal=0.595 (11s)
+[ 114/150] s15_h05_t03  OOS   Sh=1.118 Ann=11.3% MDD=-14.8% Cal=0.764 (12s)
+[ 115/150] s15_h05_t04  Full  Sh=1.026 Ann=9.2% MDD=-15.3% Cal=0.600 WR=65.4% T=1677 (23s)
+[ 116/150] s15_h05_t04  IS    Sh=0.910 Ann=7.3% MDD=-12.2% Cal=0.598 (11s)
+[ 117/150] s15_h05_t04  OOS   Sh=1.121 Ann=11.4% MDD=-15.3% Cal=0.748 (12s)
+[ 118/150] s15_h07_t03  Full  Sh=0.929 Ann=8.6% MDD=-15.3% Cal=0.565 WR=62.2% T=1603 (24s)
+[ 119/150] s15_h07_t03  IS    Sh=0.848 Ann=7.0% MDD=-12.2% Cal=0.572 (11s)
+[ 120/150] s15_h07_t03  OOS   Sh=1.000 Ann=10.6% MDD=-15.3% Cal=0.692 (13s)
+[ 121/150] s15_h07_t04  Full  Sh=0.922 Ann=8.6% MDD=-15.3% Cal=0.564 WR=61.2% T=1535 (24s)
+[ 122/150] s15_h07_t04  IS    Sh=0.856 Ann=7.1% MDD=-11.9% Cal=0.597 (12s)
+[ 123/150] s15_h07_t04  OOS   Sh=0.975 Ann=10.4% MDD=-15.3% Cal=0.679 (13s)
+[ 124/150] s15_h07_t06  Full  Sh=0.876 Ann=8.4% MDD=-15.2% Cal=0.554 WR=59.7% T=1409 (25s)
+[ 125/150] s15_h07_t06  IS    Sh=0.803 Ann=6.8% MDD=-10.6% Cal=0.640 (12s)
+[ 126/150] s15_h07_t06  OOS   Sh=0.951 Ann=10.4% MDD=-15.2% Cal=0.687 (13s)
+[ 127/150] s15_h10_t03  Full  Sh=0.869 Ann=8.5% MDD=-16.0% Cal=0.530 WR=57.5% T=1428 (25s)
+[ 128/150] s15_h10_t03  IS    Sh=0.808 Ann=7.0% MDD=-12.4% Cal=0.561 (12s)
+[ 129/150] s15_h10_t03  OOS   Sh=0.934 Ann=10.3% MDD=-16.0% Cal=0.648 (13s)
+[ 130/150] s15_h10_t04  Full  Sh=0.874 Ann=8.6% MDD=-16.0% Cal=0.536 WR=57.0% T=1390 (25s)
+[ 131/150] s15_h10_t04  IS    Sh=0.820 Ann=7.1% MDD=-12.2% Cal=0.584 (12s)
+[ 132/150] s15_h10_t04  OOS   Sh=0.930 Ann=10.3% MDD=-16.0% Cal=0.647 (13s)
+[ 133/150] s15_h10_t06  Full  Sh=0.861 Ann=8.5% MDD=-15.8% Cal=0.539 WR=56.2% T=1311 (26s)
+[ 134/150] s15_h10_t06  IS    Sh=0.835 Ann=7.3% MDD=-10.4% Cal=0.701 (12s)
+[ 135/150] s15_h10_t06  OOS   Sh=0.891 Ann=10.0% MDD=-15.8% Cal=0.633 (14s)
+[ 136/150] s15_h10_t08  Full  Sh=0.780 Ann=7.8% MDD=-16.8% Cal=0.460 WR=55.2% T=1247 (26s)
+[ 137/150] s15_h10_t08  IS    Sh=0.713 Ann=6.3% MDD=-11.0% Cal=0.570 (12s)
+[ 138/150] s15_h10_t08  OOS   Sh=0.847 Ann=9.6% MDD=-16.8% Cal=0.567 (14s)
+[ 139/150] s15_h15_t03  Full  Sh=0.871 Ann=9.1% MDD=-17.1% Cal=0.535 WR=53.9% T=1256 (26s)
+[ 140/150] s15_h15_t03  IS    Sh=0.790 Ann=7.2% MDD=-12.7% Cal=0.568 (13s)
+[ 141/150] s15_h15_t03  OOS   Sh=0.956 Ann=11.4% MDD=-17.1% Cal=0.670 (14s)
+[ 142/150] s15_h15_t04  Full  Sh=0.858 Ann=9.0% MDD=-17.8% Cal=0.503 WR=53.8% T=1237 (26s)
+[ 143/150] s15_h15_t04  IS    Sh=0.796 Ann=7.3% MDD=-12.7% Cal=0.571 (13s)
+[ 144/150] s15_h15_t04  OOS   Sh=0.929 Ann=11.1% MDD=-17.8% Cal=0.622 (14s)
+[ 145/150] s15_h15_t06  Full  Sh=0.835 Ann=8.7% MDD=-16.8% Cal=0.516 WR=53.4% T=1200 (26s)
+[ 146/150] s15_h15_t06  IS    Sh=0.792 Ann=7.3% MDD=-11.0% Cal=0.664 (13s)
+[ 147/150] s15_h15_t06  OOS   Sh=0.891 Ann=10.4% MDD=-16.8% Cal=0.622 (14s)
+[ 148/150] s15_h15_t08  Full  Sh=0.807 Ann=8.4% MDD=-16.6% Cal=0.506 WR=52.8% T=1163 (27s)
+[ 149/150] s15_h15_t08  IS    Sh=0.786 Ann=7.3% MDD=-11.8% Cal=0.616 (13s)
+[ 150/150] s15_h15_t08  OOS   Sh=0.843 Ann=9.9% MDD=-16.6% Cal=0.596 (14s)
+
+Saved: results/gen15c_rm_sweep_20260223_202137.csv
+
+============================================================================================
+FULL PERIOD — TOP 20 BY ANN RETURN (25bps, 2006-2024)
+============================================================================================
+Config                        stop  hurdle  trail  worst%  Sharpe   Ann%    MDD%  Calmar    WR%  Trades
+--------------------------------------------------------------------------------------------
+s10_h05_t03                    -10%      5%    -3%      +2%    1.144    9.5   -12.3   0.774   63.7    1875
+s08_h05_t03                     -8%      5%    -3%      +2%    1.178    9.3   -10.7   0.870   60.4    1976
+s12_h05_t03                    -12%      5%    -3%      +2%    1.081    9.2   -14.2   0.652   65.2    1811
+s15_h05_t03                    -15%      5%    -3%      +2%    1.038    9.2   -14.8   0.621   66.6    1765
+s15_h05_t04                    -15%      5%    -4%      +1%    1.026    9.2   -15.3   0.600   65.4    1677
+s10_h05_t04                    -10%      5%    -4%      +1%    1.087    9.2   -12.8   0.715   62.5    1781
+s15_h15_t03                    -15%     15%    -3%     +12%    0.871    9.1   -17.1   0.535   53.9    1256
+s12_h05_t04                    -12%      5%    -4%      +1%    1.048    9.1   -14.6   0.620   64.2    1722
+s08_h05_t04                     -8%      5%    -4%      +1%    1.119    9.0   -11.3   0.795   59.4    1877
+s15_h15_t04                    -15%     15%    -4%     +11%    0.858    9.0   -17.8   0.503   53.8    1237
+s12_h15_t03                    -12%     15%    -3%     +12%    0.883    8.9   -15.8   0.563   52.1    1302
+s12_h15_t04                    -12%     15%    -4%     +11%    0.882    8.9   -16.9   0.527   52.1    1280
+s08_h15_t03                     -8%     15%    -3%     +12%    0.942    8.8   -14.3   0.615   47.2    1475
+s10_h07_t03                    -10%      7%    -3%      +4%    1.015    8.8   -12.7   0.696   59.0    1720
+s10_h15_t04                    -10%     15%    -4%     +11%    0.896    8.8   -16.3   0.540   50.1    1336
+s08_h15_t04                     -8%     15%    -4%     +11%    0.938    8.8   -14.1   0.619   47.0    1448
+s10_h10_t03                    -10%     10%    -3%      +7%    0.950    8.7   -12.8   0.680   54.1    1541
+s08_h07_t03                     -8%      7%    -3%      +4%    1.054    8.7   -11.1   0.783   55.8    1827
+s12_h07_t03                    -12%      7%    -3%      +4%    0.977    8.7   -14.6   0.600   60.6    1662
+s10_h15_t03                    -10%     15%    -3%     +12%    0.889    8.7   -15.4   0.567   50.1    1362
+
+============================================================================================
+OOS PERIOD — TOP 20 BY OOS CALMAR (25bps, 2016-2024)
+============================================================================================
+Config                        stop  hurdle  trail  worst%  Sharpe   Ann%    MDD%  Calmar  Trades
+----------------------------------------------------------------------------------------
+s08_h05_t03                     -8%      5%    -3%      +2%    1.355   12.2   -10.7   1.143    1139
+s08_h05_t04                     -8%      5%    -4%      +1%    1.327   12.2   -11.3   1.075    1091
+s08_h07_t03                     -8%      7%    -3%      +4%    1.229   11.6   -11.1   1.039    1062
+s08_h10_t04                     -8%     10%    -4%      +6%    1.153   11.5   -11.2   1.030     950
+s08_h07_t04                     -8%      7%    -4%      +3%    1.218   11.6   -11.3   1.026    1025
+s08_h07_t06                     -8%      7%    -6%      +1%    1.130   11.2   -11.2   0.999     943
+s08_h10_t03                     -8%     10%    -3%      +7%    1.119   11.1   -11.3   0.978     976
+s08_h10_t06                     -8%     10%    -6%      +4%    1.074   10.9   -11.2   0.977     893
+s10_h05_t03                    -10%      5%    -3%      +2%    1.240   11.8   -12.3   0.962    1087
+s10_h05_t04                    -10%      5%    -4%      +1%    1.221   11.8   -12.8   0.919    1042
+s10_h07_t03                    -10%      7%    -3%      +4%    1.123   11.1   -12.7   0.880    1005
+s10_h07_t04                    -10%      7%    -4%      +3%    1.109   11.1   -12.8   0.865     969
+s10_h10_t04                    -10%     10%    -4%      +6%    1.046   11.0   -12.7   0.862     889
+s10_h10_t03                    -10%     10%    -3%      +7%    1.042   10.9   -12.8   0.848     911
+s10_h07_t06                    -10%      7%    -6%      +1%    1.037   10.7   -12.7   0.842     893
+s08_h15_t06                     -8%     15%    -6%      +9%    1.033   11.0   -13.1   0.837     834
+s10_h10_t06                    -10%     10%    -6%      +4%    0.981   10.4   -12.6   0.828     841
+s08_h15_t04                     -8%     15%    -4%     +11%    1.096   11.7   -14.1   0.828     863
+s08_h15_t03                     -8%     15%    -3%     +12%    1.084   11.6   -14.3   0.810     875
+s12_h05_t03                    -12%      5%    -3%      +2%    1.157   11.3   -14.2   0.797    1047
+
+============================================================================================
+TARGET: Full Ann% > 9.5% AND OOS Calmar >= 0.95
+============================================================================================
+  No configs hit target (Ann>9.5%, OOS Cal>=0.95).
+  Best Ann% configs (full period):
+    s10_h05_t03                  Ann=9.5%  OOS_Cal=0.962  MDD=-12.3%  worst=+2%
+    s08_h05_t03                  Ann=9.3%  OOS_Cal=1.143  MDD=-10.7%  worst=+2%
+    s12_h05_t03                  Ann=9.2%  OOS_Cal=0.797  MDD=-14.2%  worst=+2%
+    s15_h05_t03                  Ann=9.2%  OOS_Cal=0.764  MDD=-14.8%  worst=+2%
+    s15_h05_t04                  Ann=9.2%  OOS_Cal=0.748  MDD=-15.3%  worst=+1%
+    s10_h05_t04                  Ann=9.2%  OOS_Cal=0.919  MDD=-12.8%  worst=+1%
+    s15_h15_t03                  Ann=9.1%  OOS_Cal=0.670  MDD=-17.1%  worst=+12%
+    s12_h05_t04                  Ann=9.1%  OOS_Cal=0.775  MDD=-14.6%  worst=+1%
+
+============================================================================================
+STRETCH: Full Ann% > 10.5% AND OOS Calmar >= 0.85
+============================================================================================
+  No configs hit stretch goal (Ann>10.5%, OOS Cal>=0.85).
+
+============================================================================================
+COMPARISON vs BASELINES
+============================================================================================
+  Config                         Ann%    MDD%  Sharpe  OOS_Cal note
+  ----------------------------------------------------------------------
+  Gen15_A (s06_h03_t04)           8.6    -9.0   1.177    1.252  ← prev best
+  Gen12_B (s08_h03_t06)           8.5   -10.9   1.037    1.004  ← original
+  s10_h05_t03                     9.5   -12.3   1.144    0.962
+  s08_h05_t03                     9.3   -10.7   1.178    1.143
+  s12_h05_t03                     9.2   -14.2   1.081    0.797
+  s15_h05_t03                     9.2   -14.8   1.038    0.764
+  s15_h05_t04                     9.2   -15.3   1.026    0.748
+
+Total runs: 150

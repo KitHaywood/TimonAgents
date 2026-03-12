@@ -1,0 +1,17 @@
+model_list:
+  - model_name: planner-default
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  - model_name: planner-strong
+    litellm_params:
+      model: openai/gpt-4.1
+      api_key: os.environ/OPENAI_API_KEY
+
+litellm_settings:
+  json_logs: true
+  set_verbose: false
+
+general_settings:
+  master_key: sk-timon-local

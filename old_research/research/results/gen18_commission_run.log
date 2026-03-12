@@ -1,0 +1,65 @@
+================================================================================
+TimonSignalLab — Gen 18: Commission Sensitivity (25bps vs 40bps)
+Configs: ['Gen18_mom050_25bps', 'Gen18_mom050_40bps', 'Gen17_mom000_25bps', 'Gen17_mom000_40bps']
+Total runs: 12
+================================================================================
+Loading price data...
+Loaded 102 tickers
+Precomputing indicators...
+Precompute done: 10.7s
+[ 1/12] Gen18_mom050_25bps           Full  Sh=1.270 Ann=7.1% MDD=-7.0% Cal=1.020 WR=62.6% T=393 Comm=$414,803 (10s)
+[ 2/12] Gen18_mom050_25bps           IS    Sh=0.680 Ann=2.2% MDD=-6.5% Cal=0.345 (4s)
+[ 3/12] Gen18_mom050_25bps           OOS   Sh=1.698 Ann=12.8% MDD=-7.0% Cal=1.832 (6s)
+[ 4/12] Gen18_mom050_40bps           Full  Sh=1.138 Ann=6.4% MDD=-7.8% Cal=0.821 WR=61.3% T=393 Comm=$613,512 (10s)
+[ 5/12] Gen18_mom050_40bps           IS    Sh=0.565 Ann=1.9% MDD=-7.0% Cal=0.267 (4s)
+[ 6/12] Gen18_mom050_40bps           OOS   Sh=1.543 Ann=11.6% MDD=-7.8% Cal=1.492 (6s)
+[ 7/12] Gen17_mom000_25bps           Full  Sh=1.243 Ann=8.8% MDD=-8.8% Cal=1.003 WR=54.7% T=1595 Comm=$1,030,277 (19s)
+[ 8/12] Gen17_mom000_25bps           IS    Sh=0.948 Ann=6.0% MDD=-8.8% Cal=0.682 (9s)
+[ 9/12] Gen17_mom000_25bps           OOS   Sh=1.514 Ann=12.1% MDD=-8.0% Cal=1.523 (10s)
+[10/12] Gen17_mom000_40bps           Full  Sh=1.026 Ann=7.2% MDD=-10.5% Cal=0.688 WR=52.3% T=1595 Comm=$1,392,940 (19s)
+[11/12] Gen17_mom000_40bps           IS    Sh=0.749 Ann=4.7% MDD=-10.5% Cal=0.447 (9s)
+[12/12] Gen17_mom000_40bps           OOS   Sh=1.276 Ann=10.2% MDD=-8.7% Cal=1.176 (10s)
+
+Saved: results/gen18_commission_20260224_004653.csv
+
+================================================================================================
+COMMISSION SENSITIVITY SUMMARY
+================================================================================================
+Config                        bps   pb   Sh(F)  Ann%(F)  MDD%(F)  Cal(F)   Sh(OOS)  Ann%(OOS)  Cal(OOS)       Comm($)
+------------------------------------------------------------------------------------------------
+Gen18_mom050_25bps             25   21   1.270      7.1     -7.0   1.020     1.698       12.8     1.832       414,803
+Gen18_mom050_40bps             40   21   1.138      6.4     -7.8   0.821     1.543       11.6     1.492       613,512
+Gen17_mom000_25bps             25   21   1.243      8.8     -8.8   1.003     1.514       12.1     1.523     1,030,277
+Gen17_mom000_40bps             40   21   1.026      7.2    -10.5   0.688     1.276       10.2     1.176     1,392,940
+
+======================================================================
+COMMISSION DRAG ANALYSIS (40bps vs 25bps)
+======================================================================
+  Gen18_mom050:
+    Full Ann% drag:   +0.74pp  (7.1% → 6.4%)
+    OOS Calmar drag:  +0.340  (1.832 → 1.492)
+    Extra commission: $198,709 over full period
+  Gen17_mom000:
+    Full Ann% drag:   +1.57pp  (8.8% → 7.2%)
+    OOS Calmar drag:  +0.347  (1.523 → 1.176)
+    Extra commission: $362,663 over full period
+
+======================================================================
+ACCEPTANCE CHECK AT 40bps: OOS Cal >= 1.00, Full Ann% >= 6.0%, Full MDD% >= -12%
+======================================================================
+  Gen18_mom050_40bps: PASS
+    ✓ OOS Calmar >= 1.00  (1.492)
+    ✓ Full Ann% >= 6.0%   (6.4%)
+    ✓ Full MDD% >= -12%   (-7.8%)
+  Gen17_mom000_40bps: PASS
+    ✓ OOS Calmar >= 1.00  (1.176)
+    ✓ Full Ann% >= 6.0%   (7.2%)
+    ✓ Full MDD% >= -12%   (-10.5%)
+
+======================================================================
+GEN18 vs GEN17 ADVANTAGE AT 40bps
+======================================================================
+  OOS Calmar delta:  +0.317  (1.492 vs 1.176)
+  Full Ann% delta:   -0.8pp  (6.4% vs 7.2%)
+  Full MDD% delta:   +2.7pp  (-7.8% vs -10.5%)
+  Commission saving: $779,429 (fewer trades)

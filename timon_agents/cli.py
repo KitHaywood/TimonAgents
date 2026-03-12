@@ -11,7 +11,7 @@ import yaml
 from .agent import ai_trial_run, load_dotenv
 from .kernel import AgentKernel
 from .policy import PolicyBundle
-from .providers import OpenAICompatibleGateway, StaticGateway
+from .providers import LiteLLMGateway, StaticGateway
 from .state_store import StateStore
 
 
@@ -44,8 +44,8 @@ def main() -> None:
     ai_trial = sub.add_parser("ai-trial-run")
     ai_trial.add_argument("baseline_id")
     ai_trial.add_argument("seed_patch_file")
-    ai_trial.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "gpt-4o-mini"))
-    ai_trial.add_argument("--provider", choices=["openai-compatible", "static"], default="openai-compatible")
+    ai_trial.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "openai/gpt-4o-mini"))
+    ai_trial.add_argument("--provider", choices=["litellm", "static"], default="litellm")
 
     evaluate = sub.add_parser("evaluate-candidate")
     evaluate.add_argument("candidate_id")
@@ -158,7 +158,7 @@ def main() -> None:
                 )
             )
         else:
-            gateway = OpenAICompatibleGateway()
+            gateway = LiteLLMGateway(temperature=0.2, response_format={"type": "json_object"})
         result = ai_trial_run(
             kernel=kernel,
             gateway=gateway,

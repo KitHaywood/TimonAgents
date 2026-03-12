@@ -1,0 +1,87 @@
+================================================================================
+TimonSignalLab — Gen 16: Penalty Box Sweep
+Base config: Gen15_A (stop=-6%, hurdle=+3%, trail=-4%, composite_ewlsr)
+Fix applied: flat stop (Layer 1) fires regardless of holding_days (CP2 11.6)
+Configs: ['pb00_flat', 'pb01_flat', 'pb05_flat', 'pb21_flat', 'pb42_flat', 'pb63_flat', 'pb21_reg']
+Total runs: 21
+Baseline (Gen15_A, pb=0): Full Sh=1.177, Ann=8.6%, MDD=-9.0%, OOS Cal=1.252
+================================================================================
+Loading price data...
+Loaded 102 tickers
+Precomputing indicators...
+  Computing indicators: 10/102 (AMZN)
+  Computing indicators: 20/102 (CL)
+  Computing indicators: 30/102 (EBAY)
+  Computing indicators: 40/102 (HON)
+  Computing indicators: 50/102 (KO)
+  Computing indicators: 60/102 (MO)
+  Computing indicators: 70/102 (ORCL)
+  Computing indicators: 80/102 (RTX)
+  Computing indicators: 90/102 (TSLA)
+  Computing indicators: 100/102 (WFC)
+Precompute done: 10.7s
+[  1/21] pb00_flat    pb= 0d reg=False  Full  Sh=1.198 Ann=8.7% MDD=-8.5% Cal=1.013 WR=57.0% T=2150 (21s)
+[  2/21] pb00_flat    pb= 0d reg=False  IS    Sh=0.922 Ann=5.9% MDD=-7.4% Cal=0.802 (10s)
+[  3/21] pb00_flat    pb= 0d reg=False  OOS   Sh=1.392 Ann=11.4% MDD=-8.5% Cal=1.330 (11s)
+[  4/21] pb01_flat    pb= 1d reg=False  Full  Sh=1.193 Ann=8.6% MDD=-8.7% Cal=0.991 WR=56.9% T=2121 (21s)
+[  5/21] pb01_flat    pb= 1d reg=False  IS    Sh=0.936 Ann=6.0% MDD=-7.7% Cal=0.785 (10s)
+[  6/21] pb01_flat    pb= 1d reg=False  OOS   Sh=1.370 Ann=11.1% MDD=-8.7% Cal=1.283 (11s)
+[  7/21] pb05_flat    pb= 5d reg=False  Full  Sh=1.173 Ann=8.4% MDD=-8.5% Cal=0.995 WR=56.3% T=1999 (20s)
+[  8/21] pb05_flat    pb= 5d reg=False  IS    Sh=0.975 Ann=6.3% MDD=-7.2% Cal=0.877 (10s)
+[  9/21] pb05_flat    pb= 5d reg=False  OOS   Sh=1.303 Ann=10.5% MDD=-8.5% Cal=1.235 (11s)
+[ 10/21] pb21_flat    pb=21d reg=False  Full  Sh=1.231 Ann=8.9% MDD=-8.8% Cal=1.020 WR=56.2% T=1571 (17s)
+[ 11/21] pb21_flat    pb=21d reg=False  IS    Sh=0.907 Ann=5.9% MDD=-8.8% Cal=0.669 (9s)
+[ 12/21] pb21_flat    pb=21d reg=False  OOS   Sh=1.508 Ann=12.4% MDD=-8.2% Cal=1.505 (9s)
+[ 13/21] pb42_flat    pb=42d reg=False  Full  Sh=1.003 Ann=7.1% MDD=-9.6% Cal=0.739 WR=53.8% T=1308 (15s)
+[ 14/21] pb42_flat    pb=42d reg=False  IS    Sh=0.665 Ann=4.1% MDD=-9.6% Cal=0.424 (8s)
+[ 15/21] pb42_flat    pb=42d reg=False  OOS   Sh=1.257 Ann=10.2% MDD=-8.3% Cal=1.231 (8s)
+[ 16/21] pb63_flat    pb=63d reg=False  Full  Sh=1.090 Ann=7.7% MDD=-9.4% Cal=0.816 WR=54.7% T=1137 (14s)
+[ 17/21] pb63_flat    pb=63d reg=False  IS    Sh=0.672 Ann=4.1% MDD=-8.7% Cal=0.469 (7s)
+[ 18/21] pb63_flat    pb=63d reg=False  OOS   Sh=1.460 Ann=11.8% MDD=-8.8% Cal=1.345 (7s)
+[ 19/21] pb21_reg     pb=21d reg=True   Full  Sh=1.081 Ann=7.9% MDD=-9.0% Cal=0.875 WR=54.8% T=1421 (16s)
+[ 20/21] pb21_reg     pb=21d reg=True   IS    Sh=0.688 Ann=4.4% MDD=-8.8% Cal=0.501 (8s)
+[ 21/21] pb21_reg     pb=21d reg=True   OOS   Sh=1.431 Ann=11.9% MDD=-8.0% Cal=1.499 (9s)
+
+Saved: results/gen16_penalty_box_20260223_234340.csv
+
+==========================================================================================
+FULL PERIOD (2006-2024, 25bps) — sorted by OOS Calmar
+==========================================================================================
+Config           pb   reg   Sh(Full)   Ann%    MDD%  Cal(Full)    WR%     T   Sh(OOS)  Ann%(OOS)  Cal(OOS)
+------------------------------------------------------------------------------------------
+pb21_flat        21d False      1.231    8.9    -8.8      1.020   56.2  1571     1.508       12.4     1.505
+pb21_reg         21d True       1.081    7.9    -9.0      0.875   54.8  1421     1.431       11.9     1.499
+pb63_flat        63d False      1.090    7.7    -9.4      0.816   54.7  1137     1.460       11.8     1.345
+pb00_flat         0d False      1.198    8.7    -8.5      1.013   57.0  2150     1.392       11.4     1.330
+pb01_flat         1d False      1.193    8.6    -8.7      0.991   56.9  2121     1.370       11.1     1.283
+pb05_flat         5d False      1.173    8.4    -8.5      0.995   56.3  1999     1.303       10.5     1.235
+pb42_flat        42d False      1.003    7.1    -9.6      0.739   53.8  1308     1.257       10.2     1.231
+
+==========================================================================================
+IS / OOS COMPARISON — sorted by OOS Calmar
+==========================================================================================
+Config           pb    IS Sh  IS Ann%  IS MDD%  IS Cal   OOS Sh  OOS Ann%  OOS MDD%  OOS Cal
+------------------------------------------------------------------------------------------
+pb21_flat        21d    0.907      5.9     -8.8   0.669    1.508      12.4      -8.2    1.505
+pb21_reg         21d    0.688      4.4     -8.8   0.501    1.431      11.9      -8.0    1.499
+pb63_flat        63d    0.672      4.1     -8.7   0.469    1.460      11.8      -8.8    1.345
+pb00_flat         0d    0.922      5.9     -7.4   0.802    1.392      11.4      -8.5    1.330
+pb01_flat         1d    0.936      6.0     -7.7   0.785    1.370      11.1      -8.7    1.283
+pb05_flat         5d    0.975      6.3     -7.2   0.877    1.303      10.5      -8.5    1.235
+pb42_flat        42d    0.665      4.1     -9.6   0.424    1.257      10.2      -8.3    1.231
+
+================================================================================
+ACCEPTANCE CHECK: OOS Calmar >= 1.252 AND Ann%(Full) >= 8.0% AND WR >= 58%
+================================================================================
+  No configs met all acceptance criteria.
+  Best OOS Calmar configs:
+    pb21_flat      pb=21d  OOS Cal=1.505  Ann=8.9%  WR=56.2%
+    pb21_reg       pb=21d  OOS Cal=1.499  Ann=7.9%  WR=54.8%
+    pb63_flat      pb=63d  OOS Cal=1.345  Ann=7.7%  WR=54.7%
+
+================================================================================
+STRETCH: OOS Calmar >= 1.35 AND Ann%(Full) >= 9.0%
+================================================================================
+  Stretch goal not met.
+
+Total runs: 21  |  Indicator precompute: 10.7s
