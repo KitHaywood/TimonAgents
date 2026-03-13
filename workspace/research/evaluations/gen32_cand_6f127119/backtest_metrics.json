@@ -1,0 +1,16 @@
+{
+  "ann_return_pct": 24.73,
+  "avg_exposure_pct": 68.79,
+  "avg_hold_days": 10.4,
+  "calmar": 3.0476,
+  "final_nav": 85932844.45,
+  "initial_nav": 1000000,
+  "mdd_pct": -8.11,
+  "n_trades": 3801,
+  "sharpe": 2.3432,
+  "sortino": 3.5954,
+  "total_commission": 25376088.96,
+  "total_return_pct": 8493.28,
+  "win_loss_ratio": 2.1785,
+  "win_rate_pct": 52.64
+}

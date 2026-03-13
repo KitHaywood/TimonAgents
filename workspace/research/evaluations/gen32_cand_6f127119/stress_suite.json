@@ -1,0 +1,55 @@
+{
+  "base_ann_return_pct": 24.73,
+  "base_mdd_pct": -8.11,
+  "baseline_cost_ann_delta_pct": -3.99,
+  "baseline_daily_return_corr": 0.9212,
+  "baseline_slippage_ann_delta_pct": -8.55,
+  "cost_ann_delta_pct": -3.94,
+  "cost_perturbation_pass": true,
+  "critic_flags": {
+    "cost_pass": true,
+    "redundancy_pass": true,
+    "sensitivity_pass": true,
+    "slippage_pass": false,
+    "walk_forward_pass": true
+  },
+  "redundancy_pass": true,
+  "sensitivity_ann_deltas": [
+    0.14,
+    -1.18
+  ],
+  "sensitivity_calmar_deltas": [
+    -0.5832,
+    -0.4122
+  ],
+  "sensitivity_pass": true,
+  "slippage_ann_delta_pct": -10.27,
+  "slippage_perturbation_pass": false,
+  "stress_pass_rate": 0.8,
+  "trades_per_year": 188.59,
+  "walk_forward_metrics": [
+    {
+      "ann_return_pct": 14.9235,
+      "calmar": 3.3095,
+      "mdd_pct": -4.5093,
+      "sharpe": 1.871,
+      "total_return_pct": 154.5897
+    },
+    {
+      "ann_return_pct": 20.2337,
+      "calmar": 2.4936,
+      "mdd_pct": -8.1141,
+      "sharpe": 1.9692,
+      "total_return_pct": 244.8554
+    },
+    {
+      "ann_return_pct": 40.2916,
+      "calmar": 7.0764,
+      "mdd_pct": -5.6938,
+      "sharpe": 3.0639,
+      "total_return_pct": 872.2925
+    }
+  ],
+  "walk_forward_pass": true,
+  "walk_forward_pass_rate": 1.0
+}

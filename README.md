@@ -2,6 +2,52 @@
 
 `TimonAgents` is the research sandbox for agent-driven strategy exploration. Agents can write here. They must not write directly into `TimonSignalLab`, which is treated as production and promoted into only by human review.
 
+## Capability roadmap
+
+The mission is staged. We do not jump from manifest search to autonomous repo mutation.
+
+### Phase 1: `FOX`
+
+Manifest-grid-only worker.
+
+- allowed to mutate manifest parameters inside policy bounds
+- allowed to backtest, stress, compare, critique, and propose promotion bundles
+- not allowed to edit research code
+- not allowed to introduce new data
+- not allowed to write to production
+
+This is the current live phase. It has two modes:
+
+- `FOX-BOOT`: finite bootstrap grid
+- `FOX-CONTINUOUS`: novelty-seeking bounded sampler on daily snapshots
+
+### Phase 2: `WOLF`
+
+Strategy-aware research worker.
+
+- learns from prior runs and existing research artifacts
+- may edit bounded research-only code inside `TimonAgents`
+- must pass invariant tests and open a review artifact for every code change
+- still no production writes
+
+### Phase 3: `PANTHER`
+
+Data and feature scout.
+
+- can propose new inputs and feature pipelines
+- must go through structured data RFC review
+- no automatic production data adoption
+
+### Phase 4: `TIGER`
+
+Multi-lane research pod.
+
+- planner, tuner, critic, data scout, gatekeeper as coordinated roles
+- deeper strategy understanding and code mutation in the sandbox
+- still human-gated promotion into `TimonSignalLab`
+
+Danger increases with each phase. Authority only expands after the lower phase is reliable.
+
 ## Operating model
 
 - `TimonAgents` = sandboxed research, candidate manifests, AI loops, RFCs, promotion bundles
@@ -98,6 +144,16 @@ All commands run through:
 python -m timon_agents.cli <command> ...
 ```
 
+Add `--log-file` to any CLI command to write structured JSON logs to disk as well as stdout.
+
+Logging behavior:
+
+- harness logs are JSON lines emitted by `TimonAgents`
+- underlying `TimonSignalLab` stdout/stderr is captured and summarized instead of streamed directly
+- long-running commands emit progress events for each candidate and major step
+- warning floods are condensed into `diagnostics` summaries with counts by ticker
+- AI runs also log token usage and estimated/actual cost when the provider returns usage metadata
+
 Available commands:
 
 - `create-candidate <baseline_id> <patch_file>`
@@ -114,6 +170,18 @@ Available commands:
 
 - `ai-batch-run <baseline_id> <seed_patch_file> [--iterations N] [--provider litellm|static] [--model ...]`
   Repeats the AI loop multiple times around a seed region and writes a batch result file.
+
+- `grid-run-once <plan_file>`
+  Runs one deterministic bootstrap manifest-grid sweep. It respects the plan `budget`, so it evaluates only the first `N` grid combinations from the lattice.
+
+- `grid-run-loop <plan_file> [--sleep-seconds N] [--max-cycles N]`
+  Repeats the deterministic bootstrap sweep loop. This is mostly for controlled reruns, not true continuous discovery.
+
+- `fox-run-once <plan_file> [--provider litellm|static] [--model ...]`
+  Runs one true continuous `FOX` cycle: one novel bounded manifest candidate on the current daily snapshot, budget permitting.
+
+- `fox-run-loop <plan_file> [--sleep-seconds N] [--max-cycles N] [--provider litellm|static] [--model ...]`
+  Runs the true continuous `FOX` worker in the background.
 
 - `evaluate-candidate <candidate_id>`
   Re-runs backtest, stress, and baseline comparison for an existing candidate.
@@ -189,6 +257,156 @@ python -m timon_agents.cli ai-batch-run gen32 patches/risk_tighter_stop.yaml --p
 Output:
 
 - `workspace/research/ai_batch_runs/gen32_ai_batch.json`
+
+### 5. FOX bootstrap sweep
+
+The coarse finite seed sweep is now `FOX-BOOT`.
+
+Plan file:
+- [phase1_fox_boot.yaml](/home/kit/TimonAgents/plans/phase1_fox_boot.yaml)
+
+Run one cycle:
+
+```bash
+python -m timon_agents.cli --log-file workspace/research/fox_boot.log grid-run-once plans/phase1_fox_boot.yaml
+```
+
+This plan is finite and exhaustible. It is not the true continuous runner.
+
+### 6. FOX continuous runner
+
+The real always-on Phase 1 worker is `FOX-CONTINUOUS`.
+
+Plan file:
+- [phase1_fox_continuous.yaml](/home/kit/TimonAgents/plans/phase1_fox_continuous.yaml)
+
+What it does:
+
+1. works on a single daily snapshot id, for example `prices_2026-03-13_close`
+2. asks the model for one bounded manifest patch
+3. rejects duplicate patch hashes already seen on that same snapshot
+4. evaluates exactly one novel candidate
+5. debits the estimated GBP cost from the daily LLM budget
+6. stops when budget is exhausted and idles until the next run window
+
+Run one cycle:
+
+```bash
+set -a
+source .env.litellm
+set +a
+python -m timon_agents.cli --log-file workspace/research/fox_runner.log fox-run-once plans/phase1_fox_continuous.yaml --provider litellm --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}"
+```
+
+Run continuously in the background:
+
+```bash
+nohup /home/kit/TimonSignalLab/.venv/bin/python -m timon_agents.cli fox-run-loop plans/phase1_fox_continuous.yaml --sleep-seconds 1800 --provider litellm --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}" > workspace/research/fox_runner.log 2>&1 &
+```
+
+Recommended background form with structured log file:
+
+```bash
+nohup /home/kit/TimonSignalLab/.venv/bin/python -m timon_agents.cli --log-file workspace/research/fox_runner.log fox-run-loop plans/phase1_fox_continuous.yaml --sleep-seconds 1800 --provider litellm --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}" > workspace/research/fox_runner.stdout 2>&1 &
+```
+
+This will:
+
+1. read the continuous `FOX` plan
+2. create exactly one novel candidate per cycle
+3. tag it with a `data_snapshot_id`
+4. backtest it
+5. run the stress suite
+6. compare to baseline
+7. stop spending once the daily GBP budget is exhausted
+
+Results are written under:
+
+- `workspace/research/grid_runs/`
+- `workspace/research/fox_runner.log`
+- `workspace/agent_lab.db`
+
+### Budget model
+
+`FOX-CONTINUOUS` uses explicit daily budget accounting.
+
+Current policy:
+
+```yaml
+budget:
+  max_daily_llm_gbp: 3.0
+```
+
+Current runner estimate:
+
+```yaml
+runner:
+  estimated_llm_call_gbp: 0.06
+```
+
+Meaning:
+
+- roughly 50 model calls/day max at the current estimate
+- each successful cycle consumes one estimated call cost
+- once the remaining budget is below the next estimated call cost, the worker does not propose a new candidate
+
+When LiteLLM returns usage metadata, the runner now records:
+
+- `prompt_tokens`
+- `completion_tokens`
+- `total_tokens`
+- `actual_cost_usd`
+- `actual_cost_gbp` using the configured FX rate
+
+Budget reconciliation rule:
+
+- prefer actual cost when available
+- fall back to estimated cost when actual usage/cost is missing
+
+This is estimated cost, not post-hoc reconciled provider billing. That is acceptable for Phase 1.
+
+### Data creep policy
+
+`FOX-CONTINUOUS` does not run on a permanently static dataset and it does not evaluate against a continuously drifting intraday stream.
+
+It uses a daily snapshot model:
+
+- one daily research snapshot id per day
+- all runs on a given day share the same `data_snapshot_id`
+- for example: `prices_2026-03-13_close`
+- the same patch on the same snapshot is treated as duplicate knowledge
+- the same patch on a later snapshot is allowed as a fresh evaluation
+
+This is the current answer to data creep:
+
+- fair within-day comparisons
+- fresh day-on-day learning
+- explicit snapshot provenance
+
+### Workspace growth and cleanup
+
+Phase 1 cleanup policy is conservative: archive by review status later, do not auto-delete now.
+
+What will grow quickly:
+
+- `workspace/candidates/`
+- `workspace/research/evaluations/`
+- `workspace/research/grid_runs/`
+- `workspace/research/ai_batch_runs/`
+
+How to keep it organized in Phase 1:
+
+- treat SQLite as the source of truth, not the directory listing
+- keep only human-approved promotion bundles as long-term artifacts
+- treat losing candidates as disposable research artifacts
+- avoid moving candidate folders until an archive layer exists, because their manifest paths are referenced in the ledger
+
+Planned cleanup strategy for the next increment:
+
+1. add candidate archival status in SQLite
+2. move stale rejected candidates to `workspace/archive/`
+3. retain only promoted/shadow candidates and recent batch results in the hot workspace
+4. periodically rebuild compact summaries from SQLite instead of relying on raw file sprawl
 
 ## Evaluation artifacts
 

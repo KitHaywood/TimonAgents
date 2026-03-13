@@ -60,6 +60,28 @@ class AgentKernel:
                 pass
         return value
 
+    def _result_diagnostics(self, result: dict[str, Any]) -> dict[str, Any]:
+        diagnostics = result.get("_agent_diagnostics", {})
+        if not isinstance(diagnostics, dict):
+            return {}
+        return diagnostics
+
+    def _diagnostic_notes(self, result: dict[str, Any]) -> str:
+        diagnostics = self._result_diagnostics(result)
+        warning_counts = diagnostics.get("warning_counts") or {}
+        warning_total = diagnostics.get("warning_total", 0)
+        suppressed_lines = diagnostics.get("suppressed_output_lines", 0)
+        if not warning_total and not suppressed_lines:
+            return ""
+        return json.dumps(
+            {
+                "warning_total": warning_total,
+                "warning_counts": warning_counts,
+                "suppressed_output_lines": suppressed_lines,
+            },
+            sort_keys=True,
+        )
+
     def create_candidate(self, manifest_id: str, patch: dict[str, Any], metadata: dict[str, Any] | None = None) -> CandidateRecord:
         self.policy.check_tool_allowed("create_candidate")
         self.policy.check_patch(patch)
@@ -109,6 +131,7 @@ class AgentKernel:
             metrics=metrics,
             artifact_path=str(artifact_path),
             created_at=utc_now(),
+            notes=self._diagnostic_notes(result),
         )
         self.state_store.save_evaluation(record)
         return record
@@ -225,6 +248,24 @@ class AgentKernel:
             "stress_pass_rate": stress_pass_rate,
             "critic_flags": critic_flags,
         })
+        diagnostic_runs = [
+            candidate_result,
+            baseline_result,
+            cost_result,
+            slippage_result,
+            baseline_cost_result,
+            baseline_slippage_result,
+            *sensitivity_runs,
+        ]
+        combined_warning_counts: dict[str, int] = {}
+        warning_total = 0
+        suppressed_output_lines = 0
+        for result in diagnostic_runs:
+            diagnostics = self._result_diagnostics(result)
+            warning_total += int(diagnostics.get("warning_total", 0) or 0)
+            suppressed_output_lines += int(diagnostics.get("suppressed_output_lines", 0) or 0)
+            for ticker, count in (diagnostics.get("warning_counts") or {}).items():
+                combined_warning_counts[ticker] = combined_warning_counts.get(ticker, 0) + int(count)
         artifact_dir = self.research_root / "evaluations" / candidate_id
         artifact_dir.mkdir(parents=True, exist_ok=True)
         artifact_path = artifact_dir / "stress_suite.json"
@@ -239,6 +280,14 @@ class AgentKernel:
             metrics=stress_metrics,
             artifact_path=str(artifact_path),
             created_at=utc_now(),
+            notes=json.dumps(
+                {
+                    "warning_total": warning_total,
+                    "warning_counts": combined_warning_counts,
+                    "suppressed_output_lines": suppressed_output_lines,
+                },
+                sort_keys=True,
+            ),
         )
         self.state_store.save_evaluation(record)
         return record
@@ -338,6 +387,7 @@ class AgentKernel:
             metrics=comparison,
             artifact_path=str(artifact_path),
             created_at=utc_now(),
+            notes=self._diagnostic_notes(baseline_result),
         )
         self.state_store.save_evaluation(record)
         return record

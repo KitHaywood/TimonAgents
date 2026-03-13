@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any, Protocol
 
 
@@ -38,9 +39,26 @@ class LiteLLMGateway:
 
         response = litellm.completion(model=model, messages=messages, metadata=metadata, **self.default_kwargs)
         choice = response["choices"][0]["message"]["content"]
+        usage = response.get("usage", {}) or {}
+        prompt_tokens = int(usage.get("prompt_tokens", 0) or 0)
+        completion_tokens = int(usage.get("completion_tokens", 0) or 0)
+        total_tokens = int(usage.get("total_tokens", 0) or (prompt_tokens + completion_tokens))
+        actual_cost_usd = None
+        try:
+            actual_cost_usd = float(
+                litellm.completion_cost(completion_response=response, model=model)
+            )
+        except Exception:
+            actual_cost_usd = None
         return {
             "provider": "litellm",
             "model": model,
             "content": choice,
+            "usage": {
+                "prompt_tokens": prompt_tokens,
+                "completion_tokens": completion_tokens,
+                "total_tokens": total_tokens,
+            },
+            "actual_cost_usd": None if actual_cost_usd is None else float(Decimal(str(actual_cost_usd))),
             "raw": response,
         }

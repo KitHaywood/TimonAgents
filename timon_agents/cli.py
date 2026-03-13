@@ -4,12 +4,16 @@ import argparse
 import csv
 import json
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
 
 from .agent import ai_batch_run, ai_trial_run, load_dotenv
+from .continuous_runner import run_continuous_cycle, run_continuous_loop
+from .grid_runner import run_grid_loop, run_grid_once
 from .kernel import AgentKernel
+from .logging_utils import configure_logging
 from .policy import PolicyBundle
 from .providers import LiteLLMGateway, StaticGateway
 from .state_store import StateStore
@@ -25,6 +29,7 @@ def main() -> None:
     load_dotenv(".env")
     parser = argparse.ArgumentParser(description="Timon agent harness CLI")
     parser.add_argument("--policy-dir", default="policy")
+    parser.add_argument("--log-file", default=None)
     sub = parser.add_subparsers(dest="command", required=True)
 
     create = sub.add_parser("create-candidate")
@@ -54,6 +59,30 @@ def main() -> None:
     ai_batch.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "openai/gpt-4o-mini"))
     ai_batch.add_argument("--provider", choices=["litellm", "static"], default="litellm")
 
+    grid_once = sub.add_parser("grid-run-once")
+    grid_once.add_argument("plan_file")
+
+    grid_loop = sub.add_parser("grid-run-loop")
+    grid_loop.add_argument("plan_file")
+    grid_loop.add_argument("--sleep-seconds", type=int, default=1800)
+    grid_loop.add_argument("--max-cycles", type=int, default=0)
+
+    fox_once = sub.add_parser("fox-run-once")
+    fox_once.add_argument("plan_file")
+    fox_once.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "openai/gpt-4o-mini"))
+    fox_once.add_argument("--provider", choices=["litellm", "static"], default="litellm")
+
+    fox_loop = sub.add_parser("fox-run-loop")
+    fox_loop.add_argument("plan_file")
+    fox_loop.add_argument("--sleep-seconds", type=int, default=1800)
+    fox_loop.add_argument("--max-cycles", type=int, default=0)
+    fox_loop.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "openai/gpt-4o-mini"))
+    fox_loop.add_argument("--provider", choices=["litellm", "static"], default="litellm")
+
+    budget = sub.add_parser("budget-status")
+    budget.add_argument("--date", default=None, help="UTC date in YYYY-MM-DD format. Defaults to today.")
+    budget.add_argument("--limit", type=int, default=5, help="How many recent llm.call journal events to show.")
+
     evaluate = sub.add_parser("evaluate-candidate")
     evaluate.add_argument("candidate_id")
     evaluate.add_argument("--end", default="2099-12-31")
@@ -68,6 +97,7 @@ def main() -> None:
     data_rfc.add_argument("payload_file")
 
     args = parser.parse_args()
+    logger = configure_logging(args.log_file)
     kernel = build_kernel(Path(args.policy_dir))
 
     if args.command == "create-candidate":
@@ -210,6 +240,69 @@ def main() -> None:
         with out_path.open("w") as handle:
             json.dump(results, handle, indent=2)
         print(json.dumps({"results_path": str(out_path), "results": results}, indent=2))
+        return
+
+    if args.command == "grid-run-once":
+        result = run_grid_once(kernel, args.plan_file, logger=logger)
+        print(json.dumps(result, indent=2))
+        return
+
+    if args.command == "grid-run-loop":
+        run_grid_loop(kernel, args.plan_file, sleep_seconds=args.sleep_seconds, max_cycles=args.max_cycles, logger=logger)
+        return
+
+    if args.command in {"fox-run-once", "fox-run-loop"}:
+        if args.provider == "static":
+            gateway = StaticGateway(
+                content=json.dumps(
+                    {
+                        "patch": {"risk": {"stop": -0.029, "trail": -0.0225}},
+                        "rationale": "Novel bounded refinement inside the approved FOX region.",
+                    }
+                )
+            )
+        else:
+            gateway = LiteLLMGateway(temperature=0.2, response_format={"type": "json_object"})
+        if args.command == "fox-run-once":
+            result = run_continuous_cycle(kernel, gateway, args.model, args.plan_file, logger=logger)
+            print(json.dumps(result, indent=2))
+            return
+        run_continuous_loop(
+            kernel,
+            gateway,
+            args.model,
+            args.plan_file,
+            sleep_seconds=args.sleep_seconds,
+            max_cycles=args.max_cycles,
+            logger=logger,
+        )
+        return
+
+    if args.command == "budget-status":
+        date_prefix = args.date or datetime.now(timezone.utc).date().isoformat()
+        actual_gbp = kernel.state_store.sum_journal_field("llm.call", date_prefix, "actual_cost_gbp")
+        estimated_gbp = kernel.state_store.sum_journal_field("llm.call", date_prefix, "estimated_cost_gbp")
+        total_tokens = kernel.state_store.sum_journal_field("llm.call", date_prefix, "total_tokens")
+        call_count = kernel.state_store.count_journal_events("llm.call", date_prefix)
+        recent_calls = kernel.state_store.list_journal_events("llm.call", date_prefix, limit=args.limit)
+        daily_budget_gbp = float(kernel.policy.constitution["budget"].get("max_daily_llm_gbp", 3.0))
+        spend_gbp = actual_gbp if actual_gbp > 0 else estimated_gbp
+        print(
+            json.dumps(
+                {
+                    "date_utc": date_prefix,
+                    "daily_llm_budget_gbp": daily_budget_gbp,
+                    "actual_spend_gbp": round(actual_gbp, 6),
+                    "estimated_spend_gbp": round(estimated_gbp, 6),
+                    "effective_spend_gbp": round(spend_gbp, 6),
+                    "remaining_budget_gbp": round(max(daily_budget_gbp - spend_gbp, 0.0), 6),
+                    "llm_call_count": call_count,
+                    "total_tokens": int(total_tokens),
+                    "recent_llm_calls": recent_calls,
+                },
+                indent=2,
+            )
+        )
         return
 
     if args.command == "evaluate-candidate":

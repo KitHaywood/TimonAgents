@@ -1,0 +1,30 @@
+[
+  {
+    "candidate_id": "gen32_cand_9a67d5a8",
+    "patch": {
+      "risk": {
+        "stop": -0.035,
+        "trail": -0.025
+      }
+    },
+    "ann_return_delta_pct": 0.8,
+    "sharpe_delta": 0.1747,
+    "calmar_delta": 0.1322,
+    "mdd_delta_pct": 0.32,
+    "stress_pass_rate": 0.8
+  },
+  {
+    "candidate_id": "gen32_cand_6f127119",
+    "patch": {
+      "risk": {
+        "stop": -0.035,
+        "trail": -0.023
+      }
+    },
+    "ann_return_delta_pct": 0.85,
+    "sharpe_delta": 0.1861,
+    "calmar_delta": 0.9659,
+    "mdd_delta_pct": 3.36,
+    "stress_pass_rate": 0.8
+  }
+]

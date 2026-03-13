@@ -1,0 +1,23 @@
+name: phase1_fox_continuous
+baseline_id: gen32
+level:
+  code: FOX
+  phase: 1
+  description: Continuous novelty-seeking manifest-only worker. No code edits. No new data. No production writes.
+runner:
+  daily_llm_budget_gbp: 3.0
+  estimated_llm_call_gbp: 0.06
+  snapshot_mode: daily_close
+search_plan:
+  optimizer: novelty_sampler
+  metric: ann_return_pct
+  mode: max
+  bounds:
+    - path: risk.stop
+      kind: float
+      low: -0.033
+      high: -0.027
+    - path: risk.trail
+      kind: float
+      low: -0.024
+      high: -0.021

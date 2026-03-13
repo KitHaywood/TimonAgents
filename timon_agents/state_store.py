@@ -115,6 +115,28 @@ class StateStore:
             metadata=json.loads(row["metadata_json"]),
         )
 
+    def list_candidates(self, baseline_id: str | None = None) -> list[CandidateRecord]:
+        query = "SELECT * FROM candidates"
+        params: list[Any] = []
+        if baseline_id is not None:
+            query += " WHERE baseline_id = ?"
+            params.append(baseline_id)
+        query += " ORDER BY created_at"
+        with self._connect() as conn:
+            rows = conn.execute(query, params).fetchall()
+        return [
+            CandidateRecord(
+                candidate_id=row["candidate_id"],
+                baseline_id=row["baseline_id"],
+                manifest_path=row["manifest_path"],
+                created_at=row["created_at"],
+                status=row["status"],
+                patch=json.loads(row["patch_json"]),
+                metadata=json.loads(row["metadata_json"]),
+            )
+            for row in rows
+        ]
+
     def save_evaluation(self, record: EvaluationRecord) -> None:
         with self._connect() as conn:
             conn.execute(
@@ -197,3 +219,56 @@ class StateStore:
                 ),
             )
         self.append_journal("promotion.bundle_created", record.to_dict(), record.created_at)
+
+    def count_journal_events(self, event_type: str, date_prefix: str) -> int:
+        with self._connect() as conn:
+            row = conn.execute(
+                """
+                SELECT COUNT(*) AS n
+                FROM journal
+                WHERE event_type = ? AND created_at LIKE ?
+                """,
+                (event_type, f"{date_prefix}%"),
+            ).fetchone()
+        return int(row["n"] if row else 0)
+
+    def sum_journal_field(self, event_type: str, date_prefix: str, field: str) -> float:
+        total = 0.0
+        with self._connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT payload_json
+                FROM journal
+                WHERE event_type = ? AND created_at LIKE ?
+                """,
+                (event_type, f"{date_prefix}%"),
+            ).fetchall()
+        for row in rows:
+            payload = json.loads(row["payload_json"])
+            total += float(payload.get(field, 0.0))
+        return total
+
+    def list_journal_events(self, event_type: str | None = None, date_prefix: str | None = None, limit: int = 20) -> list[dict[str, Any]]:
+        query = "SELECT created_at, event_type, payload_json FROM journal"
+        clauses: list[str] = []
+        params: list[Any] = []
+        if event_type is not None:
+            clauses.append("event_type = ?")
+            params.append(event_type)
+        if date_prefix is not None:
+            clauses.append("created_at LIKE ?")
+            params.append(f"{date_prefix}%")
+        if clauses:
+            query += " WHERE " + " AND ".join(clauses)
+        query += " ORDER BY created_at DESC LIMIT ?"
+        params.append(limit)
+        with self._connect() as conn:
+            rows = conn.execute(query, params).fetchall()
+        return [
+            {
+                "created_at": row["created_at"],
+                "event_type": row["event_type"],
+                "payload": json.loads(row["payload_json"]),
+            }
+            for row in rows
+        ]

@@ -1,0 +1,23 @@
+name: phase1_fox_boot
+baseline_id: gen32
+level:
+  code: FOX
+  phase: 1
+  description: Bootstrap coarse manifest grid. Finite and exhaustible.
+search_plan:
+  optimizer: grid
+  metric: ann_return_pct
+  mode: max
+  budget: 2
+  bounds:
+    - path: risk.stop
+      kind: float
+      low: -0.035
+      high: -0.025
+    - path: risk.trail
+      kind: float
+      low: -0.025
+      high: -0.02
+grid_values:
+  risk.stop: [-0.035, -0.033, -0.03]
+  risk.trail: [-0.025, -0.023, -0.022]

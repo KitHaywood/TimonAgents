@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+from timon_agents.grid_runner import run_grid_once
 from timon_agents.kernel import AgentKernel
 from timon_agents.policy import PolicyBundle
 from timon_agents.project import SignalLabProject
@@ -101,3 +102,37 @@ def test_candidate_lifecycle(tmp_path: Path):
 
     promotion = kernel.open_promotion_pr(candidate.candidate_id)
     assert promotion.decision in {"approved", "rejected"}
+
+
+def test_grid_run_once_respects_plan_budget(tmp_path: Path):
+    policy = make_policy(tmp_path)
+    store = StateStore(tmp_path / "workspace" / "agent_lab.db")
+    project = StubProject(tmp_path / "signal_lab")
+    kernel = AgentKernel(policy=policy, state_store=store, project=project)
+
+    plan = {
+        "name": "phase1_fox_boot",
+        "baseline_id": "gen32",
+        "level": {"code": "FOX", "phase": 1, "description": "test"},
+        "search_plan": {
+            "optimizer": "grid",
+            "metric": "ann_return_pct",
+            "mode": "max",
+            "budget": 2,
+            "bounds": [
+                {"path": "risk.stop", "kind": "float", "low": -0.035, "high": -0.025},
+                {"path": "risk.trail", "kind": "float", "low": -0.025, "high": -0.02},
+            ],
+        },
+        "grid_values": {
+            "risk.stop": [-0.035, -0.033, -0.03],
+            "risk.trail": [-0.025, -0.023, -0.022],
+        },
+    }
+    plan_path = tmp_path / "fox_boot.yaml"
+    with plan_path.open("w") as handle:
+        yaml.safe_dump(plan, handle, sort_keys=False)
+
+    result = run_grid_once(kernel, plan_path)
+
+    assert len(result["results"]) == 2
