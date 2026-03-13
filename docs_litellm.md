@@ -40,6 +40,13 @@ python -m timon_agents.cli critic-review gen32_cand_59726aa8
 python -m timon_agents.cli open-promotion gen32_cand_59726aa8
 ```
 
+Notes:
+
+- `critic-review` is the qualitative/robustness verdict.
+- `open-promotion` is the final policy decision.
+- If they disagree, that means the final policy still contains a stricter hard gate than the critic uses.
+- The current setup now aligns promotion with the explicit gates: ann, Sharpe, Calmar, drawdown, walk-forward, sensitivity, redundancy, and critic decision.
+
 Run a short AI batch around a strong seed region:
 
 ```bash

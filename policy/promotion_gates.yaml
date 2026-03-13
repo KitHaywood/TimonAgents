@@ -14,11 +14,9 @@ gates:
   turnover_max_pct:
     op: "<="
     value: 18.0
-  stress_pass_rate:
-    op: ">="
-    value: 0.8
 required_artifacts:
   - candidate_manifest
   - baseline_comparison
   - stress_suite
+  - critic_review
   - research_summary

@@ -1,8 +1,6 @@
 {
   "concerns": [
-    "walk_forward_failed",
-    "sensitivity_failed",
-    "too_correlated_with_baseline"
+    "sensitivity_failed"
   ],
   "decision": "hold_for_review",
   "summary": "Candidate has unresolved concerns and should remain in sandbox."

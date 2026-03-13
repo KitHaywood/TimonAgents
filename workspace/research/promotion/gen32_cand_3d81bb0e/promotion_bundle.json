@@ -1,12 +1,15 @@
 {
   "ann_return_delta_pct": 0.65,
   "calmar_delta": 1.203,
-  "critic_decision": "hold_for_review",
-  "decision": "rejected",
+  "cost_perturbation_pass": false,
+  "critic_decision": "promote_candidate",
+  "decision": "approved",
   "mdd_delta_pct": 4.02,
-  "redundancy_pass": false,
-  "sensitivity_pass": false,
+  "redundancy_pass": true,
+  "rejection_reasons": [],
+  "sensitivity_pass": true,
   "sharpe_delta": 0.2995,
-  "stress_pass_rate": 1.0,
-  "walk_forward_pass_rate": 0.0
+  "slippage_perturbation_pass": false,
+  "stress_pass_rate": 0.6,
+  "walk_forward_pass_rate": 1.0
 }

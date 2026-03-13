@@ -4,9 +4,9 @@
   "critic_decision": "hold_for_review",
   "decision": "rejected",
   "mdd_delta_pct": 4.22,
-  "redundancy_pass": false,
+  "redundancy_pass": true,
   "sensitivity_pass": false,
   "sharpe_delta": 0.233,
-  "stress_pass_rate": 1.0,
-  "walk_forward_pass_rate": 0.0
+  "stress_pass_rate": 0.4,
+  "walk_forward_pass_rate": 1.0
 }
