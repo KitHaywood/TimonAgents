@@ -172,7 +172,7 @@ Available commands:
   Repeats the AI loop multiple times around a seed region and writes a batch result file.
 
 - `grid-run-once <plan_file>`
-  Runs one deterministic bootstrap manifest-grid sweep. It respects the plan `budget`, so it evaluates only the first `N` grid combinations from the lattice.
+  Runs one deterministic bootstrap manifest-grid sweep. Evaluates all grid combinations from the lattice. Local CPU only, no budget cap.
 
 - `grid-run-loop <plan_file> [--sleep-seconds N] [--max-cycles N]`
   Repeats the deterministic bootstrap sweep loop. This is mostly for controlled reruns, not true continuous discovery.
@@ -326,11 +326,23 @@ Results are written under:
 - `workspace/research/fox_runner.log`
 - `workspace/agent_lab.db`
 
-### Budget model
+### Cost model
 
-`FOX-CONTINUOUS` uses explicit daily budget accounting.
+The system uses a two-tier cost model:
 
-Current policy:
+**Local CPU work (free, uncapped):**
+
+- `grid-run-once`, `grid-run-loop`, `batch-trial`, `evaluate-candidate`, `critic-review`, `open-promotion`
+- These run backtests, stress suites, and comparisons using local compute only
+- No artificial daily cap — run as many as you want, as quickly as possible
+
+**External LLM calls (budgeted):**
+
+- `fox-run-once`, `fox-run-loop`, `ai-trial-run`, `ai-batch-run`
+- These call an external model (e.g. `openai/gpt-4o-mini`) which costs real money
+- Subject to explicit daily GBP budget accounting
+
+Current LLM budget policy:
 
 ```yaml
 budget:
@@ -348,9 +360,9 @@ Meaning:
 
 - roughly 50 model calls/day max at the current estimate
 - each successful cycle consumes one estimated call cost
-- once the remaining budget is below the next estimated call cost, the worker does not propose a new candidate
+- once the remaining budget is below the next estimated call cost, the worker idles
 
-When LiteLLM returns usage metadata, the runner now records:
+When LiteLLM returns usage metadata, the runner records:
 
 - `prompt_tokens`
 - `completion_tokens`

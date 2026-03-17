@@ -8,7 +8,6 @@ search_plan:
   optimizer: grid
   metric: ann_return_pct
   mode: max
-  budget: 2
   bounds:
     - path: risk.stop
       kind: float

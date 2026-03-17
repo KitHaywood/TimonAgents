@@ -29,8 +29,8 @@ def build_search_plan(raw: dict[str, Any]) -> SearchPlan:
         optimizer=raw["optimizer"],
         metric=raw["metric"],
         mode=raw["mode"],
-        budget=raw["budget"],
         bounds=[ParameterBounds(**bound) for bound in raw.get("bounds", [])],
+        budget=raw.get("budget"),
     )
 
 
@@ -39,11 +39,6 @@ def run_grid_once(kernel: AgentKernel, plan_path: str | Path, logger: logging.Lo
     baseline_id = raw["baseline_id"]
     search_plan = build_search_plan(raw["search_plan"])
     patches = enumerate_grid(search_plan, raw["grid_values"])
-    date_prefix = _utc_date()
-    daily_budget = kernel.policy.constitution["budget"]["max_daily_backtests"]
-    already_run = kernel.state_store.count_journal_events("candidate.created", date_prefix)
-    remaining_daily_budget = max(daily_budget - already_run, 0)
-    candidate_budget = min(search_plan.budget, len(patches), remaining_daily_budget)
 
     results = []
     total_started = time.perf_counter()
@@ -53,19 +48,15 @@ def run_grid_once(kernel: AgentKernel, plan_path: str | Path, logger: logging.Lo
         runner=raw["name"],
         baseline_id=baseline_id,
         total_grid_combinations=len(patches),
-        candidate_budget=candidate_budget,
-        remaining_daily_budget=remaining_daily_budget,
     )
-    for index, patch in enumerate(patches[:candidate_budget], start=1):
-        if already_run >= daily_budget:
-            break
+    for index, patch in enumerate(patches, start=1):
         candidate_started = time.perf_counter()
         log_event(
             logger,
             "grid.candidate.start",
             runner=raw["name"],
             candidate_index=index,
-            candidate_budget=candidate_budget,
+            total_grid_combinations=len(patches),
             patch=patch,
         )
         candidate = kernel.create_candidate(
@@ -118,7 +109,7 @@ def run_grid_once(kernel: AgentKernel, plan_path: str | Path, logger: logging.Lo
             "grid.candidate.complete",
             runner=raw["name"],
             candidate_index=index,
-            candidate_budget=candidate_budget,
+            total_grid_combinations=len(patches),
             candidate_id=candidate.candidate_id,
             step_elapsed_seconds=round(time.perf_counter() - comparison_started, 2),
             candidate_elapsed_seconds=round(time.perf_counter() - candidate_started, 2),
@@ -127,8 +118,6 @@ def run_grid_once(kernel: AgentKernel, plan_path: str | Path, logger: logging.Lo
             calmar_delta=comparison.metrics.get("calmar_delta"),
             diagnostics=comparison.notes,
         )
-        already_run += 1
-
     out_dir = kernel.policy.workspace_root / "research" / "grid_runs"
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -148,7 +137,6 @@ def run_grid_once(kernel: AgentKernel, plan_path: str | Path, logger: logging.Lo
         "results_json": str(json_path),
         "results_csv": str(csv_path) if results else "",
         "results": results,
-        "budget_remaining": max(daily_budget - already_run, 0),
     }
     log_event(
         logger,

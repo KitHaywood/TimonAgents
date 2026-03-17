@@ -28,8 +28,6 @@ promotion_flow:
 budget:
   max_daily_llm_gbp: 3.0
   usd_to_gbp: 0.79
-  max_daily_experiment_cost_usd: 150.0
-  max_daily_backtests: 40
 human_approval:
   required_actions:
     - request_new_data

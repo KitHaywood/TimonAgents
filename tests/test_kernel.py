@@ -104,7 +104,7 @@ def test_candidate_lifecycle(tmp_path: Path):
     assert promotion.decision in {"approved", "rejected"}
 
 
-def test_grid_run_once_respects_plan_budget(tmp_path: Path):
+def test_grid_run_once_evaluates_all_combinations(tmp_path: Path):
     policy = make_policy(tmp_path)
     store = StateStore(tmp_path / "workspace" / "agent_lab.db")
     project = StubProject(tmp_path / "signal_lab")
@@ -118,7 +118,6 @@ def test_grid_run_once_respects_plan_budget(tmp_path: Path):
             "optimizer": "grid",
             "metric": "ann_return_pct",
             "mode": "max",
-            "budget": 2,
             "bounds": [
                 {"path": "risk.stop", "kind": "float", "low": -0.035, "high": -0.025},
                 {"path": "risk.trail", "kind": "float", "low": -0.025, "high": -0.02},
@@ -135,4 +134,4 @@ def test_grid_run_once_respects_plan_budget(tmp_path: Path):
 
     result = run_grid_once(kernel, plan_path)
 
-    assert len(result["results"]) == 2
+    assert len(result["results"]) == 9

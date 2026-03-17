@@ -29,8 +29,8 @@ class SearchPlan:
     optimizer: str
     metric: str
     mode: str
-    budget: int
     bounds: list[ParameterBounds]
+    budget: int | None = None
 
 
 def _set_path(target: dict[str, Any], dotted_path: str, value: Any) -> None:
@@ -51,8 +51,6 @@ def enumerate_grid(plan: SearchPlan, grid_values: dict[str, list[Any]]) -> list[
             bounds_map[key].validate(value)
             _set_path(patch, key, value)
         candidates.append(patch)
-        if len(candidates) >= plan.budget:
-            break
     return candidates
 
 

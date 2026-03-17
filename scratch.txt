@@ -1,0 +1,49 @@
+set -a; source .env.litellm; set +a
+
+python -m timon_agents.cli --log-file workspace/research/fox_runner.log \
+  fox-run-once plans/phase1_fox_continuous.yaml \
+  --provider litellm \
+  --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}"
+
+~~~~~~
+
+
+python -m timon_agents.cli budget-status
+
+~~~~~~
+
+
+set -a; source .env.litellm; set +a
+
+python -m timon_agents.cli --log-file workspace/research/fox_runner.log \
+  fox-run-loop plans/phase1_fox_continuous.yaml \
+  --sleep-seconds 10 --max-cycles 3 \
+  --provider litellm \
+  --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}"
+
+
+~~~~~~
+
+set -a; source .env.litellm; set +a
+
+nohup /home/kit/TimonSignalLab/.venv/bin/python -m timon_agents.cli \
+  --log-file workspace/research/fox_runner.log \
+  fox-run-loop plans/phase1_fox_continuous.yaml \
+  --sleep-seconds 1800 \
+  --provider litellm \
+  --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}" \
+  > workspace/research/fox_runner.stdout 2>&1 &
+
+echo $! > workspace/research/fox_runner.pid
+
+~~~~~~
+
+# Check it's running
+ps -p $(cat workspace/research/fox_runner.pid)
+
+# Tail the structured log
+tail -f workspace/research/fox_runner.log | python -m json.tool
+
+# Check budget burn
+python -m timon_agents.cli budget-status
+
