@@ -27,7 +27,7 @@ def deep_merge(base: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
 
 
 class SignalLabProject:
-    """Thin adapter over the TimonSignalLab repo."""
+    """Thin adapter over the TimonSignalEngine repo."""
 
     def __init__(self, root: str | Path):
         self.root = Path(root).resolve()

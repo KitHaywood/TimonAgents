@@ -5,7 +5,7 @@ These patch files are safe starting points for manual candidate creation.
 Use them from `/home/kit/TimonAgents`:
 
 ```bash
-source /home/kit/TimonSignalLab/.venv/bin/activate
+source /home/kit/TimonSignalEngine/.venv/bin/activate
 python -m timon_agents.cli create-candidate gen32 patches/mom_threshold_tighter.yaml
 ```
 

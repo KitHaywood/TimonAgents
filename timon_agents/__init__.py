@@ -1,4 +1,4 @@
-"""Governed agent harness for TimonSignalLab."""
+"""Governed agent harness for TimonSignalEngine."""
 
 from .kernel import AgentKernel
 from .models import CandidateRecord, DataRFCRecord, EvaluationRecord, PromotionBundle

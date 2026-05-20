@@ -1,6 +1,6 @@
 # TimonAgents
 
-`TimonAgents` is the research sandbox for agent-driven strategy exploration. Agents can write here. They must not write directly into `TimonSignalLab`, which is treated as production and promoted into only by human review.
+`TimonAgents` is the research sandbox for agent-driven strategy exploration. Agents can write here. They must not write directly into `TimonSignalEngine`, which is treated as production and promoted into only by human review.
 
 ## Capability roadmap
 
@@ -44,14 +44,14 @@ Multi-lane research pod.
 
 - planner, tuner, critic, data scout, gatekeeper as coordinated roles
 - deeper strategy understanding and code mutation in the sandbox
-- still human-gated promotion into `TimonSignalLab`
+- still human-gated promotion into `TimonSignalEngine`
 
 Danger increases with each phase. Authority only expands after the lower phase is reliable.
 
 ## Operating model
 
 - `TimonAgents` = sandboxed research, candidate manifests, AI loops, RFCs, promotion bundles
-- `TimonSignalLab` = production execution repo, read-only from the agent point of view
+- `TimonSignalEngine` = production execution repo, read-only from the agent point of view
 - SQLite in `workspace/agent_lab.db` = canonical audit ledger
 - AI operates only through bounded tool calls and policy constraints
 - human review gates any promotion into production
@@ -80,7 +80,7 @@ TimonAgents/
 ## Boundary and safety
 
 - Agents write only inside `workspace/`
-- `TimonSignalLab` is an external dependency and production target
+- `TimonSignalEngine` is an external dependency and production target
 - promotion is artifact-based, not direct mutation
 - candidate changes are constrained to allowed manifest sections:
   - `description`
@@ -103,7 +103,7 @@ Use the existing SignalLab virtualenv:
 
 ```bash
 cd /home/kit/TimonAgents
-source /home/kit/TimonSignalLab/.venv/bin/activate
+source /home/kit/TimonSignalEngine/.venv/bin/activate
 ```
 
 Install the package and LiteLLM SDK:
@@ -149,7 +149,7 @@ Add `--log-file` to any CLI command to write structured JSON logs to disk as wel
 Logging behavior:
 
 - harness logs are JSON lines emitted by `TimonAgents`
-- underlying `TimonSignalLab` stdout/stderr is captured and summarized instead of streamed directly
+- underlying `TimonSignalEngine` stdout/stderr is captured and summarized instead of streamed directly
 - long-running commands emit progress events for each candidate and major step
 - warning floods are condensed into `diagnostics` summaries with counts by ticker
 - AI runs also log token usage and estimated/actual cost when the provider returns usage metadata
@@ -301,13 +301,13 @@ python -m timon_agents.cli --log-file workspace/research/fox_runner.log fox-run-
 Run continuously in the background:
 
 ```bash
-nohup /home/kit/TimonSignalLab/.venv/bin/python -m timon_agents.cli fox-run-loop plans/phase1_fox_continuous.yaml --sleep-seconds 1800 --provider litellm --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}" > workspace/research/fox_runner.log 2>&1 &
+nohup /home/kit/TimonSignalEngine/.venv/bin/python -m timon_agents.cli fox-run-loop plans/phase1_fox_continuous.yaml --sleep-seconds 1800 --provider litellm --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}" > workspace/research/fox_runner.log 2>&1 &
 ```
 
 Recommended background form with structured log file:
 
 ```bash
-nohup /home/kit/TimonSignalLab/.venv/bin/python -m timon_agents.cli --log-file workspace/research/fox_runner.log fox-run-loop plans/phase1_fox_continuous.yaml --sleep-seconds 1800 --provider litellm --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}" > workspace/research/fox_runner.stdout 2>&1 &
+nohup /home/kit/TimonSignalEngine/.venv/bin/python -m timon_agents.cli --log-file workspace/research/fox_runner.log fox-run-loop plans/phase1_fox_continuous.yaml --sleep-seconds 1800 --provider litellm --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}" > workspace/research/fox_runner.stdout 2>&1 &
 ```
 
 This will:
@@ -492,7 +492,7 @@ python -m timon_agents.cli critic-review gen32_cand_3d81bb0e
 python -m timon_agents.cli open-promotion gen32_cand_3d81bb0e
 ```
 
-## Promotion into TimonSignalLab
+## Promotion into TimonSignalEngine
 
 Promotion is manual and human-gated.
 
@@ -500,8 +500,8 @@ Process:
 
 1. Review the candidate bundle in `TimonAgents`
 2. Review the approved patch
-3. Manually apply the approved manifest diff in `TimonSignalLab`
-4. Re-run production validation in `TimonSignalLab`
+3. Manually apply the approved manifest diff in `TimonSignalEngine`
+4. Re-run production validation in `TimonSignalEngine`
 5. Commit and promote by normal human release process
 
 The agent must not directly edit production manifests.
@@ -511,7 +511,7 @@ The agent must not directly edit production manifests.
 - Run tests with:
 
 ```bash
-/home/kit/TimonSignalLab/.venv/bin/python -m pytest -q
+/home/kit/TimonSignalEngine/.venv/bin/python -m pytest -q
 ```
 
 - LiteLLM is used as an SDK, not a proxy

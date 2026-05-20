@@ -6,7 +6,7 @@ Use LiteLLM as an in-process SDK inside `TimonAgents`. Do not use the proxy serv
 
 ```bash
 cd /home/kit/TimonAgents
-source /home/kit/TimonSignalLab/.venv/bin/activate
+source /home/kit/TimonSignalEngine/.venv/bin/activate
 pip install litellm
 cp .env.litellm.example .env.litellm
 ```
@@ -22,14 +22,14 @@ TIMON_AGENT_MODEL=openai/gpt-4o-mini
 
 ```bash
 cd /home/kit/TimonAgents
-source /home/kit/TimonSignalLab/.venv/bin/activate
+source /home/kit/TimonSignalEngine/.venv/bin/activate
 set -a
 source .env.litellm
 set +a
 python -m timon_agents.cli ai-trial-run gen32 patches/risk_tighter_stop.yaml --provider litellm --model "${TIMON_AGENT_MODEL:-openai/gpt-4o-mini}"
 ```
 
-This keeps AI fully inside the `TimonAgents` sandbox. Promotion into `TimonSignalLab` remains human-gated.
+This keeps AI fully inside the `TimonAgents` sandbox. Promotion into `TimonSignalEngine` remains human-gated.
 
 ## Next commands
 

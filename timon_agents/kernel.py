@@ -23,7 +23,7 @@ from .state_store import StateStore
 
 
 class AgentKernel:
-    """Deterministic tool surface for governed TimonSignalLab agent workers."""
+    """Deterministic tool surface for governed TimonSignalEngine agent workers."""
 
     def __init__(
         self,
