@@ -7,7 +7,14 @@ from typing import Any
 import yaml
 
 from timon_agents import taxus_orchestrator
-from timon_agents.taxus_orchestrator import TaxusSessionRequest, TaxusToolCall, run_taxus_tool_session
+from timon_agents.taxus_orchestrator import (
+    StaticTaxusToolGateway,
+    TaxusAgentTurn,
+    TaxusSessionRequest,
+    TaxusToolCall,
+    run_taxus_agent_session,
+    run_taxus_tool_session,
+)
 
 
 @dataclass(frozen=True)
@@ -67,7 +74,7 @@ def test_taxus_tool_session_writes_operational_state_outside_taxus(tmp_path, mon
         def make_namespace(role: str, agent_run_root: Path):
             return FakeNamespace(role=role, agent_run_root=str(agent_run_root), agent_id=role.lower())
 
-        return make_namespace, FakeDispatcher
+        return make_namespace, FakeDispatcher, [{"type": "function", "function": {"name": "get_experiment_manifest"}}]
 
     monkeypatch.setattr(taxus_orchestrator, "_load_taxus_modules", fake_loader)
 
@@ -117,3 +124,89 @@ def test_taxus_tool_session_rejects_unknown_role(tmp_path):
         assert "Unknown Taxus role" in str(exc)
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_taxus_agent_session_runs_static_tool_loop(tmp_path, monkeypatch):
+    repo_root = tmp_path / "TimonResearchLab"
+    taxus_root = repo_root / "Taxus"
+    agent_run_root = tmp_path / "TimonAgents" / "runs"
+
+    def fake_loader(_taxus_root: Path):
+        def make_namespace(role: str, agent_run_root: Path):
+            return FakeNamespace(role=role, agent_run_root=str(agent_run_root), agent_id=role.lower())
+
+        return make_namespace, FakeDispatcher, [{"type": "function", "function": {"name": "get_experiment_manifest"}}]
+
+    monkeypatch.setattr(taxus_orchestrator, "_load_taxus_modules", fake_loader)
+    gateway = StaticTaxusToolGateway(
+        (
+            TaxusAgentTurn(
+                tool_calls=(
+                    TaxusToolCall(name="get_experiment_manifest", arguments={}, call_id="call_1"),
+                )
+            ),
+            TaxusAgentTurn(final_response="Done."),
+        )
+    )
+
+    result = run_taxus_agent_session(
+        TaxusSessionRequest(
+            role="FOX",
+            objective="Inspect existing Taxus sweep behavior.",
+            repo_root=repo_root,
+            taxus_root=taxus_root,
+            agent_run_root=agent_run_root,
+            task_id="fox_test",
+            author="tester",
+        ),
+        gateway=gateway,
+        model="static-taxus",
+        max_turns=3,
+    )
+
+    assert result.ok
+    closeout = yaml.safe_load(Path(result.closeout_path).read_text(encoding="utf-8"))
+    assert closeout["final_response"] == "Done."
+    assert closeout["turns_used"] == 2
+    assert closeout["boundaries"]["merged"] is False
+    tool_lines = Path(result.tool_calls_path).read_text(encoding="utf-8").strip().splitlines()
+    assert len(tool_lines) == 2
+
+
+def test_taxus_agent_session_records_budget_exhaustion(tmp_path, monkeypatch):
+    repo_root = tmp_path / "TimonResearchLab"
+    taxus_root = repo_root / "Taxus"
+    agent_run_root = tmp_path / "TimonAgents" / "runs"
+
+    def fake_loader(_taxus_root: Path):
+        def make_namespace(role: str, agent_run_root: Path):
+            return FakeNamespace(role=role, agent_run_root=str(agent_run_root), agent_id=role.lower())
+
+        return make_namespace, FakeDispatcher, [{"type": "function", "function": {"name": "get_experiment_manifest"}}]
+
+    monkeypatch.setattr(taxus_orchestrator, "_load_taxus_modules", fake_loader)
+    gateway = StaticTaxusToolGateway(
+        (
+            TaxusAgentTurn(
+                tool_calls=(TaxusToolCall(name="get_experiment_manifest", arguments={}, call_id="call_1"),)
+            ),
+        )
+    )
+
+    result = run_taxus_agent_session(
+        TaxusSessionRequest(
+            role="FOX",
+            objective="Inspect existing Taxus sweep behavior.",
+            repo_root=repo_root,
+            taxus_root=taxus_root,
+            agent_run_root=agent_run_root,
+            task_id="fox_test",
+            author="tester",
+        ),
+        gateway=gateway,
+        model="static-taxus",
+        max_turns=1,
+    )
+
+    assert not result.ok
+    assert any("max_turns" in issue for issue in result.issues)

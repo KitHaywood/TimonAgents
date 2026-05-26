@@ -5,7 +5,7 @@ import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import yaml
 
@@ -17,6 +17,95 @@ VALID_TAXUS_ROLES = frozenset({"FOX", "WOLF", "PANTHER", "TIGER"})
 class TaxusToolCall:
     name: str
     arguments: dict[str, Any]
+    call_id: str = ""
+
+
+@dataclass(frozen=True, slots=True)
+class TaxusAgentTurn:
+    final_response: str = ""
+    tool_calls: tuple[TaxusToolCall, ...] = ()
+    raw: dict[str, Any] | None = None
+
+
+class TaxusToolGateway(Protocol):
+    def complete(
+        self,
+        *,
+        model: str,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+        metadata: dict[str, Any] | None = None,
+    ) -> TaxusAgentTurn:
+        ...
+
+
+class StaticTaxusToolGateway:
+    """Deterministic gateway for tests and dry runs."""
+
+    def __init__(self, turns: tuple[TaxusAgentTurn, ...]):
+        self._turns = list(turns)
+
+    def complete(
+        self,
+        *,
+        model: str,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+        metadata: dict[str, Any] | None = None,
+    ) -> TaxusAgentTurn:
+        if self._turns:
+            return self._turns.pop(0)
+        return TaxusAgentTurn(final_response="Session complete.", raw={"provider": "static", "model": model})
+
+
+class LiteLLMTaxusToolGateway:
+    """LiteLLM-backed gateway for TimonAgents-owned Taxus tool sessions."""
+
+    def __init__(self, **default_kwargs: Any):
+        self.default_kwargs = default_kwargs
+
+    def complete(
+        self,
+        *,
+        model: str,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+        metadata: dict[str, Any] | None = None,
+    ) -> TaxusAgentTurn:
+        try:
+            import litellm
+        except ImportError as exc:
+            raise RuntimeError("LiteLLM is not installed; add it before using the Taxus tool gateway") from exc
+
+        response = litellm.completion(
+            model=model,
+            messages=messages,
+            tools=tools,
+            tool_choice="auto",
+            metadata=metadata,
+            **self.default_kwargs,
+        )
+        message = response["choices"][0]["message"]
+        calls: list[TaxusToolCall] = []
+        for raw_call in message.get("tool_calls") or []:
+            function = raw_call.get("function") or {}
+            arguments_raw = function.get("arguments") or "{}"
+            try:
+                arguments = json.loads(arguments_raw)
+            except json.JSONDecodeError:
+                arguments = {}
+            calls.append(
+                TaxusToolCall(
+                    name=str(function.get("name") or ""),
+                    arguments=arguments if isinstance(arguments, dict) else {},
+                    call_id=str(raw_call.get("id") or ""),
+                )
+            )
+        return TaxusAgentTurn(
+            final_response=str(message.get("content") or ""),
+            tool_calls=tuple(c for c in calls if c.name),
+            raw={"provider": "litellm", "model": model, "usage": response.get("usage") or {}},
+        )
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,9 +175,48 @@ def _load_taxus_modules(taxus_root: Path):
         sys.path.insert(0, str(src))
 
     from taxus.agent.experiment_namespace import make_namespace
-    from taxus.agent.tool_facade import ToolCallDispatcher
+    from taxus.agent.tool_facade import TAXUS_AGENT_TOOLS, ToolCallDispatcher
 
-    return make_namespace, ToolCallDispatcher
+    return make_namespace, ToolCallDispatcher, TAXUS_AGENT_TOOLS
+
+
+def _tool_message(call: TaxusToolCall, payload: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "role": "tool",
+        "tool_call_id": call.call_id or call.name,
+        "content": json.dumps(payload, sort_keys=True),
+    }
+
+
+def _assistant_message(turn: TaxusAgentTurn) -> dict[str, Any]:
+    if not turn.tool_calls:
+        return {"role": "assistant", "content": turn.final_response}
+    return {
+        "role": "assistant",
+        "content": turn.final_response or None,
+        "tool_calls": [
+            {
+                "id": call.call_id or call.name,
+                "type": "function",
+                "function": {
+                    "name": call.name,
+                    "arguments": json.dumps(call.arguments, sort_keys=True),
+                },
+            }
+            for call in turn.tool_calls
+        ],
+    }
+
+
+def _system_prompt(role: str) -> str:
+    return (
+        f"You are a {role} Taxus research agent running from TimonAgents. "
+        "Use the supplied Taxus tools only. TimonAgents owns the agent session, "
+        "audit log, prompt loop, and operational scratch state. Taxus owns "
+        "research semantics, validation, execution, persistence, and promotion "
+        "evidence. Read related research before designing or running experiments. "
+        "Do not merge, mutate TimonData, or promote stable artifacts."
+    )
 
 
 def _result_to_dict(result: Any) -> dict[str, Any]:
@@ -112,7 +240,7 @@ def run_taxus_tool_session(request: TaxusSessionRequest) -> TaxusSessionResult:
     taxus_root = request.taxus_root.resolve()
     agent_run_root = request.agent_run_root.resolve()
 
-    make_namespace, dispatcher_cls = _load_taxus_modules(taxus_root)
+    make_namespace, dispatcher_cls, _tools = _load_taxus_modules(taxus_root)
     namespace = make_namespace(role, agent_run_root=agent_run_root)
     run_dir = Path(namespace.scratch_root_rel)
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -208,4 +336,153 @@ def run_taxus_tool_session(request: TaxusSessionRequest) -> TaxusSessionResult:
         closeout_path=str(closeout_path),
         tool_results=tuple(tool_results),
         issues=issues,
+    )
+
+
+def run_taxus_agent_session(
+    request: TaxusSessionRequest,
+    *,
+    gateway: TaxusToolGateway,
+    model: str,
+    max_turns: int = 12,
+    system_prompt: str | None = None,
+) -> TaxusSessionResult:
+    """Run a TimonAgents-owned model/tool loop against the Taxus tool facade."""
+    role = request.role.upper()
+    if role not in VALID_TAXUS_ROLES:
+        raise ValueError(f"Unknown Taxus role {request.role!r}. Valid roles: {sorted(VALID_TAXUS_ROLES)}")
+    if not request.objective.strip():
+        raise ValueError("objective is required")
+
+    repo_root = request.repo_root.resolve()
+    taxus_root = request.taxus_root.resolve()
+    agent_run_root = request.agent_run_root.resolve()
+
+    make_namespace, dispatcher_cls, tools = _load_taxus_modules(taxus_root)
+    namespace = make_namespace(role, agent_run_root=agent_run_root)
+    run_dir = Path(namespace.scratch_root_rel)
+    run_dir.mkdir(parents=True, exist_ok=True)
+
+    task_envelope_path = run_dir / "task_envelope.yaml"
+    tool_calls_path = run_dir / "tool_calls.jsonl"
+    operation_audit_path = run_dir / "operation_audit.jsonl"
+    closeout_path = run_dir / "closeout.yaml"
+
+    envelope = {
+        "contract_version": "timon_agents.taxus_task_envelope.v1",
+        "created_at": _utc_now(),
+        "role": role,
+        "objective": request.objective,
+        "task_id": request.task_id,
+        "author": request.author,
+        "repo_root": str(repo_root),
+        "taxus_root": str(taxus_root),
+        "agent_run_root": str(agent_run_root),
+        "budget": request.budget or {},
+        "namespace": namespace.as_dict(),
+        "model": model,
+        "max_turns": max_turns,
+        "boundaries": {
+            "taxus_owns_research_semantics": True,
+            "timon_agents_owns_operational_state": True,
+            "may_merge": False,
+            "may_mutate_timondata": False,
+        },
+    }
+    _write_yaml(task_envelope_path, envelope)
+    _append_jsonl(operation_audit_path, {"event": "session.started", "at": _utc_now(), "namespace": namespace.as_dict()})
+
+    dispatcher = dispatcher_cls(
+        repo_root=repo_root,
+        scratch_base=agent_run_root,
+        task_id=request.task_id,
+        author=request.author,
+        namespace=namespace,
+    )
+
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": system_prompt or _system_prompt(role)},
+        {"role": "user", "content": request.objective},
+    ]
+
+    tool_results: list[dict[str, Any]] = []
+    final_response = ""
+    issues: list[str] = []
+
+    manifest_result = dispatcher.dispatch(
+        "create_experiment_manifest",
+        {"objective": request.objective, "mode": "scratch_experiment", "budget": request.budget or {}},
+    )
+    manifest_payload = _result_to_dict(manifest_result)
+    tool_results.append(manifest_payload)
+    _append_jsonl(
+        tool_calls_path,
+        {"at": _utc_now(), "name": "create_experiment_manifest", "arguments": {"objective": request.objective}, "result": manifest_payload},
+    )
+
+    turns_used = 0
+    while turns_used < max_turns:
+        turns_used += 1
+        turn = gateway.complete(
+            model=model,
+            messages=messages,
+            tools=tools,
+            metadata={"role": role, "session_id": namespace.session_id, "experiment_id": namespace.experiment_id},
+        )
+        messages.append(_assistant_message(turn))
+        _append_jsonl(operation_audit_path, {"event": "model.turn", "at": _utc_now(), "turn": turns_used, "tool_call_count": len(turn.tool_calls)})
+
+        if not turn.tool_calls:
+            final_response = turn.final_response
+            break
+
+        for call in turn.tool_calls:
+            _append_jsonl(operation_audit_path, {"event": "tool.dispatch", "at": _utc_now(), "name": call.name})
+            result = dispatcher.dispatch(call.name, call.arguments)
+            payload = _result_to_dict(result)
+            tool_results.append(payload)
+            _append_jsonl(tool_calls_path, {"at": _utc_now(), "name": call.name, "arguments": call.arguments, "result": payload})
+            messages.append(_tool_message(call, payload))
+    else:
+        issues.append(f"max_turns ({max_turns}) reached without final response")
+
+    issues.extend(
+        issue.get("message", str(issue))
+        for result in tool_results
+        for issue in result.get("issues", [])
+    )
+    ok = not issues and all(bool(result.get("ok")) for result in tool_results)
+    closeout = {
+        "contract_version": "timon_agents.taxus_session_closeout.v1",
+        "completed_at": _utc_now(),
+        "status": "completed" if ok else "failed",
+        "role": role,
+        "objective": request.objective,
+        "namespace": namespace.as_dict(),
+        "model": model,
+        "turns_used": turns_used,
+        "final_response": final_response,
+        "tool_result_count": len(tool_results),
+        "issues": issues,
+        "boundaries": {
+            "created_github_pr": False,
+            "merged": False,
+            "mutated_timondata": False,
+        },
+    }
+    _write_yaml(closeout_path, closeout)
+    _append_jsonl(operation_audit_path, {"event": "session.closed", "at": _utc_now(), "ok": ok, "issue_count": len(issues)})
+
+    return TaxusSessionResult(
+        ok=ok,
+        role=role,
+        session_id=namespace.session_id,
+        experiment_id=namespace.experiment_id,
+        run_dir=str(run_dir),
+        task_envelope_path=str(task_envelope_path),
+        tool_calls_path=str(tool_calls_path),
+        operation_audit_path=str(operation_audit_path),
+        closeout_path=str(closeout_path),
+        tool_results=tuple(tool_results),
+        issues=tuple(issues),
     )

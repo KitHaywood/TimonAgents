@@ -17,7 +17,15 @@ from .logging_utils import configure_logging
 from .policy import PolicyBundle
 from .providers import LiteLLMGateway, StaticGateway
 from .state_store import StateStore
-from .taxus_orchestrator import TaxusSessionRequest, TaxusToolCall, run_taxus_tool_session
+from .taxus_orchestrator import (
+    LiteLLMTaxusToolGateway,
+    StaticTaxusToolGateway,
+    TaxusAgentTurn,
+    TaxusSessionRequest,
+    TaxusToolCall,
+    run_taxus_agent_session,
+    run_taxus_tool_session,
+)
 
 
 def build_kernel(policy_dir: Path) -> AgentKernel:
@@ -110,6 +118,18 @@ def main() -> None:
         default=None,
         help="Optional YAML/JSON list of {name, arguments} Taxus tool calls to dispatch after manifest creation.",
     )
+
+    taxus_agent = sub.add_parser("taxus-agent-session")
+    taxus_agent.add_argument("--role", choices=["FOX", "WOLF", "PANTHER", "TIGER"], required=True)
+    taxus_agent.add_argument("--objective", required=True)
+    taxus_agent.add_argument("--repo-root", default="/home/kit/TimonResearchLab")
+    taxus_agent.add_argument("--taxus-root", default="/home/kit/TimonResearchLab/Taxus")
+    taxus_agent.add_argument("--agent-run-root", default="/home/kit/TimonAgents/runs")
+    taxus_agent.add_argument("--task-id", default=None)
+    taxus_agent.add_argument("--author", default="timon_agents")
+    taxus_agent.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "openai/gpt-4o-mini"))
+    taxus_agent.add_argument("--provider", choices=["litellm", "static"], default="litellm")
+    taxus_agent.add_argument("--max-turns", type=int, default=12)
 
     args = parser.parse_args()
     logger = configure_logging(args.log_file)
@@ -380,6 +400,28 @@ def main() -> None:
                 author=args.author,
                 tool_calls=tuple(tool_calls),
             )
+        )
+        print(json.dumps(result.as_dict(), indent=2))
+        return
+
+    if args.command == "taxus-agent-session":
+        if args.provider == "static":
+            gateway = StaticTaxusToolGateway((TaxusAgentTurn(final_response="Static Taxus agent session complete."),))
+        else:
+            gateway = LiteLLMTaxusToolGateway(temperature=0.2)
+        result = run_taxus_agent_session(
+            TaxusSessionRequest(
+                role=args.role,
+                objective=args.objective,
+                repo_root=Path(args.repo_root),
+                taxus_root=Path(args.taxus_root),
+                agent_run_root=Path(args.agent_run_root),
+                task_id=args.task_id or f"{args.role.lower()}_taxus_agent_session",
+                author=args.author,
+            ),
+            gateway=gateway,
+            model=args.model,
+            max_turns=args.max_turns,
         )
         print(json.dumps(result.as_dict(), indent=2))
         return
