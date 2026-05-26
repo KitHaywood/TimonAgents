@@ -195,6 +195,12 @@ Available commands:
 - `request-data <payload_file>`
   Opens a structured data RFC for manual review.
 
+- `taxus-tool-session --role FOX|WOLF|PANTHER|TIGER --objective "..." [--taxus-root ...] [--agent-run-root ...]`
+  Starts a Taxus-facing tool session from TimonAgents. TimonAgents writes the
+  task envelope, tool-call transcript, operation audit log, and closeout under
+  `--agent-run-root`; Taxus is called as the research tool provider and writes
+  validated research evidence through its own APIs.
+
 ## Standard workflows
 
 ### 1. Manual patch workflow

@@ -17,6 +17,7 @@ from .logging_utils import configure_logging
 from .policy import PolicyBundle
 from .providers import LiteLLMGateway, StaticGateway
 from .state_store import StateStore
+from .taxus_orchestrator import TaxusSessionRequest, TaxusToolCall, run_taxus_tool_session
 
 
 def build_kernel(policy_dir: Path) -> AgentKernel:
@@ -95,6 +96,20 @@ def main() -> None:
 
     data_rfc = sub.add_parser("request-data")
     data_rfc.add_argument("payload_file")
+
+    taxus_session = sub.add_parser("taxus-tool-session")
+    taxus_session.add_argument("--role", choices=["FOX", "WOLF", "PANTHER", "TIGER"], required=True)
+    taxus_session.add_argument("--objective", required=True)
+    taxus_session.add_argument("--repo-root", default="/home/kit/TimonResearchLab")
+    taxus_session.add_argument("--taxus-root", default="/home/kit/TimonResearchLab/Taxus")
+    taxus_session.add_argument("--agent-run-root", default="/home/kit/TimonAgents/runs")
+    taxus_session.add_argument("--task-id", default=None)
+    taxus_session.add_argument("--author", default="timon_agents")
+    taxus_session.add_argument(
+        "--tool-call-file",
+        default=None,
+        help="Optional YAML/JSON list of {name, arguments} Taxus tool calls to dispatch after manifest creation.",
+    )
 
     args = parser.parse_args()
     logger = configure_logging(args.log_file)
@@ -336,6 +351,37 @@ def main() -> None:
             payload = yaml.safe_load(handle) or {}
         record = kernel.request_new_data(payload)
         print(json.dumps(record.to_dict(), indent=2))
+        return
+
+    if args.command == "taxus-tool-session":
+        tool_calls: list[TaxusToolCall] = []
+        if args.tool_call_file:
+            with open(args.tool_call_file, encoding="utf-8") as handle:
+                raw_calls = yaml.safe_load(handle) or []
+            if not isinstance(raw_calls, list):
+                raise SystemExit("--tool-call-file must contain a list")
+            for idx, raw in enumerate(raw_calls):
+                if not isinstance(raw, dict):
+                    raise SystemExit(f"tool call {idx} must be a mapping")
+                name = str(raw.get("name") or "").strip()
+                arguments = raw.get("arguments") or {}
+                if not name or not isinstance(arguments, dict):
+                    raise SystemExit(f"tool call {idx} requires name and mapping arguments")
+                tool_calls.append(TaxusToolCall(name=name, arguments=arguments))
+
+        result = run_taxus_tool_session(
+            TaxusSessionRequest(
+                role=args.role,
+                objective=args.objective,
+                repo_root=Path(args.repo_root),
+                taxus_root=Path(args.taxus_root),
+                agent_run_root=Path(args.agent_run_root),
+                task_id=args.task_id or f"{args.role.lower()}_taxus_tool_session",
+                author=args.author,
+                tool_calls=tuple(tool_calls),
+            )
+        )
+        print(json.dumps(result.as_dict(), indent=2))
         return
 
 
