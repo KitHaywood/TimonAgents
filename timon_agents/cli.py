@@ -18,7 +18,7 @@ from .policy import PolicyBundle
 from .providers import LiteLLMGateway, StaticGateway
 from .state_store import StateStore
 from .taxus_orchestrator import (
-    LiteLLMTaxusToolGateway,
+    OpenAITaxusToolGateway,
     StaticTaxusToolGateway,
     TaxusAgentTurn,
     TaxusSessionRequest,
@@ -127,8 +127,8 @@ def main() -> None:
     taxus_agent.add_argument("--agent-run-root", default="/home/kit/TimonAgents/runs")
     taxus_agent.add_argument("--task-id", default=None)
     taxus_agent.add_argument("--author", default="timon_agents")
-    taxus_agent.add_argument("--model", default=os.environ.get("TIMON_AGENT_MODEL", "openai/gpt-4o-mini"))
-    taxus_agent.add_argument("--provider", choices=["litellm", "static"], default="litellm")
+    taxus_agent.add_argument("--model", default=os.environ.get("TIMON_TAXUS_AGENT_MODEL", "gpt-4o-mini"))
+    taxus_agent.add_argument("--provider", choices=["openai", "static"], default="openai")
     taxus_agent.add_argument("--max-turns", type=int, default=12)
 
     args = parser.parse_args()
@@ -408,7 +408,7 @@ def main() -> None:
         if args.provider == "static":
             gateway = StaticTaxusToolGateway((TaxusAgentTurn(final_response="Static Taxus agent session complete."),))
         else:
-            gateway = LiteLLMTaxusToolGateway(temperature=0.2)
+            gateway = OpenAITaxusToolGateway(temperature=0.2, max_tokens=1024)
         result = run_taxus_agent_session(
             TaxusSessionRequest(
                 role=args.role,

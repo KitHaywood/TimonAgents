@@ -201,11 +201,17 @@ Available commands:
   `--agent-run-root`; Taxus is called as the research tool provider and writes
   validated research evidence through its own APIs.
 
-- `taxus-agent-session --role FOX|WOLF|PANTHER|TIGER --objective "..." [--provider litellm|static] [--model ...]`
+- `taxus-agent-session --role FOX|WOLF|PANTHER|TIGER --objective "..." [--provider openai|static] [--model ...]`
   Runs the TimonAgents-owned model/tool loop against Taxus tools. Use `--provider
-  static` for smoke tests and `--provider litellm` for a live model-backed
+  static` for smoke tests and `--provider openai` for a live OpenAI API-backed
   session. Operational state stays under `--agent-run-root`; Taxus remains the
-  research harness and tool provider.
+  research harness and tool provider. The OpenAI key is read from `OPEN_AI_API_KEY`
+  or `OPENAI_API_KEY`; the default model is `gpt-4o-mini`.
+
+  First live proof should be bounded: ask FOX or WOLF to call
+  `read_related_research_context`, `list_available_configs`, and
+  `get_experiment_manifest`, and explicitly tell it not to run sweeps or write
+  configs until the provider loop is verified.
 
 ## Standard workflows
 

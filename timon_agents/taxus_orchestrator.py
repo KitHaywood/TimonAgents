@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -58,11 +59,20 @@ class StaticTaxusToolGateway:
         return TaxusAgentTurn(final_response="Session complete.", raw={"provider": "static", "model": model})
 
 
-class LiteLLMTaxusToolGateway:
-    """LiteLLM-backed gateway for TimonAgents-owned Taxus tool sessions."""
+class OpenAITaxusToolGateway:
+    """Direct OpenAI API gateway for TimonAgents-owned Taxus tool sessions."""
 
-    def __init__(self, **default_kwargs: Any):
+    _ENV_KEYS = ("OPEN_AI_API_KEY", "OPENAI_API_KEY")
+
+    def __init__(self, api_key: str | None = None, **default_kwargs: Any):
+        self.api_key = api_key
         self.default_kwargs = default_kwargs
+
+    def _load_api_key(self) -> str:
+        key = self.api_key or next((os.environ.get(k) for k in self._ENV_KEYS if os.environ.get(k)), None)
+        if not key:
+            raise RuntimeError(f"OpenAI API key not found. Set one of: {', '.join(self._ENV_KEYS)}")
+        return key
 
     def complete(
         self,
@@ -73,38 +83,38 @@ class LiteLLMTaxusToolGateway:
         metadata: dict[str, Any] | None = None,
     ) -> TaxusAgentTurn:
         try:
-            import litellm
+            from openai import OpenAI
         except ImportError as exc:
-            raise RuntimeError("LiteLLM is not installed; add it before using the Taxus tool gateway") from exc
+            raise RuntimeError("openai package is not installed; add it before using the Taxus tool gateway") from exc
 
-        response = litellm.completion(
+        client = OpenAI(api_key=self._load_api_key())
+        response = client.chat.completions.create(
             model=model,
             messages=messages,
             tools=tools,
             tool_choice="auto",
-            metadata=metadata,
             **self.default_kwargs,
         )
-        message = response["choices"][0]["message"]
+        message = response.choices[0].message
         calls: list[TaxusToolCall] = []
-        for raw_call in message.get("tool_calls") or []:
-            function = raw_call.get("function") or {}
-            arguments_raw = function.get("arguments") or "{}"
+        for raw_call in message.tool_calls or []:
+            arguments_raw = raw_call.function.arguments or "{}"
             try:
                 arguments = json.loads(arguments_raw)
             except json.JSONDecodeError:
                 arguments = {}
             calls.append(
                 TaxusToolCall(
-                    name=str(function.get("name") or ""),
+                    name=str(raw_call.function.name or ""),
                     arguments=arguments if isinstance(arguments, dict) else {},
-                    call_id=str(raw_call.get("id") or ""),
+                    call_id=str(raw_call.id or ""),
                 )
             )
+        usage = response.usage.model_dump() if getattr(response, "usage", None) is not None else {}
         return TaxusAgentTurn(
-            final_response=str(message.get("content") or ""),
+            final_response=str(message.content or ""),
             tool_calls=tuple(c for c in calls if c.name),
-            raw={"provider": "litellm", "model": model, "usage": response.get("usage") or {}},
+            raw={"provider": "openai", "model": model, "usage": usage, "metadata": metadata or {}},
         )
 
 
