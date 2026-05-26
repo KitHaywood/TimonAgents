@@ -196,10 +196,16 @@ Available commands:
   Opens a structured data RFC for manual review.
 
 - `taxus-tool-session --role FOX|WOLF|PANTHER|TIGER --objective "..." [--taxus-root ...] [--agent-run-root ...]`
-  Starts a Taxus-facing tool session from TimonAgents. TimonAgents writes the
+  Starts a deterministic Taxus-facing tool session from TimonAgents. TimonAgents writes the
   task envelope, tool-call transcript, operation audit log, and closeout under
   `--agent-run-root`; Taxus is called as the research tool provider and writes
   validated research evidence through its own APIs.
+
+- `taxus-agent-session --role FOX|WOLF|PANTHER|TIGER --objective "..." [--provider litellm|static] [--model ...]`
+  Runs the TimonAgents-owned model/tool loop against Taxus tools. Use `--provider
+  static` for smoke tests and `--provider litellm` for a live model-backed
+  session. Operational state stays under `--agent-run-root`; Taxus remains the
+  research harness and tool provider.
 
 ## Standard workflows
 
