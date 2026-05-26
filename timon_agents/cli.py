@@ -17,6 +17,7 @@ from .logging_utils import configure_logging
 from .policy import PolicyBundle
 from .providers import LiteLLMGateway, StaticGateway
 from .state_store import StateStore
+from .session_reader import list_sessions, show_session
 from .taxus_orchestrator import (
     OpenAITaxusToolGateway,
     StaticTaxusToolGateway,
@@ -131,7 +132,35 @@ def main() -> None:
     taxus_agent.add_argument("--provider", choices=["openai", "static"], default="openai")
     taxus_agent.add_argument("--max-turns", type=int, default=12)
 
+    sessions_list = sub.add_parser("taxus-sessions-list")
+    sessions_list.add_argument("--agent-run-root", default="/home/kit/TimonAgents/runs")
+    sessions_list.add_argument("--role", default=None, help="Filter by role (FOX, WOLF, …)")
+    sessions_list.add_argument("--status", default=None, help="Filter by status (completed, budget_exhausted, failed)")
+    sessions_list.add_argument("--limit", type=int, default=20)
+
+    sessions_show = sub.add_parser("taxus-sessions-show")
+    sessions_show.add_argument("session_id")
+    sessions_show.add_argument("--agent-run-root", default="/home/kit/TimonAgents/runs")
+
     args = parser.parse_args()
+
+    if args.command == "taxus-sessions-list":
+        results = list_sessions(
+            Path(args.agent_run_root),
+            role=args.role,
+            status=args.status,
+            limit=args.limit,
+        )
+        print(json.dumps(results, indent=2))
+        return
+
+    if args.command == "taxus-sessions-show":
+        result = show_session(Path(args.agent_run_root), args.session_id)
+        if result is None:
+            raise SystemExit(f"session not found: {args.session_id}")
+        print(json.dumps(result, indent=2, default=str))
+        return
+
     logger = configure_logging(args.log_file)
     kernel = build_kernel(Path(args.policy_dir))
 

@@ -431,14 +431,23 @@ def run_taxus_agent_session(
     )
 
     turns_used = 0
+    budget_exhausted = False
+    provider_error: str | None = None
+
     while turns_used < max_turns:
         turns_used += 1
-        turn = gateway.complete(
-            model=model,
-            messages=messages,
-            tools=tools,
-            metadata={"role": role, "session_id": namespace.session_id, "experiment_id": namespace.experiment_id},
-        )
+        try:
+            turn = gateway.complete(
+                model=model,
+                messages=messages,
+                tools=tools,
+                metadata={"role": role, "session_id": namespace.session_id, "experiment_id": namespace.experiment_id},
+            )
+        except Exception as exc:
+            provider_error = str(exc)
+            _append_jsonl(operation_audit_path, {"event": "provider.error", "at": _utc_now(), "turn": turns_used, "error": str(exc)})
+            break
+
         messages.append(_assistant_message(turn))
         _append_jsonl(operation_audit_path, {"event": "model.turn", "at": _utc_now(), "turn": turns_used, "tool_call_count": len(turn.tool_calls)})
 
@@ -454,18 +463,28 @@ def run_taxus_agent_session(
             _append_jsonl(tool_calls_path, {"at": _utc_now(), "name": call.name, "arguments": call.arguments, "result": payload})
             messages.append(_tool_message(call, payload))
     else:
+        budget_exhausted = True
+
+    # Determine terminal status: completed → budget_exhausted → failed
+    if provider_error is not None:
+        terminal_status = "failed"
+        issues.append(f"provider error on turn {turns_used}: {provider_error}")
+    elif budget_exhausted:
+        terminal_status = "budget_exhausted"
         issues.append(f"max_turns ({max_turns}) reached without final response")
+    else:
+        terminal_status = "completed"
 
     issues.extend(
         issue.get("message", str(issue))
         for result in tool_results
         for issue in result.get("issues", [])
     )
-    ok = not issues and all(bool(result.get("ok")) for result in tool_results)
+    ok = terminal_status == "completed" and not issues and all(bool(result.get("ok")) for result in tool_results)
     closeout = {
         "contract_version": "timon_agents.taxus_session_closeout.v1",
         "completed_at": _utc_now(),
-        "status": "completed" if ok else "failed",
+        "status": terminal_status,
         "role": role,
         "objective": request.objective,
         "namespace": namespace.as_dict(),
@@ -481,7 +500,7 @@ def run_taxus_agent_session(
         },
     }
     _write_yaml(closeout_path, closeout)
-    _append_jsonl(operation_audit_path, {"event": "session.closed", "at": _utc_now(), "ok": ok, "issue_count": len(issues)})
+    _append_jsonl(operation_audit_path, {"event": "session.closed", "at": _utc_now(), "ok": ok, "status": terminal_status, "issue_count": len(issues)})
 
     return TaxusSessionResult(
         ok=ok,
