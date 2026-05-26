@@ -1,0 +1,45 @@
+contract_version: timon_agents.taxus_session_closeout.v1
+completed_at: '2026-05-26T16:24:24.432448+00:00'
+status: completed
+role: WOLF
+objective: WOLF lifecycle proof. Call run_wolf_lifecycle with token='proof_v1' and
+  signal_name='momentum_252_21_raw_v0'. Report the review_packet_path and whether
+  run_wolf_lifecycle returned ok.
+namespace:
+  agent_id: wolf
+  session_id: agent_WOLF_20260526T162418Z_04bc7cc3
+  experiment_id: exp_052bd0d9
+  idempotency_key: eae96c6b-ab85-43f2-8d19-151bd9791f02
+  role: WOLF
+  agent_run_root: /home/kit/TimonAgents/runs
+model: gpt-4o-mini
+turns_used: 2
+final_response: 'The `run_wolf_lifecycle` call returned with the following results:
+
+
+  - **Status**: Not OK (failed)
+
+  - **Review Packet Path**: `/home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.review.json`
+
+
+  ### Issues Encountered:
+
+  1. **Scratch Path Issue**: The scratch path must be under `Taxus/agent_scratch/`.
+
+  2. **Missing Artifacts**: Several declared artifacts (like `scratch_record`, `manifest`,
+  and `review_packet`) do not exist.
+
+
+  The lifecycle did not complete successfully, and the review packet is available
+  at the specified path, but it may not contain valid data due to the encountered
+  issues.'
+tool_result_count: 2
+issues:
+- 'scratch_path must be under Taxus/agent_scratch/: /home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9'
+- declared artifact 'scratch_record' does not exist at /home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/config_run.json
+- declared artifact 'manifest' does not exist at /home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.yaml
+- declared artifact 'review_packet' does not exist at /home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.review.json
+boundaries:
+  created_github_pr: false
+  merged: false
+  mutated_timondata: false

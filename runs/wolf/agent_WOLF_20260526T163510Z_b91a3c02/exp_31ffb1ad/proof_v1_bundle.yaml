@@ -1,0 +1,41 @@
+id: proof_v1_bundle_v0
+description: Experimental WOLF candidate bundle for proof_v1.
+
+signal: momentum_252_21_raw_v0
+
+study:
+  universe_id: us_top50_sample
+  benchmark_id: equal_weight
+  rebalance_freq: biweekly
+
+detector:
+  type: proof_v1_detector_v0
+  id: proof_v1_detector_v0
+  lag_days: 1
+  threshold: 0.5
+  state: degraded
+
+policy:
+  gross:
+    type: state_map
+    good: 0.95
+    degraded: 0.50
+    bad: 0.00
+  shell:
+    type: static
+    top_n: 15
+    min_positions: 15
+    max_positions: 15
+    concentration: 1.5
+    max_position_pct: 0.15
+    min_position_pct: 0.00
+    vol_blend: 0.0
+    score_transform: identity
+  defensive:
+    type: none
+
+kernel:
+  type: simple_regime_masked_equity
+
+metrics:
+  include_regime_occupancy: true

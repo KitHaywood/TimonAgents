@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 import os
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -451,6 +452,7 @@ def main() -> None:
             gateway=gateway,
             model=args.model,
             max_turns=args.max_turns,
+            stdout=sys.stderr,
         )
         print(json.dumps(result.as_dict(), indent=2))
         return

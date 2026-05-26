@@ -1,0 +1,9 @@
+{"at": "2026-05-26T14:55:07.912233+00:00", "event": "session.started", "namespace": {"agent_id": "wolf", "agent_run_root": "/home/kit/TimonAgents/runs", "experiment_id": "exp_e63ad2f7", "idempotency_key": "5fedf996-be40-49df-8513-65ee91436bb7", "role": "WOLF", "session_id": "agent_WOLF_20260526T145507Z_62026b85"}}
+{"at": "2026-05-26T14:55:10.102945+00:00", "event": "model.turn", "tool_call_count": 1, "turn": 1}
+{"at": "2026-05-26T14:55:10.103050+00:00", "event": "tool.dispatch", "name": "read_related_research_context"}
+{"at": "2026-05-26T14:55:12.152523+00:00", "event": "model.turn", "tool_call_count": 3, "turn": 2}
+{"at": "2026-05-26T14:55:12.152633+00:00", "event": "tool.dispatch", "name": "list_available_configs"}
+{"at": "2026-05-26T14:55:12.152924+00:00", "event": "tool.dispatch", "name": "list_available_configs"}
+{"at": "2026-05-26T14:55:12.153069+00:00", "event": "tool.dispatch", "name": "get_experiment_manifest"}
+{"at": "2026-05-26T14:55:17.093382+00:00", "event": "model.turn", "tool_call_count": 0, "turn": 3}
+{"at": "2026-05-26T14:55:17.096687+00:00", "event": "session.closed", "issue_count": 0, "ok": true}

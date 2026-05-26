@@ -1,0 +1,33 @@
+contract_version: timon_agents.taxus_session_closeout.v1
+completed_at: '2026-05-26T15:00:19.694019+00:00'
+status: completed
+role: FOX
+objective: Lifecycle hardening smoke. Call get_experiment_manifest only. Summarise
+  what was returned.
+namespace:
+  agent_id: fox
+  session_id: agent_FOX_20260526T150012Z_2a6e94ab
+  experiment_id: exp_b7c2911e
+  idempotency_key: 32968545-34c1-4eac-9eca-0f047d82cd00
+  role: FOX
+  agent_run_root: /home/kit/TimonAgents/runs
+model: gpt-4o-mini
+turns_used: 2
+final_response: "The `get_experiment_manifest` call returned the following summary:\n\
+  \n- **Agent ID**: fox\n- **Experiment ID**: exp_b7c2911e\n- **Session ID**: agent_FOX_20260526T150012Z_2a6e94ab\n\
+  - **Status**: created\n- **Objective**: Lifecycle hardening smoke. Call get_experiment_manifest\
+  \ only. Summarise what was returned.\n- **Role**: FOX\n- **Created At**: 2026-05-26T15:00:12.036215+00:00\n\
+  - **Allowed Write Roots**: \n  - Taxus/configs/agent_experiments/fox/agent_FOX_20260526T150012Z_2a6e94ab/exp_b7c2911e\n\
+  \  - /home/kit/TimonAgents/runs/fox/agent_FOX_20260526T150012Z_2a6e94ab/exp_b7c2911e\n\
+  - **Manifest Path**: /home/kit/TimonAgents/runs/fox/agent_FOX_20260526T150012Z_2a6e94ab/exp_b7c2911e/experiment_manifest.yaml\n\
+  - **Lineage**:\n  - Git Branch: taxus-orchestrator-facade\n  - Git Commit: 347e67a\n\
+  \  - Taxus Version: unknown\n- **Created Artifacts**: No configs, review packets,\
+  \ run records, source files, or tests have been created yet.\n- **Engine Runs**:\
+  \ None recorded.\n\nOverall, the manifest indicates that the experiment is in its\
+  \ initial created state with no artifacts generated so far."
+tool_result_count: 2
+issues: []
+boundaries:
+  created_github_pr: false
+  merged: false
+  mutated_timondata: false

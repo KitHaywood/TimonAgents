@@ -1,0 +1,32 @@
+contract_version: taxus.agent_experiment_manifest.v1
+agent_id: fox
+role: FOX
+session_id: agent_FOX_20260526T145329Z_ddc37cb9
+experiment_id: exp_7872860f
+idempotency_key: 93c5b942-992b-4848-a3a8-57442bc0f651
+objective: FOX principle proof. Use Taxus tools only. First call read_related_research_context
+  for this objective. Then call list_available_configs for sweep configs. Then call
+  get_experiment_manifest. Do not run a sweep. Finish with a concise summary of what
+  tools succeeded and where the session artifacts were written.
+mode: scratch_experiment
+budget: {}
+allowed_write_roots:
+- Taxus/configs/agent_experiments/fox/agent_FOX_20260526T145329Z_ddc37cb9/exp_7872860f
+- /home/kit/TimonAgents/runs/fox/agent_FOX_20260526T145329Z_ddc37cb9/exp_7872860f
+created_artifacts:
+  configs: []
+  source_files: []
+  tests: []
+  run_records: []
+  review_packets: []
+commands: []
+engine_runs: []
+lineage:
+  git_commit: 347e67a
+  git_branch: taxus-orchestrator-facade
+  taxus_version: unknown
+  data_snapshot_id: null
+  config_hashes: {}
+status: created
+created_at: '2026-05-26T14:53:29.158042+00:00'
+issues: []

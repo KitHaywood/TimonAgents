@@ -1,0 +1,26 @@
+contract_version: timon_agents.taxus_task_envelope.v1
+created_at: '2026-05-26T16:30:29.411745+00:00'
+role: WOLF
+objective: WOLF lifecycle proof. Call run_wolf_lifecycle with token='proof_v1' and
+  signal_name='momentum_252_21_raw_v0'. Report the review_packet_path and whether
+  run_wolf_lifecycle returned ok.
+task_id: wolf_proof_v1
+author: kit
+repo_root: /home/kit/TimonResearchLab
+taxus_root: /home/kit/TimonResearchLab/Taxus
+agent_run_root: /home/kit/TimonAgents/runs
+budget: {}
+namespace:
+  agent_id: wolf
+  session_id: agent_WOLF_20260526T163029Z_0de79521
+  experiment_id: exp_e4c6b128
+  idempotency_key: 99eac7e2-e22f-4b13-8eab-8b4774d12593
+  role: WOLF
+  agent_run_root: /home/kit/TimonAgents/runs
+model: gpt-4o-mini
+max_turns: 8
+boundaries:
+  taxus_owns_research_semantics: true
+  timon_agents_owns_operational_state: true
+  may_merge: false
+  may_mutate_timondata: false

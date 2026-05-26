@@ -1,0 +1,32 @@
+contract_version: taxus.agent_experiment_manifest.v1
+agent_id: fox
+role: FOX
+session_id: agent_FOX_20260526T161407Z_e86f07c4
+experiment_id: exp_9239edd3
+idempotency_key: 66675b74-784a-4c03-aeeb-191baca12e58
+objective: FOX lifecycle proof. Call list_available_configs to find an experimental
+  config. Call write_sweep_variant to create a variant of any production config with
+  a small parameter change. Then call run_fox_lifecycle on the variant path returned.
+  Report the findings_path and whether the lifecycle returned ok.
+mode: scratch_experiment
+budget: {}
+allowed_write_roots:
+- Taxus/configs/agent_experiments/fox/agent_FOX_20260526T161407Z_e86f07c4/exp_9239edd3
+- /home/kit/TimonAgents/runs/fox/agent_FOX_20260526T161407Z_e86f07c4/exp_9239edd3
+created_artifacts:
+  configs: []
+  source_files: []
+  tests: []
+  run_records: []
+  review_packets: []
+commands: []
+engine_runs: []
+lineage:
+  git_commit: c692c32
+  git_branch: taxus-orchestrator-facade
+  taxus_version: unknown
+  data_snapshot_id: null
+  config_hashes: {}
+status: created
+created_at: '2026-05-26T16:14:07.129485+00:00'
+issues: []

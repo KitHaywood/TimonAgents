@@ -1,0 +1,25 @@
+contract_version: timon_agents.taxus_task_envelope.v1
+created_at: '2026-05-26T15:00:12.031753+00:00'
+role: FOX
+objective: Lifecycle hardening smoke. Call get_experiment_manifest only. Summarise
+  what was returned.
+task_id: fox_taxus_agent_session
+author: timon_agents
+repo_root: /home/kit/TimonResearchLab
+taxus_root: /home/kit/TimonResearchLab/Taxus
+agent_run_root: /home/kit/TimonAgents/runs
+budget: {}
+namespace:
+  agent_id: fox
+  session_id: agent_FOX_20260526T150012Z_2a6e94ab
+  experiment_id: exp_b7c2911e
+  idempotency_key: 32968545-34c1-4eac-9eca-0f047d82cd00
+  role: FOX
+  agent_run_root: /home/kit/TimonAgents/runs
+model: gpt-4o-mini
+max_turns: 4
+boundaries:
+  taxus_owns_research_semantics: true
+  timon_agents_owns_operational_state: true
+  may_merge: false
+  may_mutate_timondata: false

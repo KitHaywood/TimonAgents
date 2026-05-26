@@ -1,0 +1,22 @@
+{
+  "allowed_actions": [
+    "inspect_existing_taxus_objects",
+    "run_existing_config",
+    "write_scratch_record",
+    "write_findings_report"
+  ],
+  "close_connection": true,
+  "issues": [],
+  "ok": true,
+  "prompt": "Running a variant sweep with modified concentration parameters.",
+  "repo_root": "/home/kit/TimonResearchLab",
+  "required_outputs": [
+    "scratch_record",
+    "findings_report",
+    "closeout_record"
+  ],
+  "role": "FOX",
+  "scratch_path": "/home/kit/TimonAgents/runs/fox/agent_FOX_20260526T161648Z_1aca194b/exp_bb5def45",
+  "status": "planned",
+  "task_id": "sector_guard_tight_concentration_v1"
+}

@@ -1,0 +1,37 @@
+contract_version: timon_agents.taxus_session_closeout.v1
+completed_at: '2026-05-26T14:55:17.093537+00:00'
+status: completed
+role: WOLF
+objective: WOLF principle proof. Use Taxus tools only. First call read_related_research_context
+  for this objective. Then call list_available_configs for signals and policies. Then
+  call get_experiment_manifest. Do not create Python files, do not write configs,
+  and do not run a sweep. Finish with a concise summary of what tools succeeded and
+  where the session artifacts were written.
+namespace:
+  agent_id: wolf
+  session_id: agent_WOLF_20260526T145507Z_62026b85
+  experiment_id: exp_e63ad2f7
+  idempotency_key: 5fedf996-be40-49df-8513-65ee91436bb7
+  role: WOLF
+  agent_run_root: /home/kit/TimonAgents/runs
+model: gpt-4o-mini
+turns_used: 3
+final_response: "The following tools were successfully executed:\n\n1. **read_related_research_context**:\
+  \ This tool retrieved the context for the objective \"WOLF principle proof\" and\
+  \ provided insights into related sweeps, including their statuses and details.\n\
+  \n2. **list_available_configs (signals)**: This tool listed three available signal\
+  \ configurations:\n   - `Taxus/configs/signals/momentum_252_21_ranked_v0.yaml`\n\
+  \   - `Taxus/configs/signals/momentum_252_21_raw_v0.yaml`\n   - `Taxus/configs/signals/short_term_reversal_5d_ranked_v0.yaml`\n\
+  \n3. **list_available_configs (policies)**: This tool listed three available policy\
+  \ configurations:\n   - `Taxus/configs/policies/continuous_stress_standard_v1.yaml`\n\
+  \   - `Taxus/configs/policies/state_map_standard_v1.yaml`\n   - `Taxus/configs/policies/vector_score_standard_v1.yaml`\n\
+  \n4. **get_experiment_manifest**: This tool retrieved the experiment manifest, confirming\
+  \ that the session was created successfully. The manifest is located at:\n   - `/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T145507Z_62026b85/exp_e63ad2f7/experiment_manifest.yaml`\n\
+  \nIn summary, all requested tools executed successfully, and the session artifacts\
+  \ were written to the specified paths in the agent's run directory."
+tool_result_count: 5
+issues: []
+boundaries:
+  created_github_pr: false
+  merged: false
+  mutated_timondata: false

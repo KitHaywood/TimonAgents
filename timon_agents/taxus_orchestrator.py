@@ -4,7 +4,7 @@ import json
 import os
 import sys
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -165,6 +165,13 @@ def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
 
+class _JsonEncoder(json.JSONEncoder):
+    def default(self, obj: Any) -> Any:
+        if isinstance(obj, (date, datetime)):
+            return obj.isoformat()
+        return super().default(obj)
+
+
 def _write_yaml(path: Path, data: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
@@ -176,7 +183,7 @@ def _write_yaml(path: Path, data: dict[str, Any]) -> None:
 def _append_jsonl(path: Path, row: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(row, sort_keys=True) + "\n")
+        handle.write(json.dumps(row, sort_keys=True, cls=_JsonEncoder) + "\n")
 
 
 def _load_taxus_modules(taxus_root: Path):
@@ -190,11 +197,15 @@ def _load_taxus_modules(taxus_root: Path):
     return make_namespace, ToolCallDispatcher, TAXUS_AGENT_TOOLS
 
 
+def _dumps(obj: Any) -> str:
+    return json.dumps(obj, sort_keys=True, cls=_JsonEncoder)
+
+
 def _tool_message(call: TaxusToolCall, payload: dict[str, Any]) -> dict[str, Any]:
     return {
         "role": "tool",
         "tool_call_id": call.call_id or call.name,
-        "content": json.dumps(payload, sort_keys=True),
+        "content": _dumps(payload),
     }
 
 
@@ -210,7 +221,7 @@ def _assistant_message(turn: TaxusAgentTurn) -> dict[str, Any]:
                 "type": "function",
                 "function": {
                     "name": call.name,
-                    "arguments": json.dumps(call.arguments, sort_keys=True),
+                    "arguments": _dumps(call.arguments),
                 },
             }
             for call in turn.tool_calls
@@ -225,7 +236,15 @@ def _system_prompt(role: str) -> str:
         "audit log, prompt loop, and operational scratch state. Taxus owns "
         "research semantics, validation, execution, persistence, and promotion "
         "evidence. Read related research before designing or running experiments. "
-        "Do not merge, mutate TimonData, or promote stable artifacts."
+        "Do not merge, mutate TimonData, or promote stable artifacts.\n\n"
+        "Tool usage rules:\n"
+        "- list_available_configs: config_type must be one of 'sweeps', 'bundles', "
+        "'signals', 'policies', or 'all'. Never pass 'experimental_only' — use "
+        "experimental_only=true as a separate boolean flag instead.\n"
+        "- write_sweep_variant: base_config_path can be any config path returned "
+        "by list_available_configs, including production configs.\n"
+        "- run_fox_lifecycle: pass the output_path returned by write_sweep_variant "
+        "as the config_path argument."
     )
 
 
@@ -356,8 +375,16 @@ def run_taxus_agent_session(
     model: str,
     max_turns: int = 12,
     system_prompt: str | None = None,
+    stdout: Any = None,
 ) -> TaxusSessionResult:
     """Run a TimonAgents-owned model/tool loop against the Taxus tool facade."""
+    import sys as _sys
+    out = stdout or _sys.stderr
+
+    def _log(msg: str) -> None:
+        out.write(msg + "\n")
+        out.flush()
+
     role = request.role.upper()
     if role not in VALID_TAXUS_ROLES:
         raise ValueError(f"Unknown Taxus role {request.role!r}. Valid roles: {sorted(VALID_TAXUS_ROLES)}")
@@ -372,6 +399,10 @@ def run_taxus_agent_session(
     namespace = make_namespace(role, agent_run_root=agent_run_root)
     run_dir = Path(namespace.scratch_root_rel)
     run_dir.mkdir(parents=True, exist_ok=True)
+
+    _log(f"[taxus-agent] role={role} model={model} max_turns={max_turns}")
+    _log(f"[taxus-agent] session={namespace.session_id}  exp={namespace.experiment_id}")
+    _log(f"[taxus-agent] run_dir={run_dir}")
 
     task_envelope_path = run_dir / "task_envelope.yaml"
     tool_calls_path = run_dir / "tool_calls.jsonl"
@@ -419,6 +450,7 @@ def run_taxus_agent_session(
     final_response = ""
     issues: list[str] = []
 
+    _log("[taxus-agent] dispatching create_experiment_manifest ...")
     manifest_result = dispatcher.dispatch(
         "create_experiment_manifest",
         {"objective": request.objective, "mode": "scratch_experiment", "budget": request.budget or {}},
@@ -429,6 +461,8 @@ def run_taxus_agent_session(
         tool_calls_path,
         {"at": _utc_now(), "name": "create_experiment_manifest", "arguments": {"objective": request.objective}, "result": manifest_payload},
     )
+    manifest_ok = "ok" if manifest_payload.get("ok") else "FAIL"
+    _log(f"[taxus-agent] create_experiment_manifest -> {manifest_ok}")
 
     turns_used = 0
     budget_exhausted = False
@@ -436,6 +470,7 @@ def run_taxus_agent_session(
 
     while turns_used < max_turns:
         turns_used += 1
+        _log(f"[taxus-agent] turn {turns_used}/{max_turns}: calling {model} ...")
         try:
             turn = gateway.complete(
                 model=model,
@@ -445,23 +480,30 @@ def run_taxus_agent_session(
             )
         except Exception as exc:
             provider_error = str(exc)
+            _log(f"[taxus-agent] provider error: {exc}")
             _append_jsonl(operation_audit_path, {"event": "provider.error", "at": _utc_now(), "turn": turns_used, "error": str(exc)})
             break
 
-        messages.append(_assistant_message(turn))
         _append_jsonl(operation_audit_path, {"event": "model.turn", "at": _utc_now(), "turn": turns_used, "tool_call_count": len(turn.tool_calls)})
 
         if not turn.tool_calls:
             final_response = turn.final_response
+            _log(f"[taxus-agent] turn {turns_used}: model finished (no tool calls)")
+            messages.append(_assistant_message(turn))
             break
 
+        _log(f"[taxus-agent] turn {turns_used}: {len(turn.tool_calls)} tool call(s)")
+        messages.append(_assistant_message(turn))
         for call in turn.tool_calls:
+            _log(f"[taxus-agent]   -> {call.name}")
             _append_jsonl(operation_audit_path, {"event": "tool.dispatch", "at": _utc_now(), "name": call.name})
             result = dispatcher.dispatch(call.name, call.arguments)
             payload = _result_to_dict(result)
             tool_results.append(payload)
             _append_jsonl(tool_calls_path, {"at": _utc_now(), "name": call.name, "arguments": call.arguments, "result": payload})
             messages.append(_tool_message(call, payload))
+            ok_label = "ok" if payload.get("ok") else "FAIL"
+            _log(f"[taxus-agent]   <- {call.name} [{ok_label}]")
     else:
         budget_exhausted = True
 
@@ -474,6 +516,8 @@ def run_taxus_agent_session(
         issues.append(f"max_turns ({max_turns}) reached without final response")
     else:
         terminal_status = "completed"
+
+    _log(f"[taxus-agent] status={terminal_status}  turns={turns_used}  tool_results={len(tool_results)}")
 
     issues.extend(
         issue.get("message", str(issue))

@@ -1,0 +1,5 @@
+{"at": "2026-05-26T16:13:49.618111+00:00", "event": "session.started", "namespace": {"agent_id": "fox", "agent_run_root": "/home/kit/TimonAgents/runs", "experiment_id": "exp_35f5a9ac", "idempotency_key": "e2bdfe05-34be-4647-b4b8-d8d4507968fe", "role": "FOX", "session_id": "agent_FOX_20260526T161349Z_ab8e85b7"}}
+{"at": "2026-05-26T16:13:51.390105+00:00", "event": "model.turn", "tool_call_count": 1, "turn": 1}
+{"at": "2026-05-26T16:13:51.390220+00:00", "event": "tool.dispatch", "name": "list_available_configs"}
+{"at": "2026-05-26T16:13:53.436988+00:00", "event": "model.turn", "tool_call_count": 1, "turn": 2}
+{"at": "2026-05-26T16:13:53.437102+00:00", "event": "tool.dispatch", "name": "read_config_yaml"}

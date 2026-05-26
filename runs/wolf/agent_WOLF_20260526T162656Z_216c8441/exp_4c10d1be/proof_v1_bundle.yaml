@@ -1,0 +1,6 @@
+id: proof_v1_bundle_v0
+description: Experimental WOLF candidate bundle for proof_v1.
+detector:
+  type: proof_v1_detector_v0
+signal: momentum_252_21_raw_v0
+status: experimental

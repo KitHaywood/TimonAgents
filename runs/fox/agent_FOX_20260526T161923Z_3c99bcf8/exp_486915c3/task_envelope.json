@@ -1,0 +1,22 @@
+{
+  "allowed_actions": [
+    "inspect_existing_taxus_objects",
+    "run_existing_config",
+    "write_scratch_record",
+    "write_findings_report"
+  ],
+  "close_connection": true,
+  "issues": [],
+  "ok": true,
+  "prompt": "Run a variant of the turbulence sensitive baseline sweep with adjusted concentration parameters.",
+  "repo_root": "/home/kit/TimonResearchLab",
+  "required_outputs": [
+    "scratch_record",
+    "findings_report",
+    "closeout_record"
+  ],
+  "role": "FOX",
+  "scratch_path": "/home/kit/TimonAgents/runs/fox/agent_FOX_20260526T161923Z_3c99bcf8/exp_486915c3",
+  "status": "planned",
+  "task_id": "turbulence_sensitive_baseline_v1"
+}

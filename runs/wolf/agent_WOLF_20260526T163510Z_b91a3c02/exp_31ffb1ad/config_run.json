@@ -1,0 +1,21 @@
+{
+  "command_count": 1,
+  "config_path": "Taxus/configs/regimes/sweeps/experimental/proof_v1_sweep.yaml",
+  "issues": [],
+  "ok": true,
+  "output_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163510Z_b91a3c02/exp_31ffb1ad/config_run.json",
+  "passing_count": 1,
+  "ran_count": 1,
+  "records": [
+    {
+      "command": "taxus run sweep Taxus/configs/regimes/sweeps/experimental/proof_v1_sweep.yaml",
+      "issues": [],
+      "returncode": 0,
+      "skipped": false,
+      "stderr": "Taxus sweep: proof_v1_bundle_v0  2 variants  workers=1\n[  1/2] run_0000 | threshold=0.25 | calmar=0.000 sharpe=0.000 | 0.0s\n[  2/2] run_0001 | threshold=0.5 | calmar=0.000 sharpe=0.000 | 0.0s\n",
+      "stdout": "sweep      proof_v1_sweep_v0\nbatch_dir  /home/kit/TimonResearchLab/Taxus/output/batches/proof_v1_bundle_v0__batch__20260526_163513\nn_runs     2\n\nvariant_index  variant_hash  label     calmar  sharpe  ann_return  mdd  alpha_ann_return  avg_gross_exposure  non_good_day_share  regime_never_left_good\n-------------  ------------  --------  ------  ------  ----------  ---  ----------------  ------------------  ------------------  ----------------------\n0              6b582c11      run_0000  0       0       0           0    0                 0.5                 1                   no                    \n1              2ecea48f      run_0001  0       0       0           0    0                 0.5                 1                   no                    \n"
+    }
+  ],
+  "repo_root": "/home/kit/TimonResearchLab",
+  "scratch_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163510Z_b91a3c02/exp_31ffb1ad"
+}

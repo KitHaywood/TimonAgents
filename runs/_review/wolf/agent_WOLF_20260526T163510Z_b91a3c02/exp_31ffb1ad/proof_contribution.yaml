@@ -1,0 +1,17 @@
+contract_version: taxus.agent_contribution_manifest.v1
+contribution_id: proof_contribution
+actor: WOLF
+summary: Proof of concept for momentum signal using WOLF lifecycle.
+promotion_intent: followup
+review_required: true
+files:
+  added:
+  - Taxus/src/taxus/regimes/detectors/experimental/proof_v1_detector.py
+  - Taxus/configs/regimes/bundles/experimental/proof_v1_bundle.yaml
+  - Taxus/configs/regimes/sweeps/experimental/proof_v1_sweep.yaml
+  - Taxus/tests/agent/test_proof_v1_detector.py
+  modified: []
+  deleted: []
+tests:
+- PYTHONPATH=Taxus/src pytest Taxus/tests/agent/test_proof_v1_detector.py -q
+- PYTHONPATH=Taxus/src pytest Taxus/tests/agent -q

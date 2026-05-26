@@ -1,0 +1,5 @@
+{"at": "2026-05-26T16:26:56.826753+00:00", "event": "session.started", "namespace": {"agent_id": "wolf", "agent_run_root": "/home/kit/TimonAgents/runs", "experiment_id": "exp_4c10d1be", "idempotency_key": "3e951391-858d-4b5a-9e88-696851aee41f", "role": "WOLF", "session_id": "agent_WOLF_20260526T162656Z_216c8441"}}
+{"at": "2026-05-26T16:26:59.194408+00:00", "event": "model.turn", "tool_call_count": 1, "turn": 1}
+{"at": "2026-05-26T16:26:59.194537+00:00", "event": "tool.dispatch", "name": "run_wolf_lifecycle"}
+{"at": "2026-05-26T16:27:02.150021+00:00", "event": "model.turn", "tool_call_count": 0, "turn": 2}
+{"at": "2026-05-26T16:27:02.151419+00:00", "event": "session.closed", "issue_count": 6, "ok": false, "status": "completed"}

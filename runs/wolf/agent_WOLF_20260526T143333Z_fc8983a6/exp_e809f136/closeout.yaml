@@ -1,0 +1,42 @@
+contract_version: timon_agents.taxus_session_closeout.v1
+completed_at: '2026-05-26T14:33:45.178606+00:00'
+status: failed
+role: WOLF
+objective: "WOLF principle proof. Use Taxus tools only. First call read_related_research_context\
+  \ for this objective. Then call list_available_configs\n  for signals and policies.\
+  \ Then call get_experiment_manifest. Do not create Python files, do not write configs,\
+  \ and do not run a sweep. Finish with a\n  concise summary of what tools succeeded\
+  \ and where the session artifacts were written."
+namespace:
+  agent_id: wolf
+  session_id: agent_WOLF_20260526T143333Z_fc8983a6
+  experiment_id: exp_e809f136
+  idempotency_key: df506203-e547-4d66-bd2b-ee62f040166f
+  role: WOLF
+  agent_run_root: /home/kit/TimonAgents/runs
+model: gpt-4o-mini
+turns_used: 3
+final_response: "The following tools were executed during the session:\n\n1. **read_related_research_context**:\
+  \ This tool successfully retrieved the context for the objective \"WOLF principle\
+  \ proof,\" providing insights into related sweeps and their statuses.\n\n2. **list_available_configs\
+  \ (signals)**: This tool successfully listed available signal configurations, returning\
+  \ three paths:\n   - `Taxus/configs/signals/momentum_252_21_ranked_v0.yaml`\n  \
+  \ - `Taxus/configs/signals/momentum_252_21_raw_v0.yaml`\n   - `Taxus/configs/signals/short_term_reversal_5d_ranked_v0.yaml`\n\
+  \n3. **list_available_configs (policies)**: This tool successfully listed available\
+  \ policy configurations, returning three paths:\n   - `Taxus/configs/policies/continuous_stress_standard_v1.yaml`\n\
+  \   - `Taxus/configs/policies/state_map_standard_v1.yaml`\n   - `Taxus/configs/policies/vector_score_standard_v1.yaml`\n\
+  \n4. **get_experiment_manifest**: This tool encountered an error due to a path issue,\
+  \ indicating that the experiment manifest could not be retrieved.\n\n### Summary\
+  \ of Artifacts\n- The session artifacts for the successful tools were written to\
+  \ the current session's namespace, specifically under the agent ID `wolf` and the\
+  \ experiment ID `exp_e809f136`.\n- The experiment manifest could not be retrieved\
+  \ due to a path-related issue."
+tool_result_count: 5
+issues:
+- 'unexpected error in get_experiment_manifest: ''/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T143333Z_fc8983a6/exp_e809f136/experiment_manifest.yaml''
+  is not in the subpath of ''/home/kit/TimonResearchLab'' OR one path is relative
+  and the other is absolute.'
+boundaries:
+  created_github_pr: false
+  merged: false
+  mutated_timondata: false

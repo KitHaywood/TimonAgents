@@ -1,0 +1,33 @@
+{
+  "command_count": 1,
+  "config_path": "Taxus/configs/regimes/sweeps/experimental/proof_v1_sweep.yaml",
+  "issues": [
+    {
+      "contract": "agent_scratch_runner.v1",
+      "field": "commands",
+      "message": "command failed with returncode 1"
+    }
+  ],
+  "ok": false,
+  "output_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162656Z_216c8441/exp_4c10d1be/config_run.json",
+  "passing_count": 0,
+  "ran_count": 1,
+  "records": [
+    {
+      "command": "taxus run sweep Taxus/configs/regimes/sweeps/experimental/proof_v1_sweep.yaml",
+      "issues": [
+        {
+          "contract": "agent_scratch_runner.v1",
+          "field": "commands",
+          "message": "command failed with returncode 1"
+        }
+      ],
+      "returncode": 1,
+      "skipped": false,
+      "stderr": "Taxus sweep: proof_v1_bundle_v0  2 variants  workers=1\nTraceback (most recent call last):\n  File \"/home/kit/TimonSignalEngine/.venv/bin/taxus\", line 8, in <module>\n    sys.exit(main())\n  File \"/home/kit/TimonResearchLab/Taxus/src/taxus/cli.py\", line 34, in main\n    return cli_legacy.main(effective_argv)\n  File \"/home/kit/TimonResearchLab/Taxus/src/taxus/cli_legacy.py\", line 1018, in main\n    return _cmd_run(args, paths)\n  File \"/home/kit/TimonResearchLab/Taxus/src/taxus/cli_legacy.py\", line 426, in _cmd_run\n    batch = run_regime_batch_grid(\n  File \"/home/kit/TimonResearchLab/Taxus/src/taxus/batch.py\", line 525, in run_regime_batch_grid\n    variant_index, ovr, result, elapsed = _submit(idx, overrides)\n  File \"/home/kit/TimonResearchLab/Taxus/src/taxus/batch.py\", line 512, in _submit\n    return _run_one_variant(\n  File \"/home/kit/TimonResearchLab/Taxus/src/taxus/batch.py\", line 398, in _run_one_variant\n    result = run_regime_bundle(bundle_config=variant_cfg, output_root=batch_dir, **shared_kwargs)\n  File \"/home/kit/TimonResearchLab/Taxus/src/taxus/regime_runner.py\", line 136, in run_regime_bundle\n    bundle = bundle_from_dict(bundle_config) if isinstance(bundle_config, dict) \\\n  File \"/home/kit/TimonResearchLab/Taxus/src/taxus/regimes/config.py\", line 391, in bundle_from_dict\n    validate_bundle_config(config)\n  File \"/home/kit/TimonResearchLab/Taxus/src/taxus/regimes/config.py\", line 229, in validate_bundle_config\n    raise ValueError(\nValueError: Bundle config is missing 'policy' section (or 'policy_ref' to an external file).\n",
+      "stdout": ""
+    }
+  ],
+  "repo_root": "/home/kit/TimonResearchLab",
+  "scratch_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162656Z_216c8441/exp_4c10d1be"
+}

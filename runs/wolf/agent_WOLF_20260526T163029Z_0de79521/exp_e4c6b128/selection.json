@@ -1,0 +1,25 @@
+{
+  "issues": [
+    {
+      "contract": "agent_run_record_ranker.v1",
+      "field": "selection",
+      "message": "best run record is not ok: /home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163029Z_0de79521/exp_e4c6b128/config_run.json"
+    }
+  ],
+  "ok": false,
+  "ranked_records": [
+    {
+      "command_count": 1,
+      "issue_count": 1,
+      "ok": false,
+      "passing_count": 0,
+      "path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163029Z_0de79521/exp_e4c6b128/config_run.json",
+      "ran_count": 1,
+      "score": -410,
+      "skipped_count": 0,
+      "stdout_bytes": 0
+    }
+  ],
+  "selected_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163029Z_0de79521/exp_e4c6b128/config_run.json",
+  "selected_score": -410
+}

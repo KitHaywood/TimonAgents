@@ -1,0 +1,31 @@
+contract_version: taxus.agent_experiment_manifest.v1
+agent_id: wolf
+role: WOLF
+session_id: agent_WOLF_20260526T163234Z_16f7a465
+experiment_id: exp_47839029
+idempotency_key: 12394f42-d674-49ce-8085-7fe62464fc65
+objective: WOLF lifecycle proof. Call run_wolf_lifecycle with token='proof_v1' and
+  signal_name='momentum_252_21_raw_v0'. Report the review_packet_path and whether
+  run_wolf_lifecycle returned ok.
+mode: scratch_experiment
+budget: {}
+allowed_write_roots:
+- Taxus/configs/agent_experiments/wolf/agent_WOLF_20260526T163234Z_16f7a465/exp_47839029
+- /home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163234Z_16f7a465/exp_47839029
+created_artifacts:
+  configs: []
+  source_files: []
+  tests: []
+  run_records: []
+  review_packets: []
+commands: []
+engine_runs: []
+lineage:
+  git_commit: c692c32
+  git_branch: taxus-orchestrator-facade
+  taxus_version: unknown
+  data_snapshot_id: null
+  config_hashes: {}
+status: created
+created_at: '2026-05-26T16:32:34.187284+00:00'
+issues: []

@@ -1,0 +1,12 @@
+id: proof_v1_sweep_v0
+description: Experimental WOLF candidate sweep for proof_v1.
+base_bundle: ../../bundles/experimental/proof_v1_bundle.yaml
+start: "2020-01-01"
+end: "2020-03-31"
+symbols: [AAPL, MSFT, NVDA]
+signal: momentum_252_21_raw_v0
+data_snapshot_id: snp50_local_csv_v1
+full_output: false
+n_workers: 1
+param_grid:
+  detector.threshold: [0.25, 0.50]

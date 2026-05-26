@@ -1,0 +1,38 @@
+contract_version: timon_agents.taxus_session_closeout.v1
+completed_at: '2026-05-26T16:27:02.150210+00:00'
+status: completed
+role: WOLF
+objective: WOLF lifecycle proof. Call run_wolf_lifecycle with token='proof_v1' and
+  signal_name='momentum_252_21_raw_v0'. Report the review_packet_path and whether
+  run_wolf_lifecycle returned ok.
+namespace:
+  agent_id: wolf
+  session_id: agent_WOLF_20260526T162656Z_216c8441
+  experiment_id: exp_4c10d1be
+  idempotency_key: 3e951391-858d-4b5a-9e88-696851aee41f
+  role: WOLF
+  agent_run_root: /home/kit/TimonAgents/runs
+model: gpt-4o-mini
+turns_used: 2
+final_response: 'The `run_wolf_lifecycle` call returned with the following results:
+
+
+  - **Status**: Not OK (indicated by `"ok": false`)
+
+  - **Review Packet Path**: `/home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162656Z_216c8441/exp_4c10d1be/proof_contribution.review.json`
+
+
+  There were several issues encountered during the execution, including missing artifacts
+  and a command failure.'
+tool_result_count: 2
+issues:
+- command failed with returncode 1
+- 'best run record is not ok: /home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162656Z_216c8441/exp_4c10d1be/config_run.json'
+- selection packet is not ok
+- selected run record is not ok
+- declared artifact 'manifest' does not exist at /home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162656Z_216c8441/exp_4c10d1be/proof_contribution.yaml
+- declared artifact 'review_packet' does not exist at /home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162656Z_216c8441/exp_4c10d1be/proof_contribution.review.json
+boundaries:
+  created_github_pr: false
+  merged: false
+  mutated_timondata: false

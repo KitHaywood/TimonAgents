@@ -1,0 +1,33 @@
+contract_version: taxus.agent_experiment_manifest.v1
+agent_id: wolf
+role: WOLF
+session_id: agent_WOLF_20260526T143333Z_fc8983a6
+experiment_id: exp_e809f136
+idempotency_key: df506203-e547-4d66-bd2b-ee62f040166f
+objective: "WOLF principle proof. Use Taxus tools only. First call read_related_research_context\
+  \ for this objective. Then call list_available_configs\n  for signals and policies.\
+  \ Then call get_experiment_manifest. Do not create Python files, do not write configs,\
+  \ and do not run a sweep. Finish with a\n  concise summary of what tools succeeded\
+  \ and where the session artifacts were written."
+mode: scratch_experiment
+budget: {}
+allowed_write_roots:
+- Taxus/configs/agent_experiments/wolf/agent_WOLF_20260526T143333Z_fc8983a6/exp_e809f136
+- /home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T143333Z_fc8983a6/exp_e809f136
+created_artifacts:
+  configs: []
+  source_files: []
+  tests: []
+  run_records: []
+  review_packets: []
+commands: []
+engine_runs: []
+lineage:
+  git_commit: 347e67a
+  git_branch: taxus-orchestrator-facade
+  taxus_version: unknown
+  data_snapshot_id: null
+  config_hashes: {}
+status: created
+created_at: '2026-05-26T14:33:33.914449+00:00'
+issues: []

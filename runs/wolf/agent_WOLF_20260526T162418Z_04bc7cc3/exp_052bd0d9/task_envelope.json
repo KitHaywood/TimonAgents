@@ -1,0 +1,26 @@
+{
+  "allowed_actions": [
+    "render_candidate_recipe",
+    "materialize_experimental_candidate",
+    "run_generated_candidate",
+    "write_manifest",
+    "write_review_packet",
+    "write_scratch_record"
+  ],
+  "close_connection": true,
+  "issues": [],
+  "ok": true,
+  "prompt": "Run a proof of concept for the momentum signal.",
+  "repo_root": "/home/kit/TimonResearchLab",
+  "required_outputs": [
+    "candidate_files",
+    "scratch_record",
+    "manifest",
+    "review_packet",
+    "closeout_record"
+  ],
+  "role": "WOLF",
+  "scratch_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9",
+  "status": "planned",
+  "task_id": "proof_v1"
+}

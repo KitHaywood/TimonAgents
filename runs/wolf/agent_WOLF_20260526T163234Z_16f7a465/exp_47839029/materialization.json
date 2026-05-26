@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "copied": true,
+      "role": "detector",
+      "source_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163234Z_16f7a465/exp_47839029/proof_v1_detector.py",
+      "target_path": "Taxus/src/taxus/regimes/detectors/experimental/proof_v1_detector.py"
+    },
+    {
+      "copied": true,
+      "role": "bundle",
+      "source_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163234Z_16f7a465/exp_47839029/proof_v1_bundle.yaml",
+      "target_path": "Taxus/configs/regimes/bundles/experimental/proof_v1_bundle.yaml"
+    },
+    {
+      "copied": true,
+      "role": "sweep",
+      "source_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163234Z_16f7a465/exp_47839029/proof_v1_sweep.yaml",
+      "target_path": "Taxus/configs/regimes/sweeps/experimental/proof_v1_sweep.yaml"
+    },
+    {
+      "copied": true,
+      "role": "test",
+      "source_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163234Z_16f7a465/exp_47839029/test_proof_v1_detector.py",
+      "target_path": "Taxus/tests/agent/test_proof_v1_detector.py"
+    }
+  ],
+  "issues": [],
+  "materialized_count": 4,
+  "ok": true,
+  "recipe_file_count": 4,
+  "repo_root": "/home/kit/TimonResearchLab",
+  "scratch_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T163234Z_16f7a465/exp_47839029",
+  "signal_name": "momentum_252_21_raw_v0",
+  "token": "proof_v1"
+}

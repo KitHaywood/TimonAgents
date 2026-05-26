@@ -1,0 +1,88 @@
+{
+  "adapter_name": "static",
+  "artifact_checks": [
+    {
+      "artifact_name": "candidate_files",
+      "declared": true,
+      "exists": true,
+      "issue": null,
+      "path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/materialization.json"
+    },
+    {
+      "artifact_name": "scratch_record",
+      "declared": true,
+      "exists": false,
+      "issue": {
+        "contract": "agent_execution_contract.v1",
+        "field": "artifacts",
+        "message": "declared artifact 'scratch_record' does not exist at /home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/config_run.json"
+      },
+      "path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/config_run.json"
+    },
+    {
+      "artifact_name": "manifest",
+      "declared": true,
+      "exists": false,
+      "issue": {
+        "contract": "agent_execution_contract.v1",
+        "field": "artifacts",
+        "message": "declared artifact 'manifest' does not exist at /home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.yaml"
+      },
+      "path": "/home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.yaml"
+    },
+    {
+      "artifact_name": "review_packet",
+      "declared": true,
+      "exists": false,
+      "issue": {
+        "contract": "agent_execution_contract.v1",
+        "field": "artifacts",
+        "message": "declared artifact 'review_packet' does not exist at /home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.review.json"
+      },
+      "path": "/home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.review.json"
+    }
+  ],
+  "closeout_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/closeout.json",
+  "command_count": 0,
+  "db_sweep_name": "proof_v1",
+  "envelope_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/task_envelope.json",
+  "issues": [
+    {
+      "contract": "agent_wolf_candidate_recipe.v1",
+      "field": "scratch_path",
+      "message": "scratch_path must be under Taxus/agent_scratch/: /home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9"
+    },
+    {
+      "contract": "agent_execution_contract.v1",
+      "field": "artifacts",
+      "message": "declared artifact 'scratch_record' does not exist at /home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/config_run.json"
+    },
+    {
+      "contract": "agent_execution_contract.v1",
+      "field": "artifacts",
+      "message": "declared artifact 'manifest' does not exist at /home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.yaml"
+    },
+    {
+      "contract": "agent_execution_contract.v1",
+      "field": "artifacts",
+      "message": "declared artifact 'review_packet' does not exist at /home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.review.json"
+    }
+  ],
+  "manifest_ok": false,
+  "manifest_path": "/home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.yaml",
+  "materialization_record_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/materialization.json",
+  "materialized_count": 0,
+  "ok": false,
+  "passing_count": 0,
+  "proposed_action": "render_candidate_recipe",
+  "ran_count": 0,
+  "recipe_file_count": 0,
+  "resolved_sweep_id": null,
+  "review_packet_ok": false,
+  "review_packet_path": "/home/kit/TimonAgents/runs/_review/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/proof_contribution.review.json",
+  "role": "WOLF",
+  "run_record_path": "/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162418Z_04bc7cc3/exp_052bd0d9/config_run.json",
+  "signal_name": "momentum_252_21_raw_v0",
+  "task_id": "proof_v1",
+  "token": "proof_v1"
+}

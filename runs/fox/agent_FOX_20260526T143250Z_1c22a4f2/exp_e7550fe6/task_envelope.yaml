@@ -1,0 +1,27 @@
+contract_version: timon_agents.taxus_task_envelope.v1
+created_at: '2026-05-26T14:32:50.941138+00:00'
+role: FOX
+objective: "FOX principle proof. Use Taxus tools only. First call read_related_research_context\
+  \ for this objective. Then call list_available_configs\n  for sweep configs. Then\
+  \ call get_experiment_manifest. Do not run a sweep. Finish with a concise summary\
+  \ of what tools succeeded and where the session\n  artifacts were written."
+task_id: fox_taxus_agent_session
+author: timon_agents
+repo_root: /home/kit/TimonResearchLab
+taxus_root: /home/kit/TimonResearchLab/Taxus
+agent_run_root: /home/kit/TimonAgents/runs
+budget: {}
+namespace:
+  agent_id: fox
+  session_id: agent_FOX_20260526T143250Z_1c22a4f2
+  experiment_id: exp_e7550fe6
+  idempotency_key: e8d54df6-a578-40dd-86ef-d707bae22ca2
+  role: FOX
+  agent_run_root: /home/kit/TimonAgents/runs
+model: gpt-4o-mini
+max_turns: 6
+boundaries:
+  taxus_owns_research_semantics: true
+  timon_agents_owns_operational_state: true
+  may_merge: false
+  may_mutate_timondata: false

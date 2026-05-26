@@ -1,0 +1,30 @@
+contract_version: taxus.agent_experiment_manifest.v1
+agent_id: fox
+role: FOX
+session_id: agent_FOX_20260526T150012Z_2a6e94ab
+experiment_id: exp_b7c2911e
+idempotency_key: 32968545-34c1-4eac-9eca-0f047d82cd00
+objective: Lifecycle hardening smoke. Call get_experiment_manifest only. Summarise
+  what was returned.
+mode: scratch_experiment
+budget: {}
+allowed_write_roots:
+- Taxus/configs/agent_experiments/fox/agent_FOX_20260526T150012Z_2a6e94ab/exp_b7c2911e
+- /home/kit/TimonAgents/runs/fox/agent_FOX_20260526T150012Z_2a6e94ab/exp_b7c2911e
+created_artifacts:
+  configs: []
+  source_files: []
+  tests: []
+  run_records: []
+  review_packets: []
+commands: []
+engine_runs: []
+lineage:
+  git_commit: 347e67a
+  git_branch: taxus-orchestrator-facade
+  taxus_version: unknown
+  data_snapshot_id: null
+  config_hashes: {}
+status: created
+created_at: '2026-05-26T15:00:12.036215+00:00'
+issues: []

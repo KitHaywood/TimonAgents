@@ -1,0 +1,29 @@
+contract_version: timon_agents.taxus_session_closeout.v1
+completed_at: '2026-05-26T16:20:55.801064+00:00'
+status: completed
+role: WOLF
+objective: WOLF lifecycle proof. Call run_wolf_lifecycle with token='proof_v1' and
+  signal_name='momentum_252_21_raw_v0'. Report the review_packet_path and whether
+  run_wolf_lifecycle returned ok.
+namespace:
+  agent_id: wolf
+  session_id: agent_WOLF_20260526T162052Z_85443461
+  experiment_id: exp_fafc7159
+  idempotency_key: acc743bf-bd45-4b59-9533-5e8fcc4a3a5c
+  role: WOLF
+  agent_run_root: /home/kit/TimonAgents/runs
+model: gpt-4o-mini
+turns_used: 2
+final_response: 'The `run_wolf_lifecycle` call did not succeed. The response indicates
+  an error due to a path issue: the specified file is not in the expected subpath
+  of the research lab directory. Therefore, the operation returned `ok: false`, and
+  there is no review packet generated.'
+tool_result_count: 2
+issues:
+- 'unexpected error in run_wolf_lifecycle: ''/home/kit/TimonAgents/runs/wolf/agent_WOLF_20260526T162052Z_85443461/exp_fafc7159/proof_v1_detector.py''
+  is not in the subpath of ''/home/kit/TimonResearchLab'' OR one path is relative
+  and the other is absolute.'
+boundaries:
+  created_github_pr: false
+  merged: false
+  mutated_timondata: false

@@ -1,0 +1,33 @@
+{
+  "command_count": 1,
+  "config_path": "Taxus/configs/regimes/sweeps/experimental/sector_guard_tight_concentration_v1.yaml",
+  "issues": [
+    {
+      "contract": "agent_scratch_runner.v1",
+      "field": "scratch_path",
+      "message": "scratch_path must be under Taxus/agent_scratch: /home/kit/TimonAgents/runs/fox/agent_FOX_20260526T161648Z_1aca194b/exp_bb5def45"
+    }
+  ],
+  "ok": false,
+  "output_path": "/home/kit/TimonAgents/runs/fox/agent_FOX_20260526T161648Z_1aca194b/exp_bb5def45/config_run.json",
+  "passing_count": 0,
+  "ran_count": 0,
+  "records": [
+    {
+      "command": "taxus run sweep /home/kit/TimonResearchLab/Taxus/configs/regimes/sweeps/experimental/sector_guard_tight_concentration_v1.yaml",
+      "issues": [
+        {
+          "contract": "agent_scratch_runner.v1",
+          "field": "scratch_path",
+          "message": "scratch_path must be under Taxus/agent_scratch: /home/kit/TimonAgents/runs/fox/agent_FOX_20260526T161648Z_1aca194b/exp_bb5def45"
+        }
+      ],
+      "returncode": null,
+      "skipped": true,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "repo_root": "/home/kit/TimonResearchLab",
+  "scratch_path": "/home/kit/TimonAgents/runs/fox/agent_FOX_20260526T161648Z_1aca194b/exp_bb5def45"
+}
